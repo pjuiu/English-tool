@@ -220,6 +220,9 @@
   #panel-gram .g-key .y{background:#e6c98a;} #panel-gram .g-key .w{background:#b9c8d4;} #panel-gram .g-key .b{background:#dba79d;} #panel-gram .g-key .g{background:#a9c49c;}
   #panel-gram .g-ans{border-top:1px solid #d8d2c8;margin-top:14px;padding-top:4px;} #panel-gram .g-sm{font-size:14px;color:#5a544d;}
   #panel-gram .g-essay mark.seen{border-bottom-style:dotted;}
+  #panel-gram .g-opt{display:inline-block;background:#e4e0ec;color:#5b4f78;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;}
+  #panel-gram .g-essay mark.opt{background:#ebe7f2;border-bottom-color:#8c7fb0;} #panel-gram .g-essay mark.opt.cur{background:#d3cbe4;box-shadow:0 0 0 2px #8c7fb0;} #panel-gram .g-essay mark.opt sup{color:#5b4f78;}
+  #panel-gram .g-key .o{background:#c3b8da;}
 </style>
 </head>
 <body>
@@ -2109,18 +2112,11 @@ const STRICT = `判断标准（非常重要）：
 - 逐字引用学习者写的内容，不要改动引文。
 - 用中文解释，说大白话，不堆语法术语。
 - 只输出 JSON，不要任何其他文字。`;
-const GRADE_SYS = () => `你是严谨的雅思写作语法老师，批改中国学习者写的一句英文。
-${STRICT}
-输出（按这个顺序写）：{"scan":"逐词检查的记号","corrected":"在学习者原句上只改错误得到的完整句子","used":true或false,"target_ok":true或false,"errors":[{"quote":"","fix":"","type":"类别","where":"","why":"","how":"","same":[["错","对"],["错","对"]],"check":""}],"better":"可选，一条更自然的说法，没有就空字符串"}
-${SCAN_RULES}
+const GRADE_SYS = `你是雅思写作老师。学习者把一句中文写成了英文，你要判断他有没有用对指定的规则。
 - used：这句话有没有用到「要练的规则」。绕开了就是 false。
-- target_ok：要练的规则用对了没有。只看这一条规则，但其他错误同样要全部列进 errors。
-- 没有错误时 errors 是空数组。意思和题目明显不符也放进 errors，type 写「意思不符」。
-- type 只能从这些里选：${GRAM_TYPES.join('、')}、拼写、意思不符。
-${ERR_RULES}
-
-示范（学习者写 Last year I went to Yunnan and make some friend.）：
-{"scan":"went✓ Yunnan✓ and✓ make✗ some friend✗","corrected":"Last year I went to Yunnan and made some friends.","used":true,"target_ok":false,"errors":[{"quote":"make","fix":"made","type":"主谓一致和时态","where":"make 是现在的形式，但交朋友是去年的事，要用 made。","why":"中文说“去年去了云南，交了朋友”，一个“去年”就管住了整句。英语每个动词都要自己标出过去：went 改对了，and 后面的 make 和它是同一时间发生的，也要一起改。","how":"找到 and 后面的动词，make 改成 made。","same":[["I got up and have breakfast.","I got up and had breakfast."],["We talked and laugh.","We talked and laughed."]],"check":"and 前面是过去式，后面的动词也是吗？"},{"quote":"some friend","fix":"some friends","type":"单复数和冠词","where":"friend 少了 s，some 后面要用 friends。","why":"中文“一些朋友”的“朋友”不用变。英语里 some 表示不止一个，后面能数的名词就要加 s，让人一眼看出是好几个。","how":"看到 some，就在 friend 后面加 s。","same":[["some book","some books"],["some new idea","some new ideas"]],"check":"some 后面能数的名词，加 s 了吗？"}],"better":""}`;
+- target_ok：这条规则用对了没有。只看这一条，别的错误不影响它。
+- meaning：意思和题目明显不符时，用一句中文说清楚差在哪；符合就写空字符串。
+只输出 JSON：{"used":true,"target_ok":true,"meaning":""}`;
 const flat = s => String(s||'').toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
 const norm = s => flat(s).replace(/\bcan't\b|\bcannot\b/g,'can not').replace(/n't\b/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/\bit's\b/g,'it is')
   .replace(/[^a-z0-9%.' ]+/g,' ').replace(/\.(?!\d)/g,' ').replace(/\s+/g,' ').trim();
@@ -2135,10 +2131,10 @@ function diffWords(x, y){
     const i0 = i, j0 = j;
     while((i < n || j < m) && !(i < n && j < m && A[i].k === B[j].k)){ if(j >= m || (i < n && L[i+1][j] >= L[i][j+1])) i++; else j++; }
     /* 一换一的几个词拆开，各算一处；增删词时带上前后的词，方便看出位置 */
-    if(i - i0 === j - j0) for(let k = 0; k < i - i0; k++) out.push({a:A[i0+k].a, b:A[i0+k].b, c:B[j0+k].a, d:B[j0+k].b, from:A[i0+k].w, to:B[j0+k].w});
+    if(i - i0 === j - j0) for(let k = 0; k < i - i0; k++) out.push({a:A[i0+k].a, b:A[i0+k].b, c:B[j0+k].a, d:B[j0+k].b, fa:A[i0+k].a, fb:A[i0+k].b, ga:B[j0+k].a, gb:B[j0+k].b});
     else { const add = i === i0, del = j === j0, p = add || del ? 1 : 0, ia = Math.max(0, i0-p), ib = Math.min(n, i+p), ja = Math.max(0, j0-p), jb = Math.min(m, j+p);
       out.push({a:add ? (A[i0] ? A[i0].a : x.length) : A[i0].a, b:add ? (A[i0] ? A[i0].a : x.length) : A[i-1].b, c:del ? -1 : B[j0].a, d:del ? -1 : B[j-1].b,
-        from:ib > ia ? x.slice(A[ia].a, A[ib-1].b) : '', to:jb > ja ? y.slice(B[ja].a, B[jb-1].b) : '', fa:ib > ia ? A[ia].a : 0, fb:ib > ia ? A[ib-1].b : 0}); }
+        fa:ib > ia ? A[ia].a : 0, fb:ib > ia ? A[ib-1].b : 0, ga:jb > ja ? B[ja].a : 0, gb:jb > ja ? B[jb-1].b : 0}); }
   }
   return out;
 }
@@ -2152,74 +2148,98 @@ function findIn(text, quote, skip = []){
   while((m = re.exec(low))){ const a = m.index + m[1].length, r = [a, a + m[2].length]; if(!first) first = r; if(!skip.some(s => s[0] === r[0] && s[1] === r[1])) return r; re.lastIndex = m.index + 1; }
   return first;
 }
-const ERR_RULES = `每一条错误这样写：
-- quote：有错的原文，逐字照抄，只圈出问题附近的 1 到 6 个词，不要把整句圈进去。少了一个词时，把它前后的词圈进来，比如 is good chance。
-- fix：同一个片段改对以后的样子。
-- 一个 quote 只讲一个原因。同一句里有三处错，就写三条，哪怕类型一样，也哪怕挨在一起。
+/* ---------- 先定稿，再讲解：所有提示都来自同一版定稿 ---------- */
+const ALL_TYPES = GRAM_TYPES.concat(['用词不准','句子写法','拼写']);
+const WHAT = `一次改全，这些都要看，不能留到以后再说：
+- 语法：a / an / the、名词单复数、第三人称 s、时态、介词、动词后面的形式、am / is / are 多了或少了、词性。
+- 句子：逗号连接两个完整句子、只有半句话、一句两个谓语、前后结构不对齐。
+- 中式表达：中文直译、英语母语者不会这样说的搭配。
+- 用词：意思不准、词用错、拼写错、把两个词弄混。
+- 前后一致：同一个东西前面用复数，后面也用复数；代词、时态和全文对得上。`;
+const KEEP = `改的时候：
+- 保留学习者的意思、观点和句子顺序。原来说得对、说得通的地方一个字都不动，不为了显得高级而换词。
+- 用雅思 6.5 到 7 分考生写得出来的简单、准确的说法。
+- 英式、美式都算对。不要只改大小写。`;
+const FINAL_SYS = () => `你是严谨的雅思写作老师，给中国学习者的英文定稿。
+${WHAT}
+${KEEP}
+- 每个编号的句子单独改，编号不能合并也不能少。太长的逗号句可以在同一个编号里拆成两句。只有半句话的，改成完整的句子，比如 Because … 改成 This is because …。
+- 先在 scan 里从头到尾过一遍，用很短的记号标出问题，例如「make✗ some friend✗ good chance缺a✗ high-quality period中式✗」，再写 final。
+- 只输出 JSON：{"s":[{"n":编号,"scan":"记号","final":"改好的完整句子"}]}，每个编号都要有，没问题的句子原样写出。`;
+const LOCK_SYS = () => `你是最后把关的英语编辑。下面是一篇学习者作文的逐句原文和改后的句子。这次改完就是最终定稿，以后不能再改，所以要一次看全。
+${WHAT}
+${KEEP}
+- 把改后的句子连起来当成一整篇读：单复数、时态、代词、the / a 前后要统一；还有漏掉的错误就改掉；改得没必要的地方，改回原文的说法。
+- 只输出 JSON：{"s":[{"n":编号,"final":"定稿"}]}，只写需要再动的句子，都不用动就写 {"s":[]}。`;
+const TELL = `- hint：点名看哪个词，再问一个引导他发现问题的问题，30 字左右，不能说出答案。
 - where：点名具体哪个词有问题，它现在是什么，本来应该是什么，30 字左右。
-- why：结合这句话的意思讲原因，50 到 80 字。受中文影响的，说清楚中文怎么想、英语怎么想；不是就不要硬扯。不能只写“语法错误”“不符合规则”“应该用过去式”这种结论，用到术语就马上用大白话说明。
+- why：结合这句话的意思讲原因，50 到 80 字。受中文影响的，说清楚中文怎么想、英语怎么想；不是就不要硬扯。不能只写“语法错误”“不地道”“应该用复数”这种结论，用到术语就马上用大白话说明。
 - how：一步一步说怎么改，30 字左右。
-- same：同类的短例子，换别的词，不要用学习者这句话的内容。每组第一句真的错，第二句完全正确。
-- check：写完能马上用的自查问题，25 字以内。`;
-const SCAN_RULES = `先找全，再解释：
-- 第一步写 scan：从头到尾，把每个动词、每个名词、每个形容词和副词、每个介词、每个逗号都过一遍，用很短的记号写下来，例如「went✓ make✗ some friend✗ good chance缺a✗」。
-- 第二步写 corrected：把所有打 ✗ 的地方改对，其他一个字都不要动，不润色、不换更高级的词。
-- 第三步写错误列表：原句和 corrected 每一个不同的地方，都要有对应的一条，一条都不能少。写完数一遍。
-- 特别容易漏的：少了 a / an / the，名词少 s，he / she / it / 单数主语后面的动词少 s，过去的事没用过去式，介词用错或多余，逗号连接两个完整句子，多了或少了 am / is / are，动词后面 to do / doing / 原形用错，中文直译的搭配。`;
-const MORE_SYS = `你是耐心的英语老师。下面是一句学习者的英文、改正后的句子，以及还没有讲解的改动。请逐条讲解这些改动。
-${STRICT}
-输出：{"errors":[{"i":改动编号,"skip":false,"quote":"","fix":"","type":"类别","hint":"","where":"","why":"","how":"","same":[["同类错句","正确句"]],"check":""}]}，每个编号都要有一条。
-- 如果某处改动只是换了说法，原来的写法其实没有错，就写 "skip":true，其他留空。
-- hint：点名看哪个词，再问一个引导他发现问题的问题，不说答案。
-- type 只能从这些里选：${GRAM_TYPES.join('、')}、拼写。
-${ERR_RULES}`;
-const PROOF_SYS = `你是英语校对。每组有学习者的原句和初步改正的句子。初步改正可能还漏了错误，请把漏掉的语法和搭配错误改掉。
-- 重点再看一遍：a / an / the、名词单复数、第三人称 s、时态、介词、逗号连接两个完整句子、动词后面的形式、am / is / are 多了或少了、中文直译的搭配。
-- 只改真正的错误。不润色，不换更高级的词，不改变意思，不改大小写。没有漏掉的，就原样写出初步改正的句子。
-- 只输出 JSON：{"s":[{"n":编号,"final":"最终改好的完整句子"}]}，每个编号都要有。`;
-/* 第一轮里就再校对一遍，漏掉的一起补上；校对失败就用初稿 */
-async function proof(list){
-  try{
-    const g = await ask(PROOF_SYS, list.map((x, i) => `[${i+1}]\n原句：${x.o}\n初步改正：${x.c || x.o}`).join('\n\n'), 2500), L = Array.isArray(g.s) ? g.s : [];
-    return list.map((x, i) => { const f = String((L.find(z => +z.n === i+1) || {}).final || '').trim(), a = wc(x.o), b = wc(f); return b && b >= a * .5 && b <= a * 1.6 + 4 ? f : x.c; });
-  }catch(e){ return list.map(x => x.c); }
-}
+- same：1 到 2 组同类的短例子，换别的词，不要用学习者这句话的内容。每组第一句真的有问题，第二句完全正确。
+- check：写完能马上用的自查问题，25 字以内。
+- type 只能从这些里选：${ALL_TYPES.join('、')}。`;
+const TELL_SYS = `你是耐心的英语老师。下面每一组有学习者的原句、已经确定的定稿，以及两者之间编了号的改动。请讲解每一处改动。
+- 定稿是唯一标准，不能提出和定稿不同的改法，也不能说定稿哪里还要改。
+- 每个编号都必须讲到，一个都不能漏。紧挨着、而且是同一个原因的几个编号，可以写在同一条的 ids 里；原因不同就分开写。
+- level：原文违反语法、用错词、搭配错、别人会看不懂或误解，写「错误」；原文没有错、只是不够自然，写「建议」。
+${TELL}
+只输出 JSON：{"items":[{"s":组号,"ids":[改动编号],"level":"错误","type":"类别","hint":"","where":"","why":"","how":"","same":[["有问题的","正确的"]],"check":""}],"zh":[{"s":组号,"zh":"定稿这句话的自然中文"}]}`;
+const JUDGE_SYS = `你是公正的英语老师。学习者看了提示，自己改了句子。请只判断编了号的几处：他的写法和定稿不一样，但也许同样正确。
+- 语法正确、意思清楚、说得通，就写 "ok":true，哪怕没有定稿自然。
+- 确实有错才写 "ok":false，并且讲清楚。
+- 只能评论编了号的地方。其他地方都已经确认没问题，不能提。改法以定稿为准，不能提出第三种改法。
+${TELL}
+只输出 JSON：{"r":[{"i":编号,"ok":true,"type":"","hint":"","where":"","why":"","how":"","same":[["有问题的","正确的"]],"check":""}]}，每个编号都要有。`;
 const okPairs = l => (Array.isArray(l) ? l : []).filter(p => Array.isArray(p) && p[0] && p[1]);
-/* 整理一句话的错误：定位、去重、找出没讲到的改动并补问。返回的 at/end 是句内位置 */
-async function complete(sent, corrected, list, ctx = ''){
-  const D = corrected ? diffWords(sent, corrected) : [], errs = [], used = [];
-  const put = f => {
-    const quote = String(f.quote || f.wrong || '').trim(), fix = String(f.fix || f.right || '').trim();
-    if(f.type === '意思不符'){ errs.push(Object.assign({}, f, {quote, fix, at:0, end:0})); return; }
-    if(!quote || flat(quote).replace(/\s+/g,' ') === flat(fix).replace(/\s+/g,' ')) return;
-    const r = findIn(sent, quote, used);
-    /* 引文对不上：改正后的词确实出现在改正句里，才相信它 */
-    if(!r && !(fix && corrected && findIn(corrected, fix) && !findIn(sent, fix))) return;
-    if(r && used.some(u => u[0] === r[0] && u[1] === r[1])) return;
-    if(r) used.push(r);
-    errs.push(Object.assign({}, f, {quote:r ? sent.slice(r[0], r[1]) : quote, fix, at:r ? r[0] : -1, end:r ? r[1] : -1, same:okPairs(f.same)}));
+const sane = (o, f) => { const a = wc(o), b = wc(f || ''); return b > 0 && b >= a * .4 && b <= a * 1.8 + 6; };
+/* list=[{t}]，返回每句的定稿 */
+async function finalize(list, ctx, extra = ''){
+  const one = await ask(FINAL_SYS(), `${extra}${ctx ? `全文（只用来理解上下文）：\n${ctx}\n\n` : ''}要定稿的句子：\n${list.map((s, i) => { const l = localScan(s.t).map(x => x.quote); return `[${i+1}] ${s.t}${l.length ? `（工具怀疑这里有错：${[...new Set(l)].join('；')}）` : ''}`; }).join('\n')}`, 5000);
+  return list.map((s, i) => { const f = String(((Array.isArray(one.s) ? one.s : []).find(z => +z.n === i+1) || {}).final || '').trim(); return sane(s.t, f) ? f : ''; });
+}
+async function lockAll(list){                       /* 整篇一起再看一遍，之后不再改 */
+  try{
+    const g = await ask(LOCK_SYS(), list.map((x, i) => `[${i+1}]\n原文：${x.t}\n改后：${x.f}`).join('\n'), 6000);
+    (Array.isArray(g.s) ? g.s : []).forEach(z => { const x = list[+z.n - 1], f = String(z.final || '').trim(); if(x && sane(x.t, f)) x.f = f; });
+  }catch(e){}
+  return list;
+}
+/* 讲解：引用和改法直接从原句、定稿里截取，AI 只负责讲 */
+async function tell(list){
+  const jobs = list.map(x => Object.assign(x, {d:diffWords(x.t, x.f), e:[]})), has = jobs.filter(x => x.d.length);
+  const add = (x, ids, f) => {
+    ids = [...new Set(ids)].filter(n => x.d[n-1] && !x.d[n-1].used).sort((a,b) => a - b);
+    for(let i = 0; i < ids.length;){ let j = i; while(j + 1 < ids.length && ids[j+1] === ids[j] + 1) j++;
+      const h = ids.slice(i, j + 1).map(n => x.d[n-1]); h.forEach(z => { z.used = true; });
+      let a = Math.min(...h.map(z => z.fa)); const b = Math.max(...h.map(z => z.fb)), d = Math.max(...h.map(z => z.gb)); let c = Math.min(...h.map(z => z.ga));
+      const pre = [x.t.slice(0, a).match(/[\w'’-]+\s*$/), x.f.slice(0, c).match(/[\w'’-]+\s*$/)];   /* 从标点开始的，带上前一个词 */
+      if((/^[,;:]/.test(x.t.slice(a)) || /^[,;:]/.test(x.f.slice(c))) && pre[0] && pre[1] && flat(pre[0][0]).trim() === flat(pre[1][0]).trim()){ a -= pre[0][0].length; c -= pre[1][0].length; }
+      x.e.push({quote:x.t.slice(a, b), fix:x.f.slice(c, d), at:a, end:b, opt:f.level === '建议', type:ALL_TYPES.includes(f.type) ? f.type : '句子写法', hint:f.hint || '这里再看一眼：词形对吗？有没有多词或少词？说法自然吗？',
+        where:f.where || `“${x.t.slice(a, b)}”要改成“${x.f.slice(c, d)}”。`, why:f.why || '', how:f.how || '', same:okPairs(f.same), check:f.check || ''}); i = j + 1; }
   };
-  (Array.isArray(list) ? list : []).forEach(f => f && put(f));
-  const missing = () => {
-    const left = D.slice();
-    errs.forEach(e => { if(e.at < 0) return;
-      /* 一条讲解最多算覆盖两处改动，防止一条笼统的讲解盖住好几处错 */
-      const hit = left.filter(d => d.b >= e.at && d.a <= e.end && (d.b > d.a ? d.b > e.at && d.a < e.end : true));
-      const own = hit.filter(d => !d.to || flat(e.fix).includes(flat(d.to))), rest = own.length ? own : hit;
-      rest.slice(0, e.type === '一句一个谓语' || e.type === '中式搭配' ? 4 : 2).forEach(d => left.splice(left.indexOf(d), 1)); });
-    return left;
+  const run = async (g, onlyLeft) => {
+    const show = g.map(x => ({x, n:x.d.map((z, i) => i + 1).filter(n => !onlyLeft || !x.d[n-1].used)})).filter(z => z.n.length); if(!show.length) return;
+    const r = await ask(TELL_SYS, show.map((z, i) => `【第 ${i+1} 组】\n原句：${z.x.t}\n定稿：${z.x.f}\n改动：\n${z.n.map(n => { const h = z.x.d[n-1]; return `${n}. ${z.x.t.slice(h.fa, h.fb) || '（没有）'} → ${z.x.f.slice(h.ga, h.gb) || '（去掉）'}`; }).join('\n')}`).join('\n\n'), 7000);
+    (Array.isArray(r.items) ? r.items : []).forEach(f => { const z = show[+f.s - 1]; if(z) add(z.x, (Array.isArray(f.ids) ? f.ids : [f.ids]).map(Number), f); });
+    (Array.isArray(r.zh) ? r.zh : []).forEach(f => { const z = show[+f.s - 1]; if(z) z.x.zh = f.zh; });
   };
-  let miss = missing();
-  if(miss.length && hasKey()){
-    let got = [];
-    try{ const g = await ask(MORE_SYS, `${ctx ? ctx + '\n' : ''}原句：${sent}\n改正后：${corrected}\n还没讲解的改动：\n${miss.map((d,i) => `${i+1}. ${d.from || '（没有）'} → ${d.to || '（去掉）'}`).join('\n')}`, 4000); got = Array.isArray(g.errors) ? g.errors : []; }catch(e){}
-    miss.forEach((d, i) => {
-      const f = got.find(z => +z.i === i+1) || {}; if(f.skip === true || (!f.why && norm(d.from) === norm(d.to))) return;   /* 只差标点又没讲解的，不当错误 */
-      const a = d.fa !== undefined ? d.fa : d.a, b = d.fb !== undefined ? d.fb : d.b;
-      errs.push(Object.assign({}, f, {quote:sent.slice(a, b), fix:d.to, at:a, end:b, type:f.type || '其他', where:f.where || `“${d.from}”要改成“${d.to}”。`, hint:f.hint || '这里的写法再看一眼：词形对吗？有没有多词或少词？', same:okPairs(f.same)}));
-    });
+  if(has.length){
+    try{ await run(has, false); }catch(e){}
+    if(has.some(x => x.d.some(z => !z.used))) try{ await run(has, true); }catch(e){}     /* 漏讲的补问一次 */
+    has.forEach(x => x.d.forEach((z, i) => { if(!z.used && norm(x.t.slice(z.fa, z.fb)) !== norm(x.f.slice(z.ga, z.gb))) add(x, [i+1], {}); }));
   }
-  return errs.sort((a,b) => (a.at < 0 ? 1e9 : a.at) - (b.at < 0 ? 1e9 : b.at));
+  jobs.forEach(x => x.e.sort((a,b) => a.at - b.at || a.end - b.end)); return jobs;
+}
+/* 检查学习者改过的句子：只和定稿比，不另外提意见 */
+async function judge(orig, final, mine, items, base){
+  const left = [], moved = diffWords(orig, mine), same = items.filter(x => { const a = x.at - base, b = x.end - base; if(moved.some(z => z.a === z.b ? z.a > a && z.a < b : z.a < b && z.b > a)) return false; const p = findIn(mine, x.quote, left); if(!p) return false; left.push(p); return true; });
+  const D = diffWords(mine, final).filter(z => !left.some(p => z.fa < p[1] && z.fb > p[0]) && norm(mine.slice(z.fa, z.fb)) !== norm(final.slice(z.ga, z.gb)));
+  const errs = same.filter(x => !x.opt).map(x => Object.assign({}, x)), opt = same.filter(x => x.opt).length;
+  if(D.length){
+    const g = await ask(JUDGE_SYS, `原句：${orig}\n定稿：${final}\n学习者改后：${mine}\n要判断的地方：\n${D.map((z, i) => `${i+1}. 他写：${mine.slice(z.fa, z.fb) || '（没写）'}；定稿：${final.slice(z.ga, z.gb) || '（没有）'}`).join('\n')}`, 4000);
+    D.forEach((z, i) => { const f = (Array.isArray(g.r) ? g.r : []).find(q => +q.i === i+1); if(f && f.ok === false) errs.push(Object.assign({}, f, {quote:mine.slice(z.fa, z.fb), fix:final.slice(z.ga, z.gb), same:okPairs(f.same)})); });
+  }
+  return {errs, opt};
 }
 const cleanFix = (list, ans) => (Array.isArray(list) ? list : []).filter(f => f && f.wrong && f.right && norm(f.wrong) !== norm(f.right) && (f.type === '意思不符' || flat(ans).includes(flat(f.wrong))));
 
@@ -2229,7 +2249,7 @@ const part = (t, v) => v ? `<div class="g-part"><span>${t}</span><div>${v}</div>
 /* 一处错误的完整讲解；第一处展开，其余先收起 */
 function explainHtml(f, i){
   const head = f.right ? `<s>${esc(f.wrong)}</s> → <b>${esc(f.right)}</b>` : `<s>${esc(f.wrong)}</s>`;
-  return `<details class="g-exp"${f.fold ? '' : ' open'}><summary>${i >= 0 && f.no ? `<span class="g-no">${f.no}</span>` : ''}${head}</summary>${explainInner(f)}</details>`;
+  return `<details class="g-exp"${f.fold ? '' : ' open'}><summary>${i >= 0 && f.no ? `<span class="g-no">${f.no}</span>` : ''}${head}${f.opt ? ' <span class="g-opt">建议</span>' : ''}</summary>${explainInner(f)}</details>`;
 }
 function explainInner(f){
   return part('错在哪', esc(f.where)) + part('为什么', esc(f.why)) + part('怎么改', esc(f.how)) + part('同类的错', pairs(f.same)) + part('下次自查', esc(f.check));
@@ -2309,38 +2329,38 @@ function practice(box, q, onResult, onNext, nextText = '下一题', saved = null
     const ans = ta.value.trim();
     if(!ans){ ta.focus(); return; }
     if(q.refs.some(r => norm(r) === norm(ans))){
-      show({used:true, target_ok:true, must_fix:[], better:''}, ans); return;
+      show({used:true, target_ok:true, errs:[]}, ans); return;
     }
     if(!hasKey()){ selfCheck(ans, '还没填 DeepSeek API Key，先自己对照。'); return; }
     go.disabled = true; go.textContent = '批改中…';
     let g;
     try{
-      g = await ask(GRADE_SYS(), `题目：${q.prompt}\n要练的规则：${q.ruleName}（${q.tip}）\n参考答案（不是唯一答案）：${q.refs.join(' / ')}\n学习者写的：${ans}`, 5000);
-      if(g.used !== false) g.corrected = (await proof([{o:ans, c:g.corrected || ''}]))[0];
-      g.errs = await complete(ans, g.corrected || '', g.errors || g.must_fix, '题目：' + q.prompt);
-      delete g.errors; delete g.scan;
+      const about = `题目：${q.prompt}\n要练的规则：${q.ruleName}（${q.tip}）\n参考答案（不是唯一答案）：${q.refs.join(' / ')}\n`;
+      const [mark, fin] = await Promise.all([ask(GRADE_SYS, about + '学习者写的：' + ans, 600), finalize([{t:ans}], '', about + '（题目只用来理解他想说什么，不要照参考答案改写。）\n\n')]);
+      g = {used:mark.used, target_ok:mark.target_ok, meaning:mark.meaning, corrected:fin[0] || ans, errs:[]};
+      if(g.used !== false || norm(g.corrected) !== norm(ans)){ const l = await lockAll([{t:ans, f:g.corrected}]); go.textContent = '写讲解…'; g.corrected = l[0].f; g.errs = (await tell(l))[0].e; }
     }catch(e){ go.disabled = false; go.textContent = '提交'; selfCheck(ans, 'AI 没连上（' + esc(e.message).slice(0,80) + '），先自己对照。'); return; }
     go.disabled = false; go.textContent = '提交';
     show(g, ans);
   };
   function show(g, ans){
     cur = g;
-    const fixes = (g.errs ? g.errs : cleanFix(g.must_fix, ans)).map(f => Object.assign({}, f, {wrong:f.quote || f.wrong, right:f.fix || f.right || '（去掉）'})), ok = g.target_ok !== false && g.used !== false;
-    if(g.used === false && !fixes.length){
+    const fixes = (g.errs ? g.errs : cleanFix(g.must_fix, ans)).map(f => Object.assign({}, f, {wrong:f.quote || f.wrong, right:f.fix || f.right || '（去掉）'})), ok = g.target_ok !== false && g.used !== false, must = fixes.filter(f => !f.opt), off = g.meaning ? `<div class="g-box tip"><h4>意思和题目不太一样</h4>${esc(g.meaning)}</div>` : '';
+    if(g.used === false && !must.length){
       out.innerHTML = `<div class="g-box tip"><h4>句子没错，但绕开了要练的结构</h4>${esc(q.ruleName)}。用它再写一遍。</div>`; ta.focus(); return;
     }
-    finish(ok, fixes, ans);
+    finish(ok, must, ans);
     const better = g.better && norm(g.better) !== norm(ans) ? `<div class="g-box ref"><b>也可以这样说（不是错误）</b><br>${esc(g.better)}</div>` : '';
-    if(!fixes.length && ok){
-      lock(); out.innerHTML = `<div class="g-box ok"><h4>${hint ? '写对了，这次看了提示，不算进度' : '写对了'}</h4></div>` + ruleBox() + better + refBox(); nextRow(); return;
+    if(!must.length && ok && !fixes.length){
+      lock(); out.innerHTML = `<div class="g-box ok"><h4>${hint ? '写对了，这次看了提示，不算进度' : '写对了'}</h4></div>` + off + ruleBox() + better + refBox(); nextRow(); return;
     }
     lock();
     const target = fixes.length ? (g.corrected || q.refs[0]) : q.refs[0], dd = fixes.length && g.corrected ? diffWords(ans, target) : [];
     const clear = fixes.some(f => String(f.why || '').length > 15);
-    out.innerHTML = `<div class="g-box bad"><h4>${ok ? '要练的写对了，其他地方要改' : '这个点还要再练'}${fixes.length ? `，共 ${fixes.length} 处` : ''}</h4>
+    out.innerHTML = `<div class="g-box ${ok && !must.length ? 'ok' : 'bad'}"><h4>${ok ? (must.length ? '要练的写对了，其他地方要改' : '写对了，还可以更自然') : '这个点还要再练'}${must.length ? `，共 ${must.length} 处错误` : ''}${fixes.length > must.length ? `，${fixes.length - must.length} 处建议` : ''}</h4>
         <div class="g-cmp"><span>你写的</span><div>${dd.length ? paint(ans, dd.map(d => [d.a, d.b]), 's') : esc(ans)}</div><span>改正后</span><div>${dd.length ? paint(target, dd.filter(d => d.c >= 0).map(d => [d.c, d.d]), 'b') : esc(target)}</div></div></div>` +
       (fixes.length ? `<div class="g-box why">${fixes.map((f, i) => explainHtml(Object.assign({no:fixes.length > 1 ? i + 1 : 0}, f), i)).join('')}</div>` : '') +
-      (!ok && !clear ? ruleExplain(q) : '') + better + refFold() + `<div id="gAsk"></div>` +
+      (!ok && !clear ? ruleExplain(q) : '') + off + better + refFold() + `<div id="gAsk"></div>` +
       `<label class="g-lab" for="gRe" style="margin-top:18px;">看懂了，不看上面，把正确的句子完整写一遍</label><textarea id="gRe" style="min-height:76px;" autocorrect="off" spellcheck="false"></textarea><div id="gReOut"></div>
        <div class="row g-act"><button class="btn" id="gReGo">对一下</button><button class="btn secondary" id="gSkip">跳过</button></div>`;
     const ab = askBox(q, ans, fixes, target); if(ab) $('#gAsk').appendChild(ab);
@@ -2454,53 +2474,36 @@ function localScan(t){
   LOCAL.forEach(([re, type, hint, ok], li) => { re.lastIndex = 0; let m; while((m = re.exec(t))){ if(!m[0]) { re.lastIndex++; continue; } if(ok && !ok(m)) continue; const q = m[1] && /^because/i.test(m[1]) ? m[1] : m[0]; const at = m.index + m[0].lastIndexOf(q); const w = LOCAL_WHY[li] || []; out.push({quote:q, at, type, hint, rule:w[0], eg:w[1] ? [w[1], w[2]] : null}); } });
   return out;
 }
-const CHECK_SYS = () => `你是严谨的雅思写作语法老师，逐句检查中国学习者的英文。
-${STRICT}
-输出：{"s":[{"n":句子编号,"scan":"逐词检查的记号","corrected":"只改错误得到的完整句子","zh":"改正后句子的自然中文","errors":[{"quote":"","fix":"","type":"类别","hint":"","where":"","why":"","how":"","same":[["错","对"]],"check":""}]}]}，给你的每个编号都要有，没有错的句子 errors 写空数组。
-${SCAN_RULES}
-- 只检查编号的句子，其他内容只用来理解上下文和时态。
-- 句子只有“因为……”“当……时”这样半句话，也是错误，type 写「一句一个谓语」。
-- hint：点名看哪个词，再问一个引导他发现问题的问题，30 字左右，绝对不能说出正确答案。
-- same 只写 1 组。
-- type 只能从这些里选：${GRAM_TYPES.join('、')}、拼写。
-${ERR_RULES}`;
 /* 切句：记下每句在全文的位置 */
 function splitSent(text){ const out = []; const re = /(?:[^.!?\n]|\.(?=\d))+[.!?]*/g; let m; while((m = re.exec(text))){ const lead = m[0].match(/^\s*/)[0].length, t = m[0].trim(); if(wc(t) > 0) out.push({t, a:m.index + lead, b:m.index + lead + t.length}); } return out; }
-const packErr = e => ({quote:e.quote, fix:e.fix, type:e.type || '其他', hint:e.hint || '', where:e.where || '', why:e.why || '', how:e.how || '', same:e.same || [], check:e.check || '', at:e.at, end:e.end});
-/* 每 3 句一组同时查；查过且没改动的句子直接用上次的结果 */
-async function analyse(text, cache, onStep = () => {}, ctx = text){
-  const S1 = splitSent(text), todo = S1.filter((s, i) => wc(s.t) > 1 && !cache[s.t] && S1.findIndex(z => z.t === s.t) === i), groups = [], failed = [];
-  for(let i = 0; i < todo.length; i += 3) groups.push(todo.slice(i, i + 3));
-  let done = 0, err = null; onStep(0, groups.length);
-  const queue = groups.slice(), work = async () => {
-    let g; while((g = queue.shift())){
-      try{
-        const res = await ask(CHECK_SYS(), `全文（只用来理解上下文）：\n${ctx}\n\n要检查的句子：\n${g.map((s, i) => `[${i+1}] ${s.t}`).join('\n')}`, 7000);
-        const got = g.map((s, i) => (Array.isArray(res.s) ? res.s : []).find(z => +z.n === i+1));
-        const fin = await proof(g.map((s, i) => ({o:s.t, c:(got[i] && got[i].corrected) || ''})));
-        await Promise.all(g.map(async (s, i) => {
-          const x = got[i]; if(x) x.corrected = fin[i] || x.corrected; if(!x){ failed.push(s); return; }
-          const list = await complete(s.t, x.corrected || '', x.errors);
-          cache[s.t] = {c:x.corrected || '', zh:x.zh || '', e:list.map(packErr)};
-        }));
-      }catch(e){ err = e; failed.push(...g); }
-      onStep(++done, groups.length);
-    }
-  };
-  await Promise.all(Array.from({length:Math.min(5, groups.length)}, work));
-  if(err && failed.length === todo.length && todo.length) throw err;
-  const iss = []; S1.forEach(s => { const c = cache[s.t]; if(c) c.e.forEach((e, i) => iss.push(Object.assign({}, e, {at:e.at < 0 ? -1 : e.at + s.a, end:e.at < 0 ? -1 : e.end + s.a, pos:s.a + (e.at < 0 ? s.t.length : e.at), sent:c.c, zh:c.zh, last:i === c.e.length - 1}))); });
-  return {iss, failed:failed.length};
+/* 第一步分组定稿，第二步整篇一起锁定，第三步分组讲解 */
+async function analyse(text, cache, onStep = () => {}){
+  const S1 = splitSent(text), todo = S1.filter((s, i) => wc(s.t) > 1 && !cache[s.t] && S1.findIndex(z => z.t === s.t) === i).map(s => ({t:s.t, f:''}));
+  const pool = async (jobs, fn) => { const q = jobs.slice(); await Promise.all(Array.from({length:Math.min(5, jobs.length)}, async () => { let g; while((g = q.shift())) await fn(g); })); };
+  const groups = (l, n) => { const o = []; for(let i = 0; i < l.length; i += n) o.push(l.slice(i, i + n)); return o; };
+  let err = null, done = 0; const A = groups(todo, 4);
+  onStep('第 1 步，共 3 步：逐句改正');
+  await pool(A, async g => { try{ const f = await finalize(g, text); g.forEach((s, i) => { s.f = f[i]; }); }catch(e){ err = e; } onStep(`第 1 步，共 3 步：逐句改正 ${++done} / ${A.length}`); });
+  const good = todo.filter(s => s.f), failed = todo.length - good.length;
+  if(!good.length && todo.length) throw err || new Error('没有查成');
+  onStep('第 2 步，共 3 步：通读全文，定稿');
+  await lockAll(good);
+  const B = groups(good.filter(s => diffWords(s.t, s.f).length), 3); done = 0; onStep(`第 3 步，共 3 步：写讲解 0 / ${B.length}`);
+  await pool(B, async g => { await tell(g); onStep(`第 3 步，共 3 步：写讲解 ${++done} / ${B.length}`); });
+  good.forEach(s => { cache[s.t] = {c:s.f, zh:s.zh || '', e:s.e || []}; });
+  const iss = []; S1.forEach(s => { const c = cache[s.t]; if(c) c.e.forEach(e => iss.push(Object.assign({}, e, {at:e.at + s.a, end:e.end + s.a, pos:s.a + e.at, sent:c.c, zh:c.zh}))); });
+  return {iss, failed};
 }
 /* 本地规则的结果并进来：AI 已经讲过同一处就不重复 */
 function withLocal(text, iss){
   const add = localScan(text).map(x => Object.assign(x, {end:x.at + x.quote.length, pos:x.at})).filter((x, i, l) => !iss.some(e => e.at > -1 && e.at < x.end && e.end > x.at) && !l.slice(0, i).some(y => y.at < x.end && y.end > x.at));
   return iss.concat(add).sort((a,b) => a.pos - b.pos);
 }
-function stat(text, iss){
+function stat(text, all){
+  const iss = all.filter(x => !x.opt);
   const by = {}; iss.forEach(i => by[i.type] = (by[i.type] || 0) + 1);
   const ss = splitSent(text).filter(s => wc(s.t) > 1);
-  return {d:dkey(), ts:Date.now(), words:wc(text), n:iss.length, by, tot:ss.length, clean:ss.filter(s => !iss.some(i => i.pos >= s.a && i.pos <= s.b)).length, v:3};
+  return {d:dkey(), ts:Date.now(), words:wc(text), n:iss.length, by, tot:ss.length, clean:ss.filter(s => !iss.some(i => i.pos >= s.a && i.pos <= s.b)).length, v:4};
 }
 /* 错误可以重叠：按边界切段，每处都有自己的编号 */
 function essayHtml(text, iss, from, to){
@@ -2520,8 +2523,8 @@ function formatNote(text){
 }
 function viewCheck(body){
   const $ = within(body);
-  const last = S.checks.filter(c => c.v === 3).slice(-6), max = Math.max(1, ...last.map(c => c.n / Math.max(c.words,1) * 100));
-  body.innerHTML = `<div class="card" id="gInp"><div class="g-h">一次查完，再一处一处改</div><p class="muted" style="margin:0 0 10px;">会先给提示，想看答案随时点开。AI 仍然可能漏，没标出来的地方自己也扫一眼。</p>
+  const last = S.checks.filter(c => c.v === 4).slice(-6), max = Math.max(1, ...last.map(c => c.n / Math.max(c.words,1) * 100));
+  body.innerHTML = `<div class="card" id="gInp"><div class="g-h">一次查完，再一处一处改</div><p class="muted" style="margin:0 0 10px;">语法、中式表达、用词、句子写法一起查，先定稿再讲解，后面不会再换说法。</p>
     <label class="g-lab" for="gEssay">贴入作文，或者口语文字稿</label><textarea id="gEssay" style="min-height:220px;" spellcheck="false" autocorrect="off"></textarea>
     <div class="row g-act"><button class="btn" id="gScan">开始安检</button><button class="btn secondary" id="gBack" hidden>返回刚才的结果</button><span class="muted" id="gWc"></span></div></div>
     <div id="gRes"></div><div id="gOld"></div>
@@ -2548,18 +2551,18 @@ function viewCheck(body){
     input(false); res.innerHTML = '<div class="card loading-box"><div class="spinner"></div>逐句检查中<div class="muted" data-p></div></div>';
     let iss = [], ai = false, note = ''; const cache = {};
     if(hasKey()){
-      try{ const g = await analyse(text, cache, (d, n) => { const p = res.querySelector('[data-p]'); if(p) p.textContent = `已查完 ${d} / ${n} 组，可以先去做别的，结果会留在这里`; });
+      try{ const g = await analyse(text, cache, m => { const p = res.querySelector('[data-p]'); if(p) p.innerHTML = esc(m) + '<br>可以先去做别的，结果会留在这里'; });
         iss = g.iss; ai = true; if(g.failed) note = `有 ${g.failed} 句没查成，过一会儿再安检一次。`;
       }catch(e){ note = 'AI 没连上（' + esc(e.message).slice(0,80) + '），下面只有本地能查的固定错误。'; }
     } else note = '还没填 DeepSeek API Key，下面只有本地能查的固定错误，会漏掉很多。';
-    iss = withLocal(text, iss);
+    if(!ai) iss = withLocal(text, iss);
     S.checks.push(Object.assign(stat(text, iss), {ai})); S.checks = S.checks.slice(-40);
     S.runs.forEach(x => delete x.cache);
     const run = {ts:Date.now(), text, iss, note, ai, fix:text, left:null, cache};
     S.runs = [run].concat(S.runs).slice(0, 5); S.run = run.ts; save();
     b.disabled = false; b.textContent = '开始安检';
     viewer(res, run, acts); drawOld(); ready('check');
-    addHistory({module:'语法攻克·安检', question:'交卷前安检（' + wc(text) + ' 词）', answer:text, ts:Date.now(), taskType:'', feedback:null, gram:iss.length});
+    if(ai) addHistory({module:'语法攻克·安检', question:'交卷前安检（' + wc(text) + ' 词）', answer:text, ts:Date.now(), taskType:'', feedback:null, gram:iss.length});
   };
   if(current()){ input(false); viewer(res, current(), acts); } else input(true);
   drawOld();
@@ -2588,7 +2591,7 @@ function viewer(res, run, acts){
   res.innerHTML = `${run.note ? `<div class="g-box tip" style="margin:0 0 14px;">${run.note}</div>` : ''}
     ${run.legacy ? `<details class="card g-exp"><summary>你之前改到一半的文字</summary><div class="g-essay">${esc(run.legacy)}</div></details>` : ''}
     <div class="g-view"><div class="card g-left"><div class="g-top" style="margin-bottom:6px;"><b data-sum></b><div class="g-links"><button data-again>重新安检</button><button data-other>换一篇</button></div></div>
-      ${L.length ? '<p class="muted g-key" style="margin:0 0 8px;"><i class="y"></i>还没改 <i class="w"></i>改了，在检查 <i class="b"></i>还不对 <i class="g"></i>改对了</p>' : ''}<div class="g-essay" data-txt></div><div data-foot></div></div>
+      ${L.length ? '<p class="muted g-key" style="margin:0 0 8px;"><i class="y"></i>还没改 <i class="w"></i>改了，在检查 <i class="b"></i>还不对 <i class="g"></i>改对了' + (L.some(x => x.opt) ? ' <i class="o"></i>建议' : '') + '</p>' : ''}<div class="g-essay" data-txt></div><div data-foot></div></div>
     <aside class="card g-panel" data-panel></aside></div>`;
   const $ = within(res), txt = $('[data-txt]'), panel = $('[data-panel]'), wide = () => window.matchMedia('(min-width:720px)').matches;
   $('[data-again]').onclick = () => acts.again(run); $('[data-other]').onclick = () => acts.other();
@@ -2597,7 +2600,7 @@ function viewer(res, run, acts){
     let out = '', p = 0;
     U.forEach((u, i) => { out += esc(run.text.slice(p, u.a)) + (edited(u) ? `<span class="g-done ${u.st || 'wait'}" data-u="${i}">${esc(u.cur)}</span>` : essayHtml(run.text, L, u.a, u.b)); p = u.b; });
     txt.innerHTML = out + esc(run.text.slice(p));
-    txt.querySelectorAll('mark').forEach(m => { const x = L[+m.dataset.i]; if(x && x.seen) m.classList.add('seen'); m.onclick = () => show(+m.dataset.i, true); });
+    txt.querySelectorAll('mark').forEach(m => { const x = L[+m.dataset.i]; if(x && x.seen) m.classList.add('seen'); if(x && x.opt) m.classList.add('opt'); m.onclick = () => show(+m.dataset.i, true); });
     txt.querySelectorAll('[data-u]').forEach(m => m.onclick = () => { const i = L.findIndex(x => unitOf(x) === U[+m.dataset.u]); if(i > -1) show(i, true); });
     paintCur();
   }
@@ -2614,8 +2617,8 @@ function viewer(res, run, acts){
     if(r.top < top || r.bottom > bottom) window.scrollBy({top:r.top - (top + bottom) / 2 + r.height / 2, behavior:'smooth'});
   }
   function drawFrame(){
-    const ok = L.filter(x => unitOf(x).st === 'ok').length, foot = $('[data-foot]');
-    $('[data-sum]').textContent = !L.length ? '没有查到明显错误' : ok === L.length ? `${L.length} 处全部改对了` : `共 ${L.length} 处${ok ? `，改对 ${ok} 处` : ''}`;
+    const ok = L.filter(x => unitOf(x).st === 'ok').length, op = L.filter(x => x.opt).length, foot = $('[data-foot]');
+    $('[data-sum]').textContent = !L.length ? '没有查到明显错误' : ok === L.length ? `${L.length} 处全部处理好了` : `${L.length - op} 处错误${op ? `，${op} 处建议` : ''}${ok ? `，已处理 ${ok} 处` : ''}`;
     foot.innerHTML = formatNote(compose()) + (L.length ? `<div class="row g-act"><button class="btn g-start" data-start>从第 ${k + 1} 处开始</button><button class="btn small secondary" data-reveal>${run.all ? '先藏起答案' : '直接显示全部答案'}</button><button class="btn small secondary" data-copy>复制成语法清单的表格行</button></div>` : '');
     const q = s => foot.querySelector(s); if(!L.length) return;
     q('[data-start]').onclick = () => show(k, true);
@@ -2627,10 +2630,11 @@ function viewer(res, run, acts){
     if(!edited(u) || (u.st && u.st !== 'wait') || u.busy) return;
     const v = u.cur, mine = L.filter(x => unitOf(x) === u), same = mine.find(sen);
     const done = (st, errs) => { u.busy = false; if(u.cur !== v){ check(u); return; } u.st = st; u.errs = errs; save(); drawText(); drawFrame(); if(L[k] && unitOf(L[k]) === u) drawResult(u); };
-    if(same && norm(sen(same)) === norm(v)){ done('ok', []); return; }
-    if(!hasKey()){ const left = withLocal(v, []); done(left.length ? 'bad' : 'wait', left); return; }
+    const final = splitSent(orig(u)).reduceRight((o, z) => { const c = (run.cache || {})[z.t], f = (c && c.c) || (sen(mine.find(x => x.at >= u.a + z.a && x.at < u.a + z.b) || {})); return f ? o.slice(0, z.a) + f + o.slice(z.b) : o; }, orig(u));
+    if(same && (norm(final) === norm(v) || norm(sen(same)) === norm(v))){ u.opt = 0; done('ok', []); return; }
+    if(!hasKey() || !same){ const left = withLocal(v, []); done(left.length ? 'bad' : 'wait', left); return; }
     u.busy = true; u.st = 'wait'; drawResult(u);
-    try{ const g = await analyse(v, run.cache || (run.cache = {}), undefined, compose()); if(g.failed) throw new Error('这句没查成'); done(g.iss.length ? 'bad' : 'ok', g.iss); }
+    try{ const g = await judge(orig(u), final, v, mine, u.a); u.opt = g.opt; done(g.errs.length ? 'bad' : 'ok', g.errs); }
     catch(e){ u.busy = false; u.fail = true; if(L[k] && unitOf(L[k]) === u) drawResult(u); u.fail = false; }
   }
   function drawResult(u){
@@ -2638,7 +2642,7 @@ function viewer(res, run, acts){
     if(u.busy) o.innerHTML = '<div class="g-box ref">正在检查这一句，可以先看下一处。</div>';
     else if(u.fail) o.innerHTML = '<div class="g-box tip">没连上，再点一次「检查这句」。</div>';
     else if(!edited(u) || !u.st || u.st === 'wait') o.innerHTML = '';
-    else if(u.st === 'ok') o.innerHTML = '<div class="g-box ok"><h4>这句改对了</h4></div>';
+    else if(u.st === 'ok') o.innerHTML = '<div class="g-box ok"><h4>这句改对了</h4>' + (u.opt ? `还有 ${u.opt} 处建议没改，可改可不改。` : '') + '</div>';
     else o.innerHTML = `<div class="g-box bad"><h4>这句还有 ${u.errs.length} 处</h4>${u.errs.map(e => `<details class="g-exp"><summary><s>${esc(e.quote)}</s>${e.hint ? `<br><span class="g-sm">${esc(e.hint)}</span>` : ''}</summary>${e.fix ? `<div class="g-big"><b>${esc(e.fix)}</b></div>` : ''}${explainInner(e)}</details>`).join('')}</div>`;
   }
   function show(i, tap){
@@ -2647,10 +2651,10 @@ function viewer(res, run, acts){
     k = Math.min(Math.max(i, 0), L.length - 1); if(tap) open = true; run.k = k; save();
     const x = L[k], u = unitOf(x), ui = U.indexOf(u), lastOne = k === L.length - 1, eg = x.eg ? [x.eg] : okPairs(x.same), s = sen(x), has = !!(x.fix || x.why);
     panel.innerHTML = `<div class="g-phead"><button data-prev aria-label="上一处" ${k ? '' : 'disabled'}>‹</button><b>第 ${k+1} / ${L.length} 处</b><button data-next aria-label="下一处" ${lastOne ? 'disabled' : ''}>›</button><button data-x class="g-x" aria-label="收起">收起</button></div>
-      <div class="g-pbody"><span class="g-tag">${esc(x.type)}</span> <mark class="q">${esc(x.quote)}</mark>${part('看哪里', esc(x.hint))}
+      <div class="g-pbody"><span class="g-tag">${esc(x.type)}</span>${x.opt ? '<span class="g-opt">建议，不算错</span> ' : ''} <mark class="q">${esc(x.quote)}</mark>${part('看哪里', esc(x.hint))}
         ${x.rule || (eg.length && !run.all) ? `<details class="g-exp more"><summary>给点提示：看${x.rule ? '规则和' : ''}例子</summary>${part('规则', esc(x.rule))}${part('类似的错', pairs(eg))}</details>` : ''}
         <label class="g-lab" for="gSent">直接在这里改这一句</label><textarea id="gSent" spellcheck="false" autocorrect="off">${esc(u.cur)}</textarea>
-        <div class="g-links left"><button data-undo style="visibility:${edited(u) ? 'visible' : 'hidden'}">恢复原句</button>${ui > 0 && x.type === '一句一个谓语' ? '<button data-join>和上一句一起改</button>' : ''}</div>
+        <div class="g-links left"><button data-undo style="visibility:${edited(u) ? 'visible' : 'hidden'}">恢复原句</button>${ui > 0 && ['一句一个谓语','句子写法'].includes(x.type) ? '<button data-join>和上一句一起改</button>' : ''}</div>
         <div data-res></div><div data-ansbox></div></div>
       <div class="g-pfoot"><button class="btn small secondary" data-chk>检查这句</button><button class="btn small secondary" data-see>看答案</button><button class="btn small" data-go>${lastOne ? '完成' : '下一处'}</button></div>`;
     const P = q => panel.querySelector(q), st = P('#gSent'), un = P('[data-undo]'), jn = P('[data-join]'), see = P('[data-see]'); let t;
