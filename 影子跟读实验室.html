@@ -2892,7 +2892,7 @@ async function translateTexts(texts, apiKey, baseUrl) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'deepseek-chat',
+        model: 'deepseek-v4-pro', ...(/deepseek\.com/.test(baseUrl) ? { thinking: { type: 'disabled' } } : {}),
         messages: [{ role: 'user', content: prompt }],
         temperature: 0.3,
       }),
@@ -3471,7 +3471,7 @@ async function extractIdioms(texts, apiKey, baseUrl) {
     const resp = await fetch(`${baseUrl}/chat/completions`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
-      body: JSON.stringify({ model: 'deepseek-chat', messages: [{ role: 'user', content: prompt }], temperature: 0.3 }),
+      body: JSON.stringify({ model: 'deepseek-v4-pro', ...(/deepseek\.com/.test(baseUrl) ? { thinking: { type: 'disabled' } } : {}), messages: [{ role: 'user', content: prompt }], temperature: 0.3 }),
     });
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const data = await resp.json();

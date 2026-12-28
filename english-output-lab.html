@@ -107,6 +107,72 @@
     main{padding:12px;}
     .upg-table td.yours,.upg-table td.better{width:auto;}
   }
+  /* ===== 语法攻克 ===== */
+  #panel-gram{--ok:#4e6350;--ok-bg:#ebefe8;--ok-bd:#c2d0be;--bad:#9c5148;--bad-bg:#f2e7e5;--bad-bd:#dcbcb5;--tip:#7d6234;--tip-bg:#f4efe2;--tip-bd:#ddd0a8;}
+  #panel-gram .g-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  #panel-gram .g-nav::-webkit-scrollbar{display:none;}
+  #panel-gram .g-nav button{flex:0 0 auto;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid #c8c2b8;background:#fff;color:#5a544d;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;touch-action:manipulation;}
+  #panel-gram .g-nav button.on{background:var(--b2-bg);border-color:var(--blue-dark);color:var(--b2-fg);}
+  #panel-gram .g-nav.sub{margin-top:10px;}
+  #panel-gram .g-nav.sub button{font-size:13px;padding:6px 13px;}
+  #panel-gram .btn{min-height:44px;touch-action:manipulation;font-family:inherit;}
+  #panel-gram .btn.small{font-size:13px;padding:8px 14px;}
+  #panel-gram textarea,#panel-gram input[type=text]{font-size:16px;color:#4a4540;}
+  #panel-gram input[type=text]{width:100%;min-height:44px;border:1px solid #c8c2b8;border-radius:8px;padding:9px 12px;font-family:inherit;background:#fff;}
+  #panel-gram .muted{color:#756e65;line-height:1.7;}
+  #panel-gram .g-zh{font-size:20px;font-weight:700;line-height:1.6;margin:6px 0 12px;}
+  #panel-gram .g-lab{display:block;font-size:13px;color:#756e65;margin:12px 0 6px;}
+  #panel-gram .g-tag{display:inline-block;background:#e8e4de;color:#635c54;border-radius:4px;padding:2px 8px;font-size:12px;margin-right:6px;}
+  #panel-gram .g-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  #panel-gram .g-bar{height:6px;border-radius:3px;background:#e8e4de;margin:10px 0 0;overflow:hidden;}
+  #panel-gram .g-bar i{display:block;height:100%;background:var(--blue);}
+  #panel-gram .g-week{display:flex;gap:6px;align-items:center;font-size:13px;color:#756e65;}
+  #panel-gram .g-week i{width:12px;height:12px;border-radius:50%;border:1.5px solid #b0a99e;display:inline-block;}
+  #panel-gram .g-week i.on{background:var(--blue);border-color:var(--blue);}
+  #panel-gram .g-box{border-radius:8px;padding:12px 14px;margin-top:12px;font-size:15px;line-height:1.75;border:1px solid;overflow-wrap:anywhere;}
+  #panel-gram .g-box.ok{background:var(--ok-bg);border-color:var(--ok-bd);}
+  #panel-gram .g-box.bad{background:var(--bad-bg);border-color:var(--bad-bd);}
+  #panel-gram .g-box.tip{background:var(--tip-bg);border-color:var(--tip-bd);}
+  #panel-gram .g-box.ref{background:#f7f5f1;border-color:#d8d2c8;}
+  #panel-gram .g-box h4{margin:0 0 4px;font-size:15px;}
+  #panel-gram .g-box.ok h4{color:var(--ok);} #panel-gram .g-box.bad h4{color:var(--bad);} #panel-gram .g-box.tip h4{color:var(--tip);}
+  #panel-gram .g-fix{padding:6px 0;} #panel-gram .g-fix+.g-fix{border-top:1px solid var(--bad-bd);}
+  #panel-gram .g-fix s{color:var(--bad);} #panel-gram .g-fix b{color:var(--ok);}
+  #panel-gram .g-two{display:grid;grid-template-columns:1fr;gap:14px;}
+  #panel-gram .g-essay{white-space:pre-wrap;line-height:2;font-size:15.5px;overflow-wrap:anywhere;}
+  #panel-gram .g-essay mark{background:#f0dfb8;color:inherit;border-bottom:2px solid #b08a3e;border-radius:2px;padding:1px 0;cursor:pointer;}
+  #panel-gram .g-essay mark.cur{background:#e6c98a;}
+  #panel-gram .g-essay sup{font-size:11px;font-weight:700;color:#7d6234;margin-left:1px;}
+  #panel-gram .g-iss{border:1px solid #d8d2c8;border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:14.5px;line-height:1.7;overflow-wrap:anywhere;}
+  #panel-gram .g-iss.cur{border-color:#b08a3e;background:#fbf7ec;}
+  #panel-gram .g-opts{display:flex;flex-wrap:wrap;gap:8px;}
+  #panel-gram .g-opts button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid #c8c2b8;background:#fff;color:#4a4540;font-size:15px;font-family:inherit;cursor:pointer;touch-action:manipulation;}
+  #panel-gram .g-opts button.right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700;}
+  #panel-gram .g-opts button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);}
+  #panel-gram .g-sent{font-size:18px;line-height:1.7;}
+  #panel-gram .g-words{display:flex;flex-wrap:wrap;gap:6px 4px;font-size:18px;}
+  #panel-gram .g-words button{min-height:44px;min-width:32px;padding:4px 7px;border:1px solid transparent;border-radius:6px;background:#f7f5f1;color:#4a4540;font-size:17px;font-family:inherit;cursor:pointer;touch-action:manipulation;}
+  #panel-gram .g-words button.s{background:var(--b1-bg);border-color:var(--b1-fg);color:var(--b1-fg);font-weight:700;}
+  #panel-gram .g-words button.v{background:var(--c2-bg);border-color:var(--c2-fg);color:var(--c2-fg);font-weight:700;}
+  #panel-gram .g-words button.miss{border:2px dashed var(--ok);}
+  #panel-gram .g-words span{align-self:center;padding:0 2px;}
+  #panel-gram table.g-data{border-collapse:collapse;font-size:15px;margin:4px 0 8px;} #panel-gram table.g-data td{border:1px solid #d8d2c8;padding:7px 12px;}
+  #panel-gram table.g-data tr:first-child td{background:#f0ede8;font-weight:600;}
+  #panel-gram .g-scroll{overflow-x:auto;}
+  #panel-gram .g-rule{border-top:1px solid #e8e4de;} #panel-gram .g-rule summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 0;cursor:pointer;font-size:15px;font-weight:600;list-style:none;}
+  #panel-gram .g-rule summary::-webkit-details-marker{display:none;}
+  #panel-gram .g-rule summary .nm{flex:1;min-width:0;overflow-wrap:anywhere;}
+  #panel-gram .g-rule summary .st{font-size:12.5px;font-weight:500;color:#756e65;white-space:nowrap;}
+  #panel-gram .g-rule .in{padding:0 0 14px;font-size:14.5px;line-height:1.75;overflow-wrap:anywhere;}
+  #panel-gram .g-h{font-size:16px;font-weight:700;margin:0 0 6px;}
+  #panel-gram .g-hist{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:13.5px;}
+  #panel-gram .g-hist .tr{height:12px;background:#e8e4de;border-radius:6px;overflow:hidden;} #panel-gram .g-hist .tr i{display:block;height:100%;background:#c08a7f;border-radius:6px;}
+  #panel-gram button:focus-visible,#panel-gram summary:focus-visible{outline:2px solid var(--blue-dark);outline-offset:2px;}
+  @media (min-width:820px){#panel-gram .g-two{grid-template-columns:1.25fr 1fr;align-items:start;}}
+  @media (max-width:640px){#panel-gram .card{padding:14px;}#panel-gram .g-act .btn{flex:1 1 auto;}#panel-gram .g-zh{font-size:19px;}}
+  @media (max-width:640px){header{gap:6px;}header .logo small{display:none;}header input[type=password]{font-size:16px;}.tab-btn{min-height:44px;}}
+  #panel-gram,#gRes{scroll-margin-top:60px;}
+  @media (max-width:640px){#panel-gram .g-nav:not(.sub){gap:6px;justify-content:space-between;}#panel-gram .g-nav:not(.sub) button{padding:8px 10px;font-size:13.5px;}}
 </style>
 </head>
 <body>
@@ -122,6 +188,7 @@
 <div class="tabs" id="tabsBar">
   <button class="tab-btn active" data-tab="pic">🖼️ 即兴开口</button>
   <button class="tab-btn" data-tab="c2e">🔁 直觉翻译</button>
+  <button class="tab-btn" data-tab="gram">🧩 语法攻克</button>
   <button class="tab-btn" data-tab="topic">📝 主题输出</button>
   <button class="tab-btn" data-tab="fav">⭐ 收藏夹</button>
   <button class="tab-btn" data-tab="hist">🕘 练习历史</button>
@@ -268,6 +335,13 @@
     <div id="statsBox"></div>
   </div>
 </div>
+<!-- ================= 语法攻克 ================= -->
+<div class="panel" id="panel-gram">
+  <div class="card"><div class="g-nav">
+    <button data-v="today">今日练习</button><button data-v="check">交卷前安检</button><button data-v="spec">专项</button><button data-v="lib">错句库</button>
+  </div></div>
+  <div id="gBody"></div>
+</div>
 </main>
 
 <script>
@@ -335,11 +409,11 @@ async function callDeepSeek(systemPrompt, userMessage, {json=true, temperature=0
   const key = localStorage.getItem('deepseek_api_key') || localStorage.getItem('shadow_deepseek_key');
   if(!key){ alert('请先在右上角填入 DeepSeek API Key'); throw new Error('no api key'); }
   const body = {
-    model:'deepseek-chat',
+    model:'deepseek-v4-pro',
+    thinking:{type:'disabled'}, /* 新模型默认开思考模式，会拖慢并挤掉正文 */
     messages:[{role:'system',content:systemPrompt},{role:'user',content:userMessage}],
     temperature, max_tokens
   };
-  if(json) body.response_format = {type:'json_object'};
   const res = await fetch('https://api.deepseek.com/v1/chat/completions', {
     method:'POST',
     headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
@@ -347,7 +421,9 @@ async function callDeepSeek(systemPrompt, userMessage, {json=true, temperature=0
   });
   if(!res.ok){ const t = await res.text(); throw new Error('DeepSeek API error: '+res.status+' '+t); }
   const data = await res.json();
-  return data.choices[0].message.content;
+  const text = data.choices[0].message.content;
+  if(!text) throw new Error('AI 返回了空内容，请再试一次');
+  return text;
 }
 
 /* 容错 JSON 解析：剥代码块 → 截取首尾大括号 → 修剪尾逗号 */
@@ -1723,6 +1799,624 @@ nextTopic();
 nextC2e();
 updateReviewBanner();
 checkStorage();
+</script>
+<script>
+/* ================= 语法攻克 · 题库 ================= */
+const GRAM_TYPES = ['词性','动词搭配','一句一个谓语','单复数和冠词','主谓一致和时态','中式搭配'];
+/* k: rule=反复错的语法 / zh=中式思维。v: [中文, 参考1, 参考2…]；zh 类第二项是「大白话」 */
+const GRAM_RULES = [
+ {id:'R11',k:'rule',t:'主谓一致和时态',name:'讲过去的事，每个动词都用过去式',mine:'then I clear my mind… I ask… they improve…',tip:'先圈时间词。只要是过去，后面一串动词一个都不能漏。',v:[
+  ['去年我去了云南，在那里住了一周，还交了一些新朋友。','Last year I went to Yunnan, stayed there for a week and made some new friends.'],
+  ['我小时候常常在河边玩，晚上听爷爷讲故事。',"When I was little, I often played by the river and listened to my grandfather's stories in the evening."],
+  ['在上一份工作里，我负责策划活动，而且每周都要开会。','In my last job, I was responsible for planning events and had to attend meetings every week.','In my last job, I was in charge of planning events and had to go to meetings every week.']]},
+ {id:'R06',k:'rule',t:'一句一个谓语',name:'两个完整句子，不能只用逗号连',mine:'…deserves to be encouraged,there are few reasons,Firstly,the process …',tip:'逗号前后各有主语和谓语时，加 and / but / so / while，或者改成句号。',v:[
+  ['网上购物很方便，它还能帮人们省钱。','Online shopping is convenient, and it can also help people save money.','Online shopping is convenient and can also help people save money.'],
+  ['公共交通很便宜，很多人选择坐公交上班。','Public transport is cheap, so many people choose to take the bus to work.'],
+  ['有些人喜欢住在城市，另一些人更喜欢乡村。','Some people like living in cities, while others prefer the countryside.','Some people like living in cities, but others prefer the countryside.']]},
+ {id:'R07',k:'rule',t:'一句一个谓语',name:'am / is / are：该有才有',mine:"I'm prefer / I'm not really miss it / why they interested in this product",tip:'后面是动词，就不要 am / is / are；后面是形容词，就一定要有。',v:[
+  ['我不太喜欢拥挤的地方。',"I don't really like crowded places.","I don't like crowded places very much."],
+  ['很多孩子对科学感兴趣。','Many children are interested in science.','A lot of children are interested in science.'],
+  ['比起咖啡，我更喜欢茶。','I prefer tea to coffee.']]},
+ {id:'R10',k:'rule',t:'主谓一致和时态',name:'单数主语（包括 doing）后面的动词加 s',mine:'competition make them… / leaving from workplace to travel have many benefits',tip:'主语是一件事、一个人，或者 doing something，动词都加 s。这一题别用 can 绕过去。',v:[
+  ['每天锻炼让我更有精力。','Exercising every day gives me more energy.','Exercising every day makes me more energetic.'],
+  ['经济增长带来更多就业机会。','Economic growth creates more job opportunities.','Economic growth brings more job opportunities.'],
+  ['玩太多电子游戏影响学生的成绩。',"Playing too many video games affects students' grades.","Playing too many video games affects students' academic performance."]]},
+ {id:'R09',k:'rule',t:'单复数和冠词',name:'单数可数名词前面要有 a / an',mine:'The trend is good opportunity / in bad mood',tip:'写到 chance、opportunity、mood、job 这类词，回头看一眼前面有没有 a。',v:[
+  ['出国留学是一个学会独立的好机会。','Studying abroad is a good opportunity to learn to be independent.','Studying abroad is a good chance to learn to be independent.'],
+  ['我昨天心情很好。','I was in a good mood yesterday.'],
+  ['稳定的工作能给人安全感。','A stable job can give people a sense of security.']]},
+ {id:'R08',k:'rule',t:'单复数和冠词',name:'one of the + 复数名词',mine:'one of my job was / one of ways to achieve it',tip:'“……之一”说明有很多个，所以名词一定是复数。',v:[
+  ['空气污染是大城市最严重的问题之一。','Air pollution is one of the most serious problems in big cities.'],
+  ['我最好的朋友之一住在北京。','One of my best friends lives in Beijing.'],
+  ['教育是减少贫困最有效的方法之一。','Education is one of the most effective ways to reduce poverty.']]},
+ {id:'R12',k:'rule',t:'主谓一致和时态',name:'过去某天：one day + 过去式',mine:'Someday I get up early… I just sit there…',tip:'someday 是“将来有一天”；讲往事用 one day，后面的动词用过去式。',v:[
+  ['有一天我在街上走着，突然下起了大雨。','One day, I was walking down the street when it suddenly started to rain heavily.','One day, I was walking down the street when it suddenly started raining heavily.'],
+  ['有一天我起得很早，去看了日出。','One day, I got up early and went to watch the sunrise.','One day, I got up very early and went to watch the sunrise.'],
+  ['有一天经理找我谈话，我意识到自己需要改变。','One day, my manager talked to me, and I realised that I needed to change.']]},
+ {id:'R03',k:'rule',t:'动词搭配',name:"it's easy for sb to do",mine:"so i'm easily to stick with it / I was easily to get opportunities",tip:'“我很容易……”不是 I am easily，要说 it is easy for me to do。',v:[
+  ['孩子很容易对手机上瘾。','It is easy for children to become addicted to their phones.','It is easy for children to get addicted to their phones.'],
+  ['我很容易就能跟陌生人交上朋友。','It is easy for me to make friends with strangers.'],
+  ['刚毕业的人不容易找到稳定的工作。','It is not easy for recent graduates to find a stable job.']]},
+ {id:'R04',k:'rule',t:'动词搭配',name:'avoid + doing',mine:'learn how to avoid to distract from other trivial things',tip:'avoid 后面直接接 doing，不接 to do。',v:[
+  ['政府应该避免把所有的钱都花在大城市上。','Governments should avoid spending all their money on big cities.'],
+  ['我尽量避免在高峰期坐地铁。','I try to avoid taking the underground during rush hour.','I try to avoid taking the subway during rush hour.'],
+  ['学生很难避免拿自己和别人比较。','It is hard for students to avoid comparing themselves with others.']]},
+ {id:'R05',k:'rule',t:'动词搭配',name:'after / before / without + doing',mine:'after finish it / After graduate / without worry about their job',tip:'after、before、without 后面不能直接放动词原形，要用 doing；after、before 也可以接完整的句子。',v:[
+  ['很多年轻人没做计划就辞职了。','Many young people quit their jobs without making a plan.'],
+  ['下班以后，我通常去公园散步。','After finishing work, I usually go for a walk in the park.','After I finish work, I usually go for a walk in the park.'],
+  ['人们在网上分享信息之前应该先核实。','People should check information before sharing it online.','People should check information before they share it online.']]},
+ {id:'R01',k:'rule',t:'词性',name:'I appreciate… / I am grateful to sb for…',mine:"i'm very appreciate i have a friend like her",tip:'appreciate 是动词，前面不加 am；grateful 是形容词，用 grateful to 人 for 事。',v:[
+  ['我很感谢老师一直鼓励我。','I am really grateful to my teacher for always encouraging me.','I really appreciate my teacher always encouraging me.'],
+  ['很多学生感激学校提供的经济支持。','Many students appreciate the financial support their schools provide.','Many students are grateful to their schools for providing financial support.'],
+  ['我很感激你花时间听我说话。','I really appreciate you taking the time to listen to me.','I am really grateful to you for taking the time to listen to me.']]},
+ {id:'R02',k:'rule',t:'词性',name:'更了解：understand … better',mine:'this ai tool … more understand me',tip:'“更了解”不是 more understand，better 放在后面：understand me better。',v:[
+  ['旅行帮助年轻人更好地了解不同的文化。','Travelling helps young people understand different cultures better.','Travelling helps young people better understand different cultures.'],
+  ['这门课让我更了解自己的国家。','This course helped me understand my own country better.'],
+  ['父母应该更了解自己的孩子。','Parents should understand their children better.']]},
+
+ {id:'C01',k:'zh',t:'中式搭配',name:'谁有看法？人才有看法',mine:'this thing has different opinions',tip:'“这件事有不同看法”里，有看法的是人。主语换成 people。',v:[
+  ['关于这个问题，社会上有不同的看法。','人们对这个问题有不同看法。','People have different views on this issue.','People have different opinions on this issue.'],
+  ['关于孩子要不要用手机，争议很大。','人们对孩子该不该用手机意见不一。','People disagree about whether children should use mobile phones.'],
+  ['关于是否应该禁止广告，大家的意见不统一。','人们对该不该禁止广告意见不一。','People have different views on whether advertising should be banned.']]},
+ {id:'C02',k:'zh',t:'中式搭配',name:'事情自己做不了，是“帮助人”做',mine:'competition can find their own weakness',tip:'先问：这个动作真是主语做的吗？不是，就用 help people do。',v:[
+  ['竞争能发现自己的弱点。','竞争帮助人们发现自己的弱点。','Competition helps people find their own weaknesses.','Competition helps people discover their own weaknesses.'],
+  ['旅行可以开阔眼界。','旅行帮助人们开阔眼界。','Travelling can help people broaden their horizons.','Travelling can broaden people’s horizons.'],
+  ['团队合作能学会尊重别人。','团队合作教人们尊重别人。','Teamwork teaches people to respect others.','Teamwork helps people learn to respect others.']]},
+ {id:'C03',k:'zh',t:'中式搭配',name:'梦想成真：make … come true',mine:'this trip Achieved my dream',tip:'人可以 achieve a goal；“这件事让梦想实现”用 make a dream come true。',v:[
+  ['这次旅行实现了我小时候的梦想。','这次旅行让我小时候的梦想成真了。','This trip made my childhood dream come true.'],
+  ['这份奖学金实现了他留学的梦想。','这份奖学金让他留学的梦想成真了。','This scholarship made his dream of studying abroad come true.'],
+  ['努力工作不一定能实现每个人的梦想。','努力工作不一定让每个人的梦想成真。',"Hard work does not always make everyone's dreams come true."]]},
+ {id:'C04',k:'zh',t:'中式搭配',name:'很喜欢：really like，不是 very like',mine:'I very like riding bicycle',tip:'very 不能直接修饰动词。动词前用 really，或者句尾用 very much。',v:[
+  ['我很喜欢骑车。','我真的喜欢骑车。','I really like riding my bike.','I really like cycling.','I like cycling very much.'],
+  ['我妈妈很喜欢在家做饭。','我妈妈真的喜欢在家做饭。','My mother really enjoys cooking at home.','My mother really likes cooking at home.'],
+  ['很多老人很喜欢住在安静的地方。','很多老人真的喜欢住在安静的地方。','Many older people really like living in quiet places.']]},
+ {id:'C05',k:'zh',t:'中式搭配',name:'看更大的世界：see more of the world',mine:'they can encounter more big world',tip:'世界没有变大，是你看到的部分变多了：see more of the world。',v:[
+  ['年轻人应该出去看看更大的世界。','年轻人应该出去，看到世界更多的样子。','Young people should go out and see more of the world.'],
+  ['工作几年后，她想去看看更大的世界。','工作几年后，她想看到世界更多的样子。','After working for a few years, she wanted to see more of the world.'],
+  ['网络让孩子看到了更大的世界。','网络让孩子看到世界更多的样子。','The internet allows children to see more of the world.','The internet lets children see more of the world.']]},
+ {id:'C06',k:'zh',t:'中式搭配',name:'“状态”不用 status，直接说感觉怎样',mine:'it depends on my status / his good status comes back',tip:'status 多指身份、地位。说人的状态，用 feel 或 life。',v:[
+  ['休息之后，他的状态好多了。','休息之后，他感觉好多了。','After taking a break, he felt much better.','After having a rest, he felt much better.'],
+  ['要不要出门，看我当天的状态。','我出不出门，看我那天感觉怎样。',"Whether I go out depends on how I feel that day.","Whether I go out depends on how I'm feeling that day."],
+  ['我更喜欢自己现在的状态。','我更喜欢我现在的生活。','I prefer my life now.','I prefer the life I have now.']]},
+ {id:'C07',k:'zh',t:'中式搭配',name:'生活方式：way of life',mine:'the old life model / new life sample',tip:'“生活方式”是 way of life 或 lifestyle，不是 life model。',v:[
+  ['辞职后，我想尝试一种新的生活方式。','辞职后，我想试试另一种生活方式。','After quitting my job, I wanted to try a new way of life.','After quitting my job, I wanted to try a different way of life.'],
+  ['科技改变了人们的生活方式。','科技改变了人们怎样生活。','Technology has changed the way people live.',"Technology has changed people's way of life."],
+  ['城市里的生活方式不太健康。','住在城市里的人生活得不太健康。','People who live in cities often have an unhealthy lifestyle.','The way of life in cities is not very healthy.']]},
+ {id:'C08',k:'zh',t:'中式搭配',name:"离不开：can't live without / rely on",mine:'I cannot live them in my life',tip:'“离不开”就是“没有它没法过”：别漏掉 without。',v:[
+  ['现在很多人离不开手机。','现在很多人没有手机就没法生活。',"Many people cannot live without their phones these days.","These days, many people can't live without their phones."],
+  ['我工作的时候离不开 AI 工具。','我工作的时候很依赖 AI 工具。','I rely on AI tools at work.','I rely heavily on AI tools at work.'],
+  ['小城市的发展离不开旅游业。','小城市靠旅游业发展。','Small cities rely on tourism to develop.','The development of small cities depends on tourism.']]},
+ {id:'C09',k:'zh',t:'中式搭配',name:'分配时间：manage / allocate time',mine:'how to attribute their time',tip:'attribute 是“归因于”。安排时间用 manage，分配时间用 allocate。',v:[
+  ['学生需要学会怎样分配时间。','学生需要学会怎样管理时间。','Students need to learn how to manage their time.','Students need to learn how to allocate their time.'],
+  ['我不太会分配工作和生活的时间。','我不太擅长平衡工作和生活。',"I'm not very good at balancing work and life.",'I am not very good at balancing my work and life.'],
+  ['家长应该教孩子合理安排时间。','家长应该教孩子怎样把时间管理好。','Parents should teach their children how to manage their time well.']]},
+ {id:'C10',k:'zh',t:'中式搭配',name:'已经是事实：even though，不是 even if',mine:'even if I didn’t have …（已经是事实）',tip:'even if 是“就算（还没发生）”；已经发生的事用 even though。',v:[
+  ['虽然我现在没有稳定的收入，但我很开心。','尽管没有稳定的收入，我很开心。',"I'm really happy even though I don't have a stable income.","Even though I don't have a stable income, I'm really happy."],
+  ['虽然下着雨，他们还是去爬山了。','尽管在下雨，他们还是去爬山了。','They went hiking even though it was raining.','Even though it was raining, they still went hiking.'],
+  ['虽然票价很贵，很多人还是去看了演出。','尽管票很贵，很多人还是去看了演出。','Many people went to the show even though the tickets were expensive.','Even though the tickets were expensive, many people still went to the show.']]},
+ {id:'C11',k:'zh',t:'中式搭配',name:'给我任务：give sb a task',mine:'my leader set a new task to me',tip:'give / assign 后面先放人，再放东西。工作里的“领导”是 manager。',v:[
+  ['领导给我布置了一个新任务。','经理给了我一个新任务。','My manager gave me a new task.','My manager assigned me a new task.'],
+  ['老师每天给我们布置很多作业。','老师每天给我们很多作业。','Our teacher gives us a lot of homework every day.','Our teachers give us a lot of homework every day.'],
+  ['公司给新员工安排了三天的培训。','公司给了新员工三天的培训。','The company gave new employees three days of training.']]},
+ {id:'C12',k:'zh',t:'中式搭配',name:'做决定、交朋友：固定用 make',mine:'I did that decision / get this friendship',tip:'make a decision，make friends with sb，make progress：这几个都用 make。',v:[
+  ['我花了很长时间才做出这个决定。','做这个决定花了我很长时间。','It took me a long time to make this decision.','It took me a long time to make that decision.'],
+  ['旅行的时候，我和一个当地女孩成了朋友。','旅行的时候，我交了一个朋友，她是当地女孩。','I made friends with a local girl during my trip.','During the trip, I made friends with a local girl.'],
+  ['年轻人应该自己做决定。','年轻人应该自己做决定，不靠别人。','Young people should make their own decisions.','Young people should make decisions on their own.']]}
+];
+
+/* 句子升级：zh 不需要，直接给两句 */
+const GRAM_UP = [
+ {id:'U1',need:'which',a:'Many people work from home.',b:'This saves them a lot of time.',ref:['Many people work from home, which saves them a lot of time.'],tip:'which 前面加逗号，指前面整件事；which 后面不要再写 this。'},
+ {id:'U2',need:'although',a:'Electric cars are expensive.',b:'They are better for the environment.',ref:['Although electric cars are expensive, they are better for the environment.','Electric cars are better for the environment, although they are expensive.'],tip:'有 although 就不能再写 but。'},
+ {id:'U3',need:'who',a:'Some children grow up in the countryside.',b:'They often spend more time outdoors.',ref:['Children who grow up in the countryside often spend more time outdoors.'],tip:'who 从句紧跟在人后面，全句只留一个主要谓语 spend。'},
+ {id:'U4',need:'by doing',a:'Cities can reduce traffic.',b:'They can improve public transport.',ref:['Cities can reduce traffic by improving public transport.'],tip:'by 后面用 doing，表示“通过……”。'},
+ {id:'U5',need:'if',a:'Museums become free.',b:'More young people will visit them.',ref:['If museums become free, more young people will visit them.','More young people will visit museums if they become free.'],tip:'if 从句用一般现在时，主句才用 will。'},
+ {id:'U6',need:'分词开头（doing …, 主语 …）',a:'She felt tired of her job.',b:'She decided to take a year off.',ref:['Feeling tired of her job, she decided to take a year off.'],tip:'开头 doing 的动作，必须是后面主语做的。'},
+ {id:'U7',need:'while',a:'Older people prefer to read newspapers.',b:'Younger people get their news online.',ref:['Older people prefer to read newspapers, while younger people get their news online.','While older people prefer to read newspapers, younger people get their news online.'],tip:'while 表示对比，写作里很好用。'},
+ {id:'U8',need:'not only … but also',a:'Exercise improves physical health.',b:'It reduces stress.',ref:['Exercise not only improves physical health but also reduces stress.'],tip:'两边的词形要一致：improves … reduces。'},
+ {id:'U9',need:'what（名词从句当主语）',a:'Students need something.',b:'It is more practical experience.',ref:['What students need is more practical experience.'],tip:'What students need 整块当主语，后面接 is。'},
+ {id:'U10',need:'被动（is / are done）',a:'People throw away a lot of food.',b:'This happens every day.',ref:['A lot of food is thrown away every day.'],tip:'food 不可数，用 is；throw 的过去分词是 thrown。'},
+ {id:'U11',need:'because of',a:'Some species are disappearing.',b:'The climate is changing.',ref:['Some species are disappearing because of climate change.'],tip:'because of 后面只能放名词，不能放句子。'},
+ {id:'U12',need:'the + 比较级, the + 比较级',a:'Children read more.',b:'Their vocabulary becomes larger.',ref:['The more children read, the larger their vocabulary becomes.'],tip:'两边都把比较级提前，再接主语和动词。'}
+];
+
+/* 听力填空预判：完全本地判对错 */
+const GRAM_POS = ['单数名词','复数名词','不可数名词','形容词','动词原形','数字/时间'];
+const GRAM_LIS = [
+ {s:'Members can hire a ____ from the front desk.',p:'单数名词',o:['towel','towels','a towel'],a:'towel',w:'前面有 a，所以是单数可数名词；a 已经印在题目里，不用再写一遍。'},
+ {s:'Visitors should bring their own ____ for the walk.',p:'复数名词',o:['boot','boots','booting'],a:'boots',w:'own 后面是名词；靴子成双，前面又没有 a，用复数。'},
+ {s:'The old theatre is being turned into a ____ centre.',p:'形容词',o:['medicine','medical','medically'],a:'medical',w:'空在 centre 前面，起修饰作用，用形容词 medical。'},
+ {s:'The course includes three ____ in the second term.',p:'复数名词',o:['project','projects','projecting'],a:'projects',w:'three 后面一定是复数，别漏 s。'},
+ {s:'There is not enough ____ in the main hall.',p:'不可数名词',o:['light','lights','lightly'],a:'light',w:'there is 加 enough，后面用不可数名词。看到 is 就知道不加 s。'},
+ {s:'Applicants need to ____ a form online.',p:'动词原形',o:['complete','completes','completion'],a:'complete',w:'need to 后面接动词原形。'},
+ {s:'The path can be ____ after heavy rain.',p:'形容词',o:['danger','dangerous','dangerously'],a:'dangerous',w:'be 后面说路“怎么样”，用形容词。'},
+ {s:'She asked for two ____ from previous employers.',p:'复数名词',o:['reference','references','referring'],a:'references',w:'two 后面是复数。你以前把 references 写成过 reference。'},
+ {s:'He is saving up for a ____.',p:'单数名词',o:['car','cars','a car'],a:'car',w:'空前已经有 a，只填 car。如果题目里没有 a，就要写 a car。先看清空格前面有什么。'},
+ {s:'The museum offers free ____ to students.',p:'不可数名词',o:['enter','entry','entries'],a:'entry',w:'free 是形容词，后面要名词；“免费入场”是 free entry，不可数。'},
+ {s:'The new suitcase does not have any ____.',p:'复数名词',o:['wheel','wheels','wheeled'],a:'wheels',w:'any 后面接可数名词时用复数。这个词你以前漏过 s。'},
+ {s:'The workshop starts at ____ every Saturday.',p:'数字/时间',o:['9.30','Monday','the hall'],a:'9.30',w:'starts at 后面是钟点，听的时候专门抓数字；要小心说话人中途改口。'},
+ {s:'You will learn some useful ____ language for work.',p:'形容词',o:['technique','technical','technically'],a:'technical',w:'空在 language 前面，要形容词。你以前填过 technique。'},
+ {s:'Staff must ____ their badges at all times.',p:'动词原形',o:['wear','wears','wearing'],a:'wear',w:'must 后面接动词原形，不加 s，也不加 ing。'}
+];
+
+/* 口语时态三连 */
+const GRAM_TENSE = [
+ {id:'T1',zh:'周末',q:['What do you usually do at weekends?','What did you do last weekend?','Do you think people will have more free time in the future?']},
+ {id:'T2',zh:'出行',q:['How do you usually travel around your city?','Tell me about a journey you took recently.','How will people travel in the future?']},
+ {id:'T3',zh:'做饭',q:['How often do you cook?','What did you cook the last time you made a meal?','Do people in your country cook less than they did in the past?']},
+ {id:'T4',zh:'手机',q:['What do you use your phone for?','When did you get your first phone?','How have phones changed the way people communicate?']},
+ {id:'T5',zh:'学习英语',q:['How do you practise your English?','What did you find difficult when you started learning it?','Will English still be important in twenty years?']},
+ {id:'T6',zh:'朋友',q:['How often do you see your friends?','How did you meet your best friend?','Why do people sometimes lose touch with their friends?']},
+ {id:'T7',zh:'工作',q:['What do you do these days?','What was your last job like?','How will technology change people’s jobs?']},
+ {id:'T8',zh:'天气',q:['What is the weather like in your hometown?','Tell me about a time when the weather changed your plans.','Has the weather in your country changed in recent years?']}
+];
+const GRAM_TENSE_TAG = ['现在的习惯 → 一般现在时','过去的事 → 过去式，一串都要','大家 / 变化 / 将来 → 现在时、现在完成时或 will'];
+
+/* 找主干：*主语核心词*  _谓语动词_ */
+const GRAM_TRUNK = [
+ {s:'The *number* of people who work from home _has risen_ sharply since 2020 .',zh:'在家工作的人数从 2020 年以来大幅上升。',w:'who work from home 修饰 people。主语核心词是 number，所以用 has。'},
+ {s:'*Students* who live far from campus often _miss_ the first class of the day .',zh:'住得离校园远的学生常常赶不上当天第一节课。',w:'live 是 who 从句里的动词，不是全句的谓语。'},
+ {s:'*Walking* to work every day _improves_ both physical and mental health .',zh:'每天走路上班对身心健康都有好处。',w:'Walking to work 是一件事，算单数，所以 improves 加 s。'},
+ {s:'The *museum* , which was built in the 1890s , _attracts_ thousands of visitors each year .',zh:'这座建于 19 世纪 90 年代的博物馆每年吸引成千上万的游客。',w:'两个逗号中间的内容先拿掉，主干就出来了。'},
+ {s:'One *reason* for the change _is_ the falling cost of solar panels .',zh:'这一变化的一个原因是太阳能板成本下降。',w:'for the change 是修饰，核心词是 reason，用 is。'},
+ {s:'The *skills* that children learn through play _help_ them later in life .',zh:'孩子在玩耍中学到的技能，对他们以后的人生有帮助。',w:'that children learn through play 修饰 skills；skills 是复数，用 help。'},
+ {s:'Despite the heavy rain , *thousands* of fans _waited_ outside the stadium for hours .',zh:'尽管下着大雨，成千上万的粉丝还是在体育场外等了好几个小时。',w:'Despite 后面只是名词短语，里面没有主语和谓语。'},
+ {s:'The *results* of the study , published last month , _suggest_ that sleep affects memory .',zh:'上个月发表的研究结果表明，睡眠会影响记忆。',w:'published last month 是补充说明，不是谓语。真正的谓语是 suggest。'},
+ {s:'In many countries , the *cost* of raising children _prevents_ couples from having larger families .',zh:'在很多国家，养育孩子的花费使夫妻不愿生更多孩子。',w:'raising children 跟在 of 后面，核心词还是 cost，所以 prevents 加 s。'}
+];
+
+/* 小作文语法 */
+const GRAM_T1 = [
+ {id:'G1',d:[['年份','2000','2020'],['乘客（百万）','20','45']],zh:'写一句：乘客数量从多少升到多少。',ref:['The number of passengers rose from 20 million in 2000 to 45 million in 2020.','The number of passengers increased from 20 million in 2000 to 45 million in 2020.'],rule:'过去的数据用过去式；from … to …；million 前有数字时不加 s',tip:'主语是 the number of passengers，不是 passengers。'},
+ {id:'G2',d:[['年份','2010','2015'],['咖啡销量（吨）','300','150']],zh:'写一句：咖啡销量减半。',ref:['Coffee sales halved between 2010 and 2015.','Coffee sales fell by half between 2010 and 2015.'],rule:'过去式；between … and …；下降幅度用 by',tip:'by 表示“降了多少”，to 表示“降到多少”。'},
+ {id:'G3',d:[['国家','A 国','B 国'],['在线购物比例','60%','30%']],zh:'写一句：A 国的比例是 B 国的两倍。',ref:['The percentage of people shopping online in Country A was twice as high as that in Country B.','The proportion of online shoppers in Country A was twice as high as that in Country B.'],rule:'倍数：twice as high as；比较时用 that 代替 percentage',tip:'不能直接和 Country B 比，要和 that in Country B 比。'},
+ {id:'G4',d:[['年份','1990','2000','2010'],['人口（万）','50','50','50']],zh:'写一句：人口在这段时间保持不变。',ref:['The population remained stable at 500,000 between 1990 and 2010.','The population stayed the same at 500,000 between 1990 and 2010.'],rule:'remain / stay 后面接形容词；过去式；at + 数字',tip:'remain 是动词，不要写 was remained。'},
+ {id:'G5',d:[['交通方式','汽车','公交','自行车'],['比例','55%','30%','15%']],zh:'写一句：汽车是最受欢迎的方式，占 55%。',ref:['Cars were the most popular form of transport, accounting for 55% of all journeys.','The car was the most popular form of transport, accounting for 55% of all journeys.'],rule:'最高级前加 the；逗号后面用 accounting for，不能再放一个完整句子',tip:'accounting for 是分词，这样就不会出现逗号连句。'},
+ {id:'G6',d:[['年份','2020','2030（预测）'],['电动车（万辆）','100','400']],zh:'写一句：预计到 2030 年升到 400 万。',ref:['The number of electric cars is expected to reach 4 million by 2030.','The number of electric cars is predicted to rise to 4 million by 2030.'],rule:'预测用 is expected to / is predicted to do；by + 年份',tip:'the number 是单数，用 is。'},
+ {id:'G7',d:[['年份','2005','2010','2015'],['游客（万）','30','80','40']],zh:'写一句：先升到最高点，然后下降。',ref:['The number of tourists peaked at 800,000 in 2010 before falling to 400,000 in 2015.','The number of tourists rose to a peak of 800,000 in 2010 and then fell to 400,000 in 2015.'],rule:'peak at + 数字；before + doing；过去式',tip:'before 后面用 falling，不用 fell。'},
+ {id:'G8',d:[['步骤','1','2'],['内容','收集玻璃瓶','清洗玻璃瓶']],zh:'流程图：写一句，瓶子先被收集，然后被清洗。',ref:['First, the glass bottles are collected, and then they are washed.','The glass bottles are first collected and then washed.','The glass bottles are collected and then cleaned.'],rule:'流程图用一般现在时的被动：are collected',tip:'瓶子自己不会收集，所以用被动。'},
+ {id:'G9',d:[['地图','1990','现在'],['村子东边','农田','停车场']],zh:'地图题：写一句，农田被停车场取代了。',ref:['The farmland to the east of the village has been replaced by a car park.','The farmland in the east of the village has been replaced by a car park.','The farmland in the east of the village has been replaced with a car park.'],rule:'从过去变到现在：has been replaced by',tip:'farmland 不可数，用 has；a car park 别漏 a。'},
+ {id:'G10',d:[['','整体趋势'],['A、B','上升'],['C','下降']],zh:'写一句 overview：总体来看，A 和 B 上升，C 下降。',ref:['Overall, the figures for A and B rose, while the figure for C fell.','Overall, the figures for A and B increased, while the figure for C decreased.'],rule:'Overall, + 句子；while 连接对比；过去式',tip:'overview 不写具体数字，只写大方向。'}
+];
+(function(){
+KEYS.gram = 'eol_grammar';           /* 加进 KEYS 后，「完整备份 / 导入」会自动包含语法进度 */
+const DAY = 86400000, root = $('#panel-gram'), body = $('#gBody');
+const dkey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+const addDays = (k, n) => { const [y,m,d] = k.split('-').map(Number); return dkey(new Date(y, m-1, d+n, 12).getTime()); };
+const blank = () => ({it:{}, custom:[], extra:{}, days:{}, today:null, checks:[], draft:'', sub:{}});
+const load = () => Object.assign(blank(), LS.get(KEYS.gram, {}));
+let S = load();
+const save = () => { S.ts = Date.now(); LS.set(KEYS.gram, S); };
+/* 「语法清单」同步来的条目：同目录的 grammar-list.js，每次打开都取最新 */
+const listItems = () => ((window.GRAM_LIST && Array.isArray(window.GRAM_LIST.items)) ? window.GRAM_LIST.items : []).filter(x => x && /^L\d+$/.test(x.id) && Array.isArray(x.v) && x.v.length)
+  .map(x => Object.assign({k:'rule'}, x)).sort((a,b) => (b.n||1) - (a.n||1) || String(b.d||'').localeCompare(String(a.d||'')) || a.id.localeCompare(b.id));
+const allRules = () => GRAM_RULES.concat(listItems(), S.custom);
+const rule = id => allRules().find(r => r.id === id);
+const variants = r => r.v.concat(S.extra[r.id] || []);
+const prog = id => S.it[id] || {step:0, due:'', n:0};
+const h = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+
+/* ---------- AI ---------- */
+const hasKey = () => !!(localStorage.getItem('deepseek_api_key') || localStorage.getItem('shadow_deepseek_key'));
+async function ask(sys, user, max = 3000){
+  for(let i = 0; i < 2; i++){
+    const p = tolerantParse(await callDeepSeek(sys, user, {json:false, temperature:0.1, max_tokens:max}));
+    if(p) return p;
+  }
+  throw new Error('AI 返回的内容读不出来');
+}
+const STRICT = `判断标准（非常重要）：
+- 只有确定违反英语语法、或者固定搭配明显用错，才算错误。拿不准就不要报。
+- 换一种正确的说法不算错；英式和美式拼写、用法都算对；大小写和句末标点不算错。
+- 文风、词汇高级程度、是否简洁，都不是错误。
+- 逐字引用学习者写的内容，不要改动引文。
+- 用中文解释，只说这一处错在哪，不超过 40 字，不用语法术语堆砌。
+- 只输出 JSON，不要任何其他文字。`;
+const GRADE_SYS = `你是严谨的雅思写作语法老师，批改中国学习者写的一句英文。
+${STRICT}
+输出：{"used":true或false,"target_ok":true或false,"must_fix":[{"wrong":"原文片段","right":"改正后的片段","why":"中文解释","type":"类别"}],"corrected":"在学习者原句上只改错误得到的完整句子","better":"可选，一条更自然的说法，没有就空字符串"}
+- used：这句话有没有用到「要练的规则」。绕开了就是 false。
+- target_ok：要练的规则用对了没有。
+- must_fix 只放真正的错误，没有就是空数组。意思和题目明显不符也放进来，type 写「意思不符」。
+- type 只能从这些里选：${GRAM_TYPES.join('、')}、拼写、意思不符。`;
+const flat = s => String(s||'').toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
+const norm = s => flat(s).replace(/\bcan't\b|\bcannot\b/g,'can not').replace(/n't\b/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/\bit's\b/g,'it is')
+  .replace(/[^a-z0-9%.' ]+/g,' ').replace(/\.(?!\d)/g,' ').replace(/\s+/g,' ').trim();
+const cleanFix = (list, ans) => (Array.isArray(list) ? list : []).filter(f => f && f.wrong && f.right && norm(f.wrong) !== norm(f.right) && (f.type === '意思不符' || flat(ans).includes(flat(f.wrong))));
+
+/* ---------- 语音输入（浏览器支持才显示） ---------- */
+function speech(btn, ta){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ btn.remove(); return; }
+  let rec = null, on = false; const label = btn.textContent;
+  btn.onclick = () => {
+    if(on){ rec.stop(); return; }
+    rec = new SR(); rec.lang = 'en-US'; rec.continuous = true;
+    rec.onresult = e => { for(let i = e.resultIndex; i < e.results.length; i++) if(e.results[i].isFinal) ta.value += (ta.value ? ' ' : '') + e.results[i][0].transcript.trim(); };
+    rec.onerror = () => { btn.textContent = '这台设备用不了，请打字'; btn.disabled = true; };
+    rec.onend = () => { on = false; if(!btn.disabled) btn.textContent = label; };
+    try{ rec.start(); on = true; btn.textContent = '⏹ 说完了'; }catch(e){}
+  };
+}
+
+/* ---------- 通用造句练习：q = {top, ruleName, refs, tip, plain, ph, prompt} ---------- */
+function practice(box, q, onResult, onNext, nextText = '下一题'){
+  let hint = false, first = true;
+  box.innerHTML = q.top +
+    (q.plain ? `<label class="g-lab" for="gPlain">先改成大白话：谁，做了什么？（心里想好也行）</label><input type="text" id="gPlain" autocomplete="off">` : '') +
+    `<label class="g-lab" for="gAns">${q.ph || '写成英文'}</label><textarea id="gAns" style="min-height:92px;" autocapitalize="sentences" autocorrect="off" spellcheck="false"></textarea>
+     <div class="row g-act"><button class="btn" id="gGo">提交</button><button class="btn secondary" id="gHint">看提示</button></div><div id="gOut"></div>`;
+  const ta = $('#gAns'), out = $('#gOut'), go = $('#gGo'), hb = $('#gHint');
+  hb.onclick = () => { hint = true; hb.disabled = true; out.innerHTML = `<div class="g-box tip"><h4>提示</h4>${q.plain ? '大白话：' + esc(q.plain) + '<br>' : ''}${esc(q.tip)}</div>`; };
+  ta.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); go.click(); } });
+  const refBox = () => `<div class="g-box ref"><b>参考</b><br>${q.refs.map(esc).join('<br>')}</div>`;
+  const ruleBox = () => `<div class="g-box tip"><h4>${esc(q.ruleName)}</h4>${esc(q.tip)}</div>`;
+  const finish = (ok, fixes, ans) => { if(first){ first = false; onResult(ok && !hint, {hint, ok, fixes, ans}); } };
+  const nextRow = () => { const r = h(`<button class="btn">${nextText}</button>`); r.className = 'row'; r.firstChild.onclick = onNext; out.appendChild(r); return r; };
+  const lock = () => { go.style.display = 'none'; hb.style.display = 'none'; };
+
+  function selfCheck(ans, why){
+    lock();
+    out.innerHTML = `<div class="g-box ref">${why}<br><b>参考</b><br>${q.refs.map(esc).join('<br>')}</div>` + ruleBox() +
+      `<div class="row g-act"><button class="btn" id="gYes">我写对了</button><button class="btn secondary" id="gNo">有错，过几天再练</button></div>`;
+    $('#gYes').onclick = () => { finish(true, [], ans); onNext(); };
+    $('#gNo').onclick = () => { finish(false, [], ans); onNext(); };
+  }
+  go.onclick = async () => {
+    const ans = ta.value.trim();
+    if(!ans){ ta.focus(); return; }
+    if(q.refs.some(r => norm(r) === norm(ans))){
+      lock(); out.innerHTML = `<div class="g-box ok"><h4>全对</h4>${hint ? '这次看了提示，不算进度，过两天再来一次。' : '和参考句一致。'}</div>` + ruleBox();
+      finish(true, [], ans); nextRow(); return;
+    }
+    if(!hasKey()){ selfCheck(ans, '还没填 DeepSeek API Key，先自己对照。'); return; }
+    go.disabled = true; go.textContent = '批改中…';
+    let g;
+    try{
+      g = await ask(GRADE_SYS, `题目：${q.prompt}\n要练的规则：${q.ruleName}（${q.tip}）\n参考答案（不是唯一答案）：${q.refs.join(' / ')}\n学习者写的：${ans}`);
+    }catch(e){ go.disabled = false; go.textContent = '提交'; selfCheck(ans, 'AI 没连上（' + esc(e.message).slice(0,80) + '），先自己对照。'); return; }
+    go.disabled = false; go.textContent = '提交';
+    const fixes = cleanFix(g.must_fix, ans), ok = g.target_ok !== false && g.used !== false;
+    if(g.used === false && !fixes.length){
+      out.innerHTML = `<div class="g-box tip"><h4>句子没错，但绕开了要练的结构</h4>${esc(q.ruleName)}。用它再写一遍。</div>`; ta.focus(); return;
+    }
+    finish(ok, fixes, ans);
+    const list = fixes.map(f => `<div class="g-fix"><s>${esc(f.wrong)}</s> → <b>${esc(f.right)}</b><br>${esc(f.why)}</div>`).join('');
+    const better = g.better && norm(g.better) !== norm(ans) ? `<div class="g-box ref"><b>也可以这样说（不是错误）</b><br>${esc(g.better)}</div>` : '';
+    if(!fixes.length && ok){
+      lock(); out.innerHTML = `<div class="g-box ok"><h4>${hint ? '写对了，这次看了提示，不算进度' : '写对了'}</h4></div>` + ruleBox() + better + refBox(); nextRow(); return;
+    }
+    lock();
+    const target = fixes.length ? (g.corrected || q.refs[0]) : q.refs[0];
+    out.innerHTML = `<div class="g-box bad"><h4>${ok ? '要练的写对了，其他地方要改' : '这个点还要再练'}</h4>${list || '要练的结构没用对，看下面的规则。'}</div>` + ruleBox() + better + refBox() +
+      `<label class="g-lab" for="gRe">不看上面，把正确的句子完整写一遍</label><textarea id="gRe" style="min-height:76px;" autocorrect="off" spellcheck="false"></textarea><div id="gReOut"></div>
+       <div class="row g-act"><button class="btn" id="gReGo">对一下</button><button class="btn secondary" id="gSkip">跳过</button></div>`;
+    $('#gSkip').onclick = onNext;
+    $('#gReGo').onclick = () => {
+      const re = norm($('#gRe').value); if(!re) return;
+      if([target].concat(q.refs).some(r => norm(r) === re)){ $('#gReGo').parentNode.remove(); $('#gReOut').innerHTML = '<div class="g-box ok"><h4>这次对了</h4></div>'; nextRow(); }
+      else $('#gReOut').innerHTML = `<div class="g-box tip">还有出入，对照这句：<br>${esc(target)}</div>`;
+    };
+  };
+}
+
+async function genMore(r){
+  const g = await ask(`你给雅思考生出中译英题，用来练一个固定的语法点。只输出 JSON：{"items":[{"zh":"自然的中文句子","plain":"同一个意思的大白话，谁做了什么","en":"正确自然的英文"}]}，正好 3 条。\n- 英文必须用到要练的规则，8 到 16 个词，语法完全正确。\n- 话题从教育、科技、环境、城市、健康、工作、旅行里选，三条话题不同。\n- 不要和已有句子重复。`, `规则：${r.name}（${r.tip}）\n学习者以前的错句：${r.mine}\n已有句子：${variants(r).map(v => v[v.length-1]).join(' / ')}`);
+  const add = (g.items || []).filter(x => x && x.zh && x.en).slice(0,3).map(x => r.k === 'zh' ? [x.zh, x.plain || x.zh, x.en] : [x.zh, x.en]);
+  if(!add.length) throw new Error('没有生成可用的句子');
+  S.extra[r.id] = (S.extra[r.id] || []).concat(add).slice(-12); save(); return add.length;
+}
+/* 只有一句的条目，练过一次后在后台补几句新的，下次就能换场景 */
+const making = new Set();
+function topUp(r){ if(!hasKey() || variants(r).length > 2 || !variants(r)[0][0] || making.has(r.id)) return; making.add(r.id); genMore(r).catch(() => {}).finally(() => making.delete(r.id)); }
+
+/* ---------- 今日练习 ---------- */
+const GAP = [1, 2, 5, 14, 21];         /* 错→明天；对 1 次→2 天后；2 次→5 天后；过关→14 天后抽查 */
+function buildToday(){
+  const t = dkey();
+  if(S.today && S.today.d === t) return;
+  const pick = (list, n) => {
+    const due = list.filter(r => prog(r.id).n && prog(r.id).due <= t).sort((a,b) => prog(a.id).step - prog(b.id).step || (prog(a.id).due < prog(b.id).due ? -1 : 1));
+    const fresh = list.filter(r => !prog(r.id).n), mineNew = fresh.filter(r => r.id[0] === 'M');
+    /* 自己加的新错句每天最多先进 2 条，免得把高频错误挤掉 */
+    return due.concat(mineNew.slice(0, 2), fresh.filter(r => r.id[0] !== 'M'), mineNew.slice(2)).slice(0, n).map(r => r.id);
+  };
+  const rules = allRules(), ids = pick(S.custom.concat(GRAM_RULES.filter(r => r.k === 'rule'), listItems()), 5).concat(pick(rules.filter(r => r.k === 'zh'), 3));
+  S.today = {d:t, ids, i:0, ok:0}; save();
+}
+function weekDots(){
+  const now = new Date(), mon = addDays(dkey(), -((now.getDay() + 6) % 7));
+  let n = 0, out = '';
+  for(let i = 0; i < 7; i++) if((S.days[addDays(mon, i)] || 0) >= 5) n++;
+  for(let i = 0; i < 5; i++) out += `<i class="${i < n ? 'on' : ''}"></i>`;
+  return `<div class="g-week" aria-label="本周练了 ${n} 天">${out}<span>${n >= 5 ? '本周达标' : '本周 ' + n + ' / 5 天'}</span></div>`;
+}
+function record(id, ok, info){
+  const p = Object.assign({}, prog(id)); p.n++;
+  if(ok) p.step = Math.min(p.step + 1, 4);
+  else if(!(info.hint && info.ok)) p.step = Math.min(Math.max(p.step - 1, 0), 2);
+  p.due = addDays(dkey(), ok ? GAP[p.step] : 1);
+  p.last = dkey(); if(!ok && !(info.hint && info.ok)) p.bad = (p.bad || 0) + 1;
+  S.it[id] = p;
+}
+const itemTop = (r, v) => {
+  const fixMode = !v[0];
+  return `<span class="g-tag">${r.k === 'zh' ? '中式思维' : esc(r.t)}</span>` + (fixMode ? `<div class="g-zh">改正这句：<br>${esc(r.mine)}</div>` : `<div class="g-zh">${esc(v[0])}</div>`);
+};
+function qOf(r){
+  const vs = variants(r), v = vs[prog(r.id).n % vs.length], zh = r.k === 'zh' && v.length > 2;
+  return {top:itemTop(r, v), ruleName:r.name, tip:r.tip, plain: zh ? v[1] : '', refs: zh ? v.slice(2) : v.slice(1), prompt: v[0] ? '把中文写成英文：' + v[0] : '改正这句英文：' + r.mine, ph: v[0] ? '写成英文' : '写出改正后的句子'};
+}
+function viewToday(){
+  buildToday();
+  const T = S.today, total = T.ids.length, done = T.i >= total;
+  body.innerHTML = `<div class="card"><div class="g-top"><b>${done ? '今天的练完了' : '第 ' + (T.i + 1) + ' / ' + total + ' 题'}</b>${weekDots()}</div><div class="g-bar"><i style="width:${total ? Math.round(T.i / total * 100) : 100}%"></i></div></div><div class="card" id="gQ"></div>`;
+  const box = $('#gQ');
+  if(done){
+    const passed = allRules().filter(r => prog(r.id).step >= 3).length;
+    box.innerHTML = `<div class="g-h">${total ? '一次写对 ' + T.ok + ' / ' + total + ' 题' : '今天没有到期的题'}</div><p class="muted">写错的明天会换个场景再出现。已过关 ${passed} / ${allRules().length} 个。</p>
+      <div class="row g-act"><button class="btn" data-go="check">去做作文安检</button><button class="btn secondary" id="gMore">再练 5 题</button></div>`;
+    box.querySelector('[data-go]').onclick = () => go('check');
+    $('#gMore').onclick = () => {
+      const more = allRules().filter(r => !T.ids.includes(r.id)).sort((a,b) => (prog(b.id).bad||0) - (prog(a.id).bad||0) || prog(a.id).step - prog(b.id).step).slice(0,5).map(r => r.id);
+      T.ids = T.ids.concat(more.length ? more : T.ids.slice(0,5)); save(); viewToday();
+    };
+    return;
+  }
+  const r = rule(T.ids[T.i]);
+  const step = () => { T.i++; save(); viewToday(); root.scrollIntoView({block:'start'}); };
+  if(!r){ T.i++; save(); viewToday(); return; }
+  practice(box, qOf(r), (ok, info) => { record(r.id, ok, info); if(ok) T.ok++; S.days[dkey()] = (S.days[dkey()] || 0) + 1; save(); topUp(r); }, step, T.i + 1 >= total ? '完成' : '下一题');
+}
+
+/* ---------- 交卷前安检 ---------- */
+const NOTED = 'need feed speed succeed proceed exceed embed breed bleed seed weed shed wed heed red bed led bring sing ring swing cling spring sting string king thing nothing anything something everything morning evening during'.split(' ');
+const LOCAL = [ /* 不联网也能查的固定错误：[正则, 类别, 提示, 过滤] */
+  [/\bvery (?:like|appreciate|enjoy|prefer|love|want)\b/gi,'词性','very 能直接修饰动词吗？'],
+  [/\b(?:I'm|I am|he is|she is|they are|we are)(?: very| really)? (?:appreciate|prefer|agree|think|like|want|believe)\b/gi,'一句一个谓语','这里有两个动词，am / is / are 要不要？'],
+  [/\b(?:I'm|I am|was|were|is|are)(?: very)? (?:easily|hardly) to\b/gi,'动词搭配','“很容易做某事”该怎么开头？'],
+  [/\bavoid(?:s|ed|ing)? to\b/gi,'动词搭配','avoid 后面接什么形式？'],
+  [/\b(?:can|could|will|would|should|may|might|must) ([a-z]+(?:ed|ing))\b/gi,'动词搭配','can / will / should 后面的动词用什么形式？', m => !NOTED.includes(m[1].toLowerCase())],
+  [/\b(?:after|before|without) (?:finish|graduate|leave|worry|make|do|have|take|quit|know|think)\b/gi,'动词搭配','after / before / without 后面接什么形式？'],
+  [/\b(?:make|makes|made|let|lets) (?:people|them|us|me|him|her|students|children) to\b/gi,'动词搭配','make / let sb 后面要不要 to？'],
+  [/\b(?:people|students|they|we|children|who) lack of\b/gi,'词性','lack 在这里是动词还是名词？'],
+  [/\bmore (?:better|faster|easier|bigger|higher|lower|cheaper|stronger|smarter|healthier|happier|larger|smaller|older|younger|convenienter|understand)\b/gi,'词性','more 用重了，或者用错了地方？'],
+  [/\b(?:many|several|a few|these|those) (?:information|knowledge|equipment|advice|furniture|traffic|homework|evidence|infrastructure)\b/gi,'单复数和冠词','这个名词可数吗？'],
+  [/\b(?:informations|knowledges|equipments|advices|furnitures|homeworks|infrastructures)\b/gi,'单复数和冠词','这个名词能加 s 吗？'],
+  [/\ba [aeio][a-z]+/gi,'单复数和冠词','a 还是 an？', m => !/^a (?:one|once|eu)/i.test(m[0])],
+  [/\b(?:another|a) (?:people|children)\b/gi,'单复数和冠词','people / children 是单数还是复数？'],
+  [/\b(?:although|though)\b[^.!?;]*, ?but\b/gi,'一句一个谓语','although 和 but 能一起用吗？'],
+  [/(?:^|[.!?]\s+)(because [^,.!?]*[.!?])/gi,'一句一个谓语','这句只有“因为……”，主句在哪？'],
+  [/, ?(?:firstly|secondly|thirdly|therefore|moreover|furthermore|besides)\b/gi,'一句一个谓语','前面那句说完了吗？这里该用逗号还是句号？'],
+  [/\b(?:choosed|chosed|teached|spended|costed|goed|thinked|catched|buyed)\b/gi,'主谓一致和时态','这个动词的过去式是什么？'],
+  [/\b(?:discuss|mention) about\b/gi,'动词搭配','这个动词后面要不要介词？'],
+  [/\b(?:life model|life sample|student stage)\b/gi,'中式搭配','英语里“生活方式 / 学生时代”怎么说？']
+];
+function localScan(t){
+  const out = [];
+  LOCAL.forEach(([re, type, hint, ok]) => { re.lastIndex = 0; let m; while((m = re.exec(t))){ if(!m[0]) { re.lastIndex++; continue; } if(ok && !ok(m)) continue; const q = m[1] && /^because/i.test(m[1]) ? m[1] : m[0]; const at = m.index + m[0].lastIndexOf(q); out.push({quote:q, at, type, hint}); } });
+  return out;
+}
+const CHECK_SYS = `你是雅思写作语法老师。学习者要自己改错，你只负责指出位置，绝对不能给出答案。
+${STRICT}
+输出：{"issues":[{"quote":"有错的原文片段，逐字照抄，2 到 10 个词","type":"类别","hint":"一句中文提问或提示，引导自己发现，不写正确答案"}]}
+- 逐句检查，同一处只报一次，按出现顺序排列，最多 25 条。
+- 重点看：逗号连接两个完整句子、一句两个谓语或缺谓语、单数主语动词没加 s、过去的事没用过去式、名词单复数、漏冠词、动词后面接错形式、词性用错。
+- type 只能从这些里选：${GRAM_TYPES.join('、')}、拼写。`;
+const FIX_SYS = `你是雅思写作语法老师。学习者已经自己改过一遍，现在给出仍然有错的地方和正确写法。
+${STRICT}
+输出：{"remaining":[{"quote":"有错的原文片段，逐字照抄","fix":"只改这个片段","type":"类别","why":"中文解释","sentence_fixed":"改好后的完整句子，不超过 25 个词，必要时可以拆短","zh":"这个完整句子的自然中文"}]}
+- 最多 25 条，已经改对的不要列。不要改写没有错的地方。
+- type 只能从这些里选：${GRAM_TYPES.join('、')}、拼写。`;
+function locate(text, issues){
+  const low = flat(text), used = [];
+  return issues.map(x => {
+    let at = typeof x.at === 'number' ? x.at : low.indexOf(flat(x.quote));
+    while(at > -1 && typeof x.at !== 'number' && used.some(u => at === u[0])) at = low.indexOf(flat(x.quote), at + 1);
+    if(at < 0) return null;
+    const e = at + x.quote.length;
+    if(used.some(u => at < u[1] && e > u[0])) return null;
+    used.push([at, e]); return Object.assign({}, x, {at, end:e});
+  }).filter(Boolean).sort((a,b) => a.at - b.at);
+}
+const sentences = t => (t.match(/[^.!?]+[.!?]*/g) || []).filter(s => wc(s) > 1);
+function stat(text, iss){
+  const by = {}; iss.forEach(i => by[i.type] = (by[i.type] || 0) + 1);
+  let pos = 0, clean = 0, tot = 0;
+  (text.match(/[^.!?]+[.!?]*/g) || []).forEach(s => { const a = pos, b = pos + s.length; pos = b; if(wc(s) > 1){ tot++; if(!iss.some(i => i.at < b && i.end > a)) clean++; } });
+  return {d:dkey(), ts:Date.now(), words:wc(text), n:iss.length, by, clean, tot};
+}
+const essayHtml = (text, iss) => { let out = '', p = 0; iss.forEach((x, i) => { out += esc(text.slice(p, x.at)) + `<mark data-i="${i}">${esc(text.slice(x.at, x.end))}<sup>${i+1}</sup></mark>`; p = x.end; }); return out + esc(text.slice(p)); };
+function linkMarks(box){
+  const pickI = i => { box.querySelectorAll('.cur').forEach(x => x.classList.remove('cur')); box.querySelectorAll(`[data-i="${i}"]`).forEach(x => x.classList.add('cur')); };
+  box.querySelectorAll('mark').forEach(m => m.onclick = () => { pickI(m.dataset.i); box.querySelector('.g-iss[data-i="' + m.dataset.i + '"]').scrollIntoView({block:'center', behavior:'smooth'}); });
+  box.querySelectorAll('.g-iss').forEach(m => m.onclick = e => { if(!e.target.closest('button')) pickI(m.dataset.i); });
+}
+function viewCheck(){
+  const last = S.checks.slice(-6);
+  const max = Math.max(1, ...last.map(c => c.n / Math.max(c.words,1) * 100));
+  body.innerHTML = `<div class="card"><div class="g-h">先找出来，自己改，再看答案</div><p class="muted" style="margin:0 0 10px;">第一遍只标位置，不给答案。没标出来的地方也可能有错，AI 会漏。</p>
+    <label class="g-lab" for="gEssay">贴入作文，或者口语文字稿</label><textarea id="gEssay" style="min-height:220px;" spellcheck="false" autocorrect="off"></textarea>
+    <div class="row g-act"><button class="btn" id="gScan">开始安检</button><button class="btn secondary" id="gClr">清空</button><span class="muted" id="gWc"></span></div></div>
+    <div id="gRes"></div>
+    ${last.length ? `<div class="card"><div class="g-h">每 100 词的错误数（第一遍安检时）</div><p class="muted" style="margin:0 0 10px;">只看它有没有慢慢变少。不同题目会有起伏。</p><div class="g-hist">${last.map(c => { const v = c.n / Math.max(c.words,1) * 100; return `<span>${c.d.slice(5).replace('-','/')}</span><span class="tr"><i style="width:${Math.round(v / max * 100)}%"></i></span><span>${v.toFixed(1)} 处 · 无错句 ${c.tot ? Math.round(c.clean / c.tot * 100) : 0}%${c.ai ? '' : ' · 仅本地'}</span>`; }).join('')}</div></div>` : ''}`;
+  const ta = $('#gEssay'), res = $('#gRes'), cnt = () => { $('#gWc').textContent = wc(ta.value) + ' 词'; };
+  ta.value = S.draft; cnt();
+  let tm; ta.addEventListener('input', () => { cnt(); clearTimeout(tm); tm = setTimeout(() => { S.draft = ta.value; save(); }, 500); });
+  ta.addEventListener('blur', () => { S.draft = ta.value; save(); });
+  $('#gClr').onclick = () => { if(!ta.value || confirm('清空这篇文字？')){ ta.value = ''; S.draft = ''; save(); cnt(); res.innerHTML = ''; } };
+  $('#gScan').onclick = async () => {
+    const text = ta.value.trim(); if(wc(text) < 5){ ta.focus(); return; }
+    S.draft = ta.value = text; const b = $('#gScan'); b.disabled = true; b.textContent = '检查中…';
+    res.innerHTML = '<div class="card loading-box"><div class="spinner"></div>逐句检查中，长文章要等半分钟左右</div>';
+    let iss = localScan(text), ai = false, note = '';
+    if(hasKey()){ try{ const g = await ask(CHECK_SYS, '学习者的文字：\n' + text, 6000); iss = (Array.isArray(g.issues) ? g.issues : []).filter(x => x && x.quote).map(x => ({quote:String(x.quote), type:x.type, hint:x.hint})).concat(iss); ai = true; }catch(e){ note = 'AI 没连上（' + esc(e.message).slice(0,80) + '），下面只有本地能查的固定错误。'; } }
+    else note = '还没填 DeepSeek API Key，下面只有本地能查的固定错误，会漏掉很多。';
+    iss = locate(text, iss);
+    S.checks.push(Object.assign(stat(text, iss), {ai})); S.checks = S.checks.slice(-40); save();
+    b.disabled = false; b.textContent = '重新安检';
+    if(!root.contains(res)) return;
+    stage1(res, text, iss, note, ai);
+  };
+}
+function stage1(res, text, iss, note, ai){
+  res.innerHTML = `${note ? `<div class="card" style="background:#f4efe2;border-color:#ddd0a8;">${note}</div>` : ''}<div class="g-two"><div class="card"><div class="g-h">${iss.length ? '标出 ' + iss.length + ' 处' : '没有查到明显错误'}</div><div class="g-essay">${essayHtml(text, iss)}</div></div>
+    <div class="card"><div class="g-h">自己想一想</div>${iss.map((x,i) => `<div class="g-iss" data-i="${i}"><span class="g-tag">${i+1} · ${esc(x.type)}</span><br>${esc(x.hint)}</div>`).join('') || '<p class="muted">可以换一篇，或者直接收工。</p>'}</div></div>
+    ${iss.length ? `<div class="card"><label class="g-lab" for="gFix" style="margin-top:0;">在这里改</label><textarea id="gFix" style="min-height:220px;" spellcheck="false" autocorrect="off"></textarea><div class="row g-act"><button class="btn" id="gDone">改好了，看答案</button></div><div id="gFixOut"></div></div>` : ''}`;
+  linkMarks(res); res.scrollIntoView({block:'start', behavior:'smooth'});
+  if(!iss.length) return;
+  $('#gFix').value = text;
+  $('#gDone').onclick = async () => {
+    const t2 = $('#gFix').value.trim(), b = $('#gDone'), out = $('#gFixOut');
+    if(!hasKey()){ const left = locate(t2, localScan(t2)); out.innerHTML = `<div class="g-box ${left.length ? 'tip' : 'ok'}"><h4>${left.length ? '还剩 ' + left.length + ' 处固定错误' : '本地能查的错误都改掉了'}</h4>${left.map(x => esc(x.quote) + '：' + esc(x.hint)).join('<br>')}</div><p class="muted">填好 API Key 才能看到正确写法和解释。</p>`; return; }
+    b.disabled = true; b.textContent = '核对中…';
+    try{
+      const g = await ask(FIX_SYS, '学习者改过的文字：\n' + t2 + '\n\n第一遍标出的地方：' + iss.map(x => x.quote).join(' | '), 8000);
+      const left = locate(t2, (Array.isArray(g.remaining) ? g.remaining : []).filter(x => x && x.quote && x.fix && norm(x.quote) !== norm(x.fix)));
+      stage2(out, t2, left);
+      addHistory({module:'语法攻克·安检', question:'交卷前安检（' + wc(t2) + ' 词）', answer:t2, ts:Date.now(), taskType:'', feedback:null, gram:left.length});
+    }catch(e){ out.innerHTML = `<div class="g-box bad"><h4>没连上</h4>${esc(e.message).slice(0,120)}。你改的内容还在，可以再点一次。</div>`; }
+    b.disabled = false; b.textContent = '再核对一次';
+  };
+}
+function stage2(out, text, left){
+  out.innerHTML = `<div style="margin-top:16px;"><div class="g-h">${left.length ? '还剩 ' + left.length + ' 处' : '剩下的没有查到错误'}</div>${left.length ? '<p class="muted" style="margin:0 0 10px;">只挑反复错的加进错句库，不用全加。</p>' : ''}
+    ${left.map((x,i) => `<div class="g-iss"><span class="g-tag">${esc(x.type)}</span><div class="g-fix"><s>${esc(x.quote)}</s> → <b>${esc(x.fix)}</b><br>${esc(x.why)}</div>${x.sentence_fixed && x.zh ? `<div class="muted">${esc(x.zh)}<br>${esc(x.sentence_fixed)}</div><button class="btn small secondary" data-add="${i}" style="margin-top:8px;">加进错句库</button>` : ''}</div>`).join('')}
+    ${left.length ? '<button class="btn small secondary" id="gCopy">复制成语法清单的表格行</button>' : ''}</div>`;
+  out.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { const x = left[+b.dataset.add]; addCustom({t:x.type, name:x.fix, mine:x.quote, tip:x.why, v:[[x.zh, x.sentence_fixed]]}); b.textContent = '已加进错句库'; b.disabled = true; });
+  const c = $('#gCopy'); if(c) c.onclick = () => copy(left.map(x => [GRAM_TYPES.includes(x.type) ? (GRAM_TYPES.indexOf(x.type) + 1) + ' ' + x.type : x.type, '', x.quote, x.fix, '', x.why].map(s => String(s||'').replace(/[\t\n]/g,' ')).join('\t')).join('\n'), c);
+}
+function addCustom(o){ S.custom.unshift(Object.assign({id:'M' + Date.now() + Math.floor(Math.random()*1000), k:'rule', t:'其他', name:'', mine:'', tip:''}, o)); save(); }
+async function copy(text, btn){
+  let ok = false;
+  try{ await navigator.clipboard.writeText(text); ok = true; }catch(e){ const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;'; document.body.appendChild(t); t.select(); try{ ok = document.execCommand('copy'); }catch(e2){} t.remove(); }
+  const o = btn.textContent; btn.textContent = ok ? '已复制' : '复制失败'; setTimeout(() => btn.textContent = o, 1600);
+}
+
+/* ---------- 专项 ---------- */
+const SUBS = [['up','句子升级'],['lis','听力填空预判'],['tense','时态三连'],['trunk','长难句找主干'],['t1','小作文句子']];
+let sub = 'up';
+function nextIdx(key, len){ const i = (S.sub[key] || 0) % len; return i; }
+const bump = key => { S.sub[key] = (S.sub[key] || 0) + 1; save(); };
+function viewSpec(){
+  body.innerHTML = `<div class="card"><div class="g-nav sub" style="margin-top:0;">${SUBS.map(([k,n]) => `<button data-s="${k}" class="${k === sub ? 'on' : ''}">${n}</button>`).join('')}</div></div><div class="card" id="gQ"></div>`;
+  body.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sub = b.dataset.s; viewSpec(); });
+  const on = body.querySelector('.on'); on.parentNode.scrollLeft = Math.max(0, on.offsetLeft - 60);
+  ({up:specUp, lis:specLis, tense:specTense, trunk:specTrunk, t1:specT1})[sub]($('#gQ'));
+}
+const again = key => () => { bump(key); viewSpec(); };
+const count = (key, len) => `<span class="g-tag">${nextIdx(key, len) + 1} / ${len}</span>`;
+function specUp(box){
+  const x = GRAM_UP[nextIdx('up', GRAM_UP.length)];
+  practice(box, {top:count('up', GRAM_UP.length) + `<div class="g-sent" style="margin-top:8px;">${esc(x.a)}<br>${esc(x.b)}</div><div class="g-box tip" style="margin-top:10px;">用 <b>${esc(x.need)}</b> 合成一句</div>`,
+    ruleName:'用 ' + x.need + ' 合成一句', tip:x.tip, refs:x.ref, prompt:`把两句合成一句，必须用 ${x.need}：${x.a} ${x.b}`, ph:'写出合并后的句子'}, () => {}, again('up'));
+}
+function specT1(box){
+  const x = GRAM_T1[nextIdx('t1', GRAM_T1.length)];
+  practice(box, {top:count('t1', GRAM_T1.length) + `<div class="g-zh">${esc(x.zh)}</div><div class="g-scroll"><table class="g-data">${x.d.map(r => '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('')}</table></div>`,
+    ruleName:x.rule, tip:x.tip, refs:x.ref, prompt:`${x.zh} 数据：${x.d.map(r => r.join('，')).join('；')}`, ph:'用英文写一句'}, () => {}, again('t1'));
+}
+function specLis(box){
+  const x = GRAM_LIS[nextIdx('lis', GRAM_LIS.length)];
+  box.innerHTML = count('lis', GRAM_LIS.length) + `<div class="g-sent" style="margin:8px 0 4px;">${esc(x.s)}</div><div class="g-lab">第一步：听之前先判断，空里要填什么？</div><div class="g-opts" id="gA">${GRAM_POS.map(p => `<button>${p}</button>`).join('')}</div><div id="gOut"></div>`;
+  const pick = (wrap, right, then) => wrap.querySelectorAll('button').forEach(b => b.onclick = () => { wrap.querySelectorAll('button').forEach(z => { z.disabled = true; if(z.textContent === right) z.classList.add('right'); }); if(b.textContent !== right) b.classList.add('wrong'); then(b.textContent === right); });
+  pick($('#gA'), x.p, ok1 => {
+    $('#gOut').innerHTML = `<div class="g-lab">第二步：选出能填进去的写法</div><div class="g-opts" id="gB">${x.o.map(o => `<button>${esc(o)}</button>`).join('')}</div>`;
+    pick($('#gB'), x.a, ok2 => {
+      const d = h(`<div class="g-box ${ok1 && ok2 ? 'ok' : 'bad'}"><h4>${ok1 && ok2 ? '两步都对' : '看一下线索'}</h4>${esc(x.w)}</div><div class="row"><button class="btn">下一题</button></div>`);
+      d.querySelector('.btn').onclick = again('lis'); $('#gOut').appendChild(d);
+    });
+  });
+}
+function specTrunk(box){
+  const x = GRAM_TRUNK[nextIdx('trunk', GRAM_TRUNK.length)], toks = [];
+  x.s.replace(/\*([^*]+)\*|_([^_]+)_|(\S+)/g, (m, s, v, w) => { toks.push({w:s || v || w, k:s ? 's' : v ? 'v' : ''}); });
+  box.innerHTML = count('trunk', GRAM_TRUNK.length) + `<div class="g-lab" id="gStep">先点主语的核心词</div><div class="g-words">${toks.map((t,i) => /^[,.]$/.test(t.w) ? `<span>${t.w}</span>` : `<button data-t="${i}">${esc(t.w)}</button>`).join('')}</div><div id="gOut"></div>`;
+  const got = {}; let step = 's';
+  const btns = box.querySelectorAll('[data-t]');
+  btns.forEach(b => b.onclick = () => {
+    const t = toks[+b.dataset.t]; b.classList.add(step); got[step] = t.k === step;
+    if(step === 's'){ step = 'v'; b.disabled = true; $('#gStep').textContent = '再点全句的谓语动词'; return; }
+    btns.forEach(z => { z.disabled = true; if(toks[+z.dataset.t].k) z.classList.add('miss'); });
+    const good = got.s && got.v, sv = k => toks.find(z => z.k === k).w;
+    $('#gStep').textContent = '绿色虚线是答案';
+    $('#gOut').innerHTML = `<div class="g-box ${good ? 'ok' : 'bad'}"><h4>${good ? '找对了' : '主干是：' + esc(sv('s')) + ' … ' + esc(sv('v'))}</h4>${esc(x.w)}<br>${esc(x.zh)}</div><div class="row"><button class="btn">下一题</button></div>`;
+    $('#gOut .btn').onclick = again('trunk');
+  });
+}
+const TENSE_SYS = `你是雅思口语老师，只检查三段口语回答里的时态和动词形式。
+${STRICT}
+- 口语里的重复、停顿、不完整句不算错。
+输出：{"answers":[{"n":1,"ok":true或false,"fixes":[{"wrong":"原文片段","right":"改正","why":"中文解释"}]}]}，三段都要有。`;
+function specTense(box){
+  const x = GRAM_TENSE[nextIdx('tense', GRAM_TENSE.length)];
+  box.innerHTML = count('tense', GRAM_TENSE.length) + `<div class="g-h" style="margin-top:8px;">话题：${esc(x.zh)}</div><p class="muted" style="margin:0;">同一个话题连答三问，每问两三句，时态跟着问题换。语音输入有时会自动把语法改对，所以以你实际说的为准。</p>` +
+    x.q.map((q,i) => `<label class="g-lab" for="gT${i}" style="font-size:15.5px;color:#4a4540;font-weight:600;">${i+1}. ${esc(q)}</label><textarea id="gT${i}" style="min-height:84px;" spellcheck="false" autocorrect="off"></textarea><button class="btn small secondary" data-mic="${i}" style="margin-top:6px;">🎤 语音输入</button><div id="gTo${i}"></div>`).join('') +
+    `<div class="row g-act"><button class="btn" id="gGo">检查时态</button><button class="btn secondary" id="gNx">换一个话题</button></div><div id="gOut"></div>`;
+  box.querySelectorAll('[data-mic]').forEach(b => speech(b, $('#gT' + b.dataset.mic)));
+  $('#gNx').onclick = again('tense');
+  $('#gGo').onclick = async () => {
+    const a = [0,1,2].map(i => $('#gT' + i).value.trim()); if(!a.some(Boolean)){ $('#gT0').focus(); return; }
+    const self = msg => { $('#gOut').innerHTML = `<div class="g-box ref">${msg}</div>`; GRAM_TENSE_TAG.forEach((t,i) => $('#gTo' + i).innerHTML = `<div class="g-box tip">${esc(t)}。逐个看动词，对上了吗？</div>`); };
+    if(!hasKey()){ self('还没填 DeepSeek API Key，先自己对照每题下面的提示。'); return; }
+    const b = $('#gGo'); b.disabled = true; b.textContent = '检查中…';
+    try{
+      const g = await ask(TENSE_SYS, a.map((t,i) => `第 ${i+1} 问：${x.q[i]}\n应该用：${GRAM_TENSE_TAG[i]}\n回答：${t || '（没回答）'}`).join('\n\n'));
+      a.forEach((t,i) => { if(!t) { $('#gTo' + i).innerHTML = ''; return; } const r = (g.answers || []).find(z => +z.n === i+1) || (g.answers || [])[i] || {}, f = cleanFix(r.fixes, t);
+        $('#gTo' + i).innerHTML = `<div class="g-box ${f.length ? 'bad' : 'ok'}"><h4>${f.length ? '时态要改' : '时态没问题'}</h4>${f.map(z => `<div class="g-fix"><s>${esc(z.wrong)}</s> → <b>${esc(z.right)}</b><br>${esc(z.why)}</div>`).join('') || esc(GRAM_TENSE_TAG[i])}</div>`; });
+      $('#gOut').innerHTML = '<p class="muted">有改动的那一问，不看稿子再说一遍。</p>';
+    }catch(e){ self('AI 没连上（' + esc(e.message).slice(0,80) + '），先自己对照。'); }
+    b.disabled = false; b.textContent = '再检查一次';
+  };
+}
+
+/* ---------- 错句库 ---------- */
+const stText = p => !p.n ? '没开始' : p.step >= 3 ? '已过关' : '写对 ' + p.step + ' / 3 次';
+function viewLib(){
+  const rs = allRules().slice().sort((a,b) => (prog(b.id).bad||0) - (prog(a.id).bad||0));
+  const grp = [['练习中', r => prog(r.id).n && prog(r.id).step < 3],['还没开始', r => !prog(r.id).n],['已过关', r => prog(r.id).step >= 3]];
+  body.innerHTML = `<div class="card"><div class="g-h">怎样算过关</div><p class="muted" style="margin:0;">同一个点，在三个不同的日子都一次写对，内置的点每次还会换句子。过关后两周左右会再抽查一次。</p><p class="muted" style="margin:8px 0 0;">${listItems().length ? '语法清单已同步到 ' + esc(window.GRAM_LIST.updated) + '，共 ' + listItems().length + ' 条。' : '还没读到语法清单，联网后重新打开试试。'}</p></div>` +
+    grp.map(([n,f]) => { const l = rs.filter(f); return l.length ? `<div class="card"><div class="g-h">${n}（${l.length}）</div>${l.map(r => { const p = prog(r.id); return `<details class="g-rule" data-id="${r.id}"><summary><span class="nm">${esc(r.name || r.mine)}</span><span class="st">${stText(p)}${p.bad ? ' · 错 ' + p.bad : ''}</span></summary><div class="in"><span class="g-tag">${r.k === 'zh' ? '中式思维' : esc(r.t)}</span>${r.mine ? `<div>你以前写的：<s style="color:#9c5148;">${esc(r.mine)}</s></div>` : ''}<div>${esc(r.tip)}</div>${p.n ? `<div class="muted">下次出现：${esc(p.due)}</div>` : ''}<div class="row"><button class="btn small secondary" data-ai>AI 出 3 句新的</button>${r.id[0] === 'M' ? '<button class="btn small danger" data-del>删除</button>' : ''}</div></div></details>`; }).join('')}</div>` : ''; }).join('') +
+    `<div class="card"><div class="g-h">加自己的错句</div><label class="g-lab" for="gW">你写错的</label><input type="text" id="gW" autocorrect="off" autocapitalize="off"><label class="g-lab" for="gR">正确的</label><input type="text" id="gR" autocorrect="off"><label class="g-lab" for="gZ">中文（可不填，不填就出成改错题）</label><input type="text" id="gZ"><div class="row"><button class="btn" id="gAdd">加入</button></div>
+      <details class="g-rule" style="margin-top:14px;"><summary><span class="nm">从「语法清单」批量导入</span></summary><div class="in"><p class="muted" style="margin:0 0 8px;">在表格里选中「你的原句」和「正确写法」两列，复制，贴到这里。建议一次不超过 10 条。</p><textarea id="gBulk" style="min-height:110px;"></textarea><div class="row"><button class="btn small" id="gImp">导入</button><span class="muted" id="gImpO"></span></div></div></details></div>
+    <div class="card"><div class="g-h">换设备时带走进度</div><p class="muted" style="margin:0 0 10px;">进度存在当前浏览器里，手机、平板、电脑不会自动同步。在旧设备复制，发给自己，在新设备贴进来。</p><div class="row g-act"><button class="btn secondary" id="gOutB">复制进度</button></div><label class="g-lab" for="gIn">贴入另一台设备的进度</label><textarea id="gIn" style="min-height:76px;"></textarea><div class="row"><button class="btn" id="gInB">合并进来</button><span class="muted" id="gInO"></span></div></div>`;
+  body.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const id = b.closest('details').dataset.id; if(confirm('删除这条错句？')){ S.custom = S.custom.filter(r => r.id !== id); delete S.it[id]; delete S.extra[id]; save(); viewLib(); } });
+  body.querySelectorAll('[data-ai]').forEach(b => b.onclick = async () => {
+    const r = rule(b.closest('details').dataset.id); if(!hasKey()){ alert('要先在右上角填 DeepSeek API Key'); return; }
+    b.disabled = true; b.textContent = '出题中…';
+    try{
+      const n = await genMore(r); b.textContent = '已加入 ' + n + ' 句';
+    }catch(e){ b.disabled = false; b.textContent = '没成功，再试一次'; }
+  });
+  $('#gAdd').onclick = () => { const w = $('#gW').value.trim(), r = $('#gR').value.trim(), z = $('#gZ').value.trim(); if(!r || (!w && !z)){ (r ? $('#gW') : $('#gR')).focus(); return; } addCustom({t:'自己加的', name:r, mine:w, tip:w ? '你以前写成：' + w : '自己加的句子', v:[[z, r]]}); viewLib(); };
+  $('#gImp').onclick = () => {
+    const have = new Set(S.custom.map(r => r.mine)); let n = 0;
+    $('#gBulk').value.split(/\r?\n/).forEach(l => { const c = l.split('\t').map(s => s.trim().replace(/^"|"$/g,'')); if(c.length >= 2 && c[0] && c[1] && /[a-z]/i.test(c[1]) && !have.has(c[0])){ have.add(c[0]); addCustom({t:'语法清单', name:c[1], mine:c[0], tip:'你以前写成：' + c[0], v:[['', ...new Set(c[1].split(/\s+\/\s+/))]]}); n++; } });
+    if(n) viewLib(); else $('#gImpO').textContent = '没读到两列内容';
+  };
+  $('#gOutB').onclick = e => copy('EOLG1' + btoa(unescape(encodeURIComponent(JSON.stringify(S)))), e.target);
+  $('#gInB').onclick = () => { try{ const raw = $('#gIn').value.replace(/\s+/g,''); if(!raw.startsWith('EOLG1')) throw 0; merge(JSON.parse(decodeURIComponent(escape(atob(raw.slice(5)))))); save(); viewLib(); alert('进度已合并'); }catch(e){ $('#gInO').textContent = '内容不完整，重新复制一次'; } };
+}
+function merge(o){
+  Object.entries(o.it || {}).forEach(([k,p]) => { const m = S.it[k]; if(!m || (p.last || '') > (m.last || '') || ((p.last || '') === (m.last || '') && p.n > m.n)) S.it[k] = p; });
+  const ids = new Set(S.custom.map(r => r.id)); (o.custom || []).forEach(r => { if(r && r.id && Array.isArray(r.v) && !ids.has(r.id)) S.custom.push(r); });
+  Object.entries(o.extra || {}).forEach(([k,v]) => { const s = new Set((S.extra[k] || []).map(x => x[0])); S.extra[k] = (S.extra[k] || []).concat(v.filter(x => !s.has(x[0]))).slice(-12); });
+  Object.entries(o.days || {}).forEach(([k,n]) => S.days[k] = Math.max(S.days[k] || 0, n));
+  Object.entries(o.sub || {}).forEach(([k,n]) => S.sub[k] = Math.max(S.sub[k] || 0, n));
+  const cs = new Set(S.checks.map(c => c.ts)); S.checks = S.checks.concat((o.checks || []).filter(c => !cs.has(c.ts))).sort((a,b) => a.ts - b.ts).slice(-40);
+  if(!S.draft && o.draft) S.draft = o.draft;
+  if(o.today && S.today && o.today.d === S.today.d && o.today.i > S.today.i) S.today = o.today; else if(o.today && !S.today) S.today = o.today;
+}
+
+/* ---------- 导航 ---------- */
+const VIEWS = {today:viewToday, check:viewCheck, spec:viewSpec, lib:viewLib};
+function go(v){ root.querySelectorAll('[data-v]').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); VIEWS[v](); }
+root.querySelectorAll('[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
+let opened = false;
+(function loadList(){ const d = new Date(), el = document.createElement('script'); el.src = 'grammar-list.js?t=' + dkey() + '-' + d.getHours(); el.onload = () => { if(root.querySelector('[data-v="lib"].on')) viewLib(); }; document.head.appendChild(el); })();
+document.querySelector('.tab-btn[data-tab="gram"]').addEventListener('click', () => { const fresh = load(); if(!opened || (fresh.ts || 0) > (S.ts || 0)){ S = fresh; opened = true; go('today'); } });
+if(location.hash === '#gram') document.querySelector('.tab-btn[data-tab="gram"]').click();
+})();
 </script>
 </body>
 </html>
