@@ -173,6 +173,20 @@
   @media (max-width:640px){header{gap:6px;}header .logo small{display:none;}header input[type=password]{font-size:16px;}.tab-btn{min-height:44px;}}
   #panel-gram,#gRes{scroll-margin-top:60px;}
   @media (max-width:640px){#panel-gram .g-nav:not(.sub){gap:6px;justify-content:space-between;}#panel-gram .g-nav:not(.sub) button{padding:8px 10px;font-size:13.5px;}}
+  #panel-gram .g-box.why{background:#fff;border-color:#d8d2c8;padding:4px 14px;}
+  #panel-gram .g-exp+.g-exp{border-top:1px solid #e8e4de;}
+  #panel-gram .g-exp summary{min-height:44px;padding:10px 0;cursor:pointer;font-size:16px;line-height:1.5;overflow-wrap:anywhere;}
+  #panel-gram .g-exp s,#panel-gram .g-pair s,#panel-gram .g-cmp s{color:#9c5148;} #panel-gram .g-exp summary b,#panel-gram .g-pair b,#panel-gram .g-cmp b{color:#4e6350;}
+  #panel-gram .g-exp.ref{margin-top:12px;font-size:15px;line-height:1.75;} #panel-gram .g-exp.ref summary{font-size:14px;color:#756e65;font-weight:600;}
+  #panel-gram .g-part{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:7px 0;font-size:15px;line-height:1.75;}
+  #panel-gram .g-part>span,#panel-gram .g-cmp>span{font-size:13px;color:#756e65;font-weight:600;line-height:1.95;}
+  #panel-gram .g-pair+.g-pair{margin-top:8px;}
+  #panel-gram .g-cmp{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;font-size:16px;line-height:1.7;}
+  #panel-gram mark.q{background:#f0dfb8;color:inherit;border-radius:3px;padding:1px 4px;}
+  #panel-gram .g-exp.more summary{font-size:14px;font-weight:600;color:#6f5a2c;padding:8px 0;}
+  #panel-gram .g-nav button.dot::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#a35a50;margin-left:6px;vertical-align:middle;}
+  #panel-gram .g-old{display:block;width:100%;min-height:48px;text-align:left;background:none;border:0;border-top:1px solid #e8e4de;padding:10px 0;font-family:inherit;font-size:15px;color:#4a4540;cursor:pointer;line-height:1.6;}
+  #panel-gram .g-old span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} #panel-gram .g-old small{font-size:12.5px;color:#756e65;}
 </style>
 </head>
 <body>
@@ -1978,12 +1992,62 @@ const GRAM_T1 = [
  {id:'G9',d:[['地图','1990','现在'],['村子东边','农田','停车场']],zh:'地图题：写一句，农田被停车场取代了。',ref:['The farmland to the east of the village has been replaced by a car park.','The farmland in the east of the village has been replaced by a car park.','The farmland in the east of the village has been replaced with a car park.'],rule:'从过去变到现在：has been replaced by',tip:'farmland 不可数，用 has；a car park 别漏 a。'},
  {id:'G10',d:[['','整体趋势'],['A、B','上升'],['C','下降']],zh:'写一句 overview：总体来看，A 和 B 上升，C 下降。',ref:['Overall, the figures for A and B rose, while the figure for C fell.','Overall, the figures for A and B increased, while the figure for C decreased.'],rule:'Overall, + 句子；while 连接对比；过去式',tip:'overview 不写具体数字，只写大方向。'}
 ];
+/* 内置 24 个点的讲解：why=为什么会错，same=[错, 对]，check=下次自查 */
+const GRAM_WHY = {
+R11:{why:'中文动词不变形，“去年去、住、交”长得和现在一样，时间全靠“去年”两个字。英语每个动词都要自己标出是过去，第一个改了，后面的也都要改。',same:[['I got up and go to work.','I got up and went to work.'],['We talked and have fun.','We talked and had fun.']],check:'从头到尾只看动词，一个一个问：这是过去的事吗？'},
+R06:{why:'中文可以用逗号一路连下去，意思到了才用句号。英语的逗号没有连接句子的力气：左右两边如果都有主语和谓语，中间必须有连接词，或者换成句号。',same:[['It is cheap, I like it.','It is cheap, so I like it.'],['He was tired, he went home.','He was tired. He went home.']],check:'看到逗号就看两边：各有一个主语加动词吗？有，就要加连接词。'},
+R07:{why:'中文说“我喜欢”“我感兴趣”，看不出区别。英语里 like、prefer、miss 本身就是动词，不需要 am；interested、anxious 是形容词，自己当不了谓语，要靠 am / is / are 撑起来。',same:[["I'm agree with you.",'I agree with you.'],['She interested in art.','She is interested in art.']],check:'一句话里找谓语：有动词就不加 am / is / are，只有形容词就要加。'},
+R10:{why:'中文动词不管主语是谁都一样。英语的一般现在时里，主语能换成 he / she / it，动词就要加 s。Exercising every day 是“一件事”，能换成 it，所以也加 s。离动词最近的名词常常会干扰你。',same:[['Travelling to new places make me happy.','Travelling to new places makes me happy.'],['My brother work in a bank.','My brother works in a bank.']],check:'把整个主语换成 it 或 they 念一遍：it 就加 s。'},
+R09:{why:'中文说“是好机会”，不用说“一个”。英语里能数的名词，单数不能光着出现，前面一定要有 a / an / the / my 这类词。',same:[['She has good job.','She has a good job.'],['It is important skill.','It is an important skill.']],check:'每个单数名词往前看：有 a、the 或 my 吗？没有，再问它能不能数。'},
+R08:{why:'“……之一”的意思是：先有一群，再从里面挑一个。那一群当然是复数，所以 the 后面的名词加 s。挑出来的只有一个，所以后面的动词用单数。',same:[['one of the best way','one of the best ways'],['One of my friends live here.','One of my friends lives here.']],check:'写了 one of，就去看后面的名词有没有 s。'},
+R12:{why:'中文“有一天”既能说过去也能说将来，英语分成两个词：讲发生过的事用 one day，说以后总有一天用 someday。讲故事时，后面的动词还要跟着用过去式。',same:[['Someday I met an old friend.','One day I met an old friend.'],['One day I see a dog.','One day I saw a dog.']],check:'讲往事开头用 one day，然后检查后面每个动词是不是过去式。'},
+R03:{why:'中文“我很容易……”的主语是“我”，直译就成了 I am easily。可容易的不是你这个人，是“做这件事”，所以英语用 it 开头，把真正的事放到 to do 后面。',same:[["I'm difficult to wake up early.",'It is difficult for me to wake up early.'],['Students are easily to get tired.','It is easy for students to get tired.']],check:'问一句：是人容易，还是事情容易？是事情，就用 it is easy for 人 to do。'},
+R04:{why:'动词后面接 to do 还是 doing，是每个动词自带的习惯，中文里没有这个区别。avoid 固定接 doing，同一组的还有 enjoy、finish、consider、keep。',same:[['I enjoy to read.','I enjoy reading.'],['He finished to write it.','He finished writing it.']],check:'看到 avoid、enjoy、finish、consider，后面的动词加 ing。'},
+R05:{why:'中文“下班以后”“没做计划”里的动词不用变。英语的 without 后面只能放名词或 doing；after、before 后面可以放 doing，或者放一个有主语的完整句子，就是不能直接放动词原形。',same:[['After eat dinner, I read.','After eating dinner, I read.'],['He left without say goodbye.','He left without saying goodbye.']],check:'after / before / without 后面第一个词：是 doing，或者是人吗？'},
+R01:{why:'中文“我很感谢”对应两种结构，容易混在一起。appreciate 是动词，直接说 I appreciate；grateful 是形容词，要说 I am grateful。对人说 to，说事情用 for。',same:[["I'm appreciate your help.",'I appreciate your help.'],['I am grateful for my friend to help me.','I am grateful to my friend for helping me.']],check:'用 appreciate 就去掉 am；用 grateful 就检查 to 人 for 事。'},
+R02:{why:'中文“更了解”的“更”在动词前，直译就成了 more understand。英语里修饰“了解得怎么样”的词是 well，“更”是它的比较级 better，一般放在最后。',same:[['I more like tea.','I like tea better.'],['Now I more know him.','Now I know him better.']],check:'看到 more + 动词，就把“更”挪到后面，换成 better。'},
+C01:{why:'中文可以拿话题开头：“关于这件事，有不同看法。”谁有看法不用说。英语的主语必须是真正做这件事的人，issue 自己不会有看法，有看法的是 people。',same:[['This problem has many opinions.','People have many opinions on this problem.'],['This plan has a lot of complaints.','Many people complain about this plan.']],check:'问主语：它自己能做这个动作吗？不能，就把人请出来。'},
+C02:{why:'中文说“竞争能发现弱点”，读者会自动补上“让人”。英语会按字面理解成“竞争去发现”。真正发现弱点的是人，竞争只是帮忙，所以用 help people do。',same:[['Reading can learn new words.','Reading helps people learn new words.'],['Sports can make friends.','Sports help people make friends.']],check:'把主语和动词单独拿出来念：competition finds？不通，就加 help people。'},
+C03:{why:'中文“实现”既能配人，也能配事。英语 achieve 的主语一般是努力的人；一次旅行、一笔奖学金是“让”梦想成真，所以用 make … come true。',same:[['This job achieved my dream.','This job made my dream come true.'],['My dream came truth.','My dream came true.']],check:'主语是人用 achieve；主语是事情用 make … come true。'},
+C04:{why:'中文“很”可以放在“喜欢”前面。英语的 very 只能修饰形容词和副词，比如 very good；动词前面要用 really，或者把 very much 放到句尾。',same:[['I very enjoy it.','I really enjoy it.'],['I very want to go.','I really want to go.']],check:'very 后面是动词吗？是，就换成 really。'},
+C05:{why:'中文“更大的世界”是一种比喻。直译成 bigger world，意思就成了世界变大了。英语的想法是：世界一直那么大，你看到的部分变多了，所以是 see more of。',same:[['see a bigger China','see more of China'],['I want to know more big city life.','I want to see more of city life.']],check:'“更大的”如果是比喻，就问：真正变多的是什么？'},
+C06:{why:'中文“状态”什么都能说：身体、心情、生活。英语 status 主要指身份、地位或者进展情况。说人好不好，直接用 feel 加形容词，比找一个名词更自然。',same:[['My status is bad today.',"I don't feel good today."],['He found his status back.','He felt like himself again.']],check:'想写 status 时，先问能不能改成 I feel …。'},
+C07:{why:'中文“方式”“模式”“样子”常常混着用，直译就成了 model 或 sample。英语里“怎样生活”有固定说法：way of life 或 lifestyle。',same:[['a healthy life model','a healthy lifestyle'],['change my life style mode','change my way of life']],check:'“……方式”先想 way of …，不用 model。'},
+C08:{why:'中文“离不开”是一个整体，拆开直译会丢掉“没有”这层意思。英语要说出来：没有它就没法过，所以 without 一定不能漏；或者换个角度说“依赖”，用 rely on。',same:[["I can't live my phone.","I can't live without my phone."],['I rely my friends.','I rely on my friends.']],check:'写了 can’t live，就看后面有没有 without。'},
+C09:{why:'attribute 和 allocate 长得像，意思完全不同：attribute A to B 是“把 A 归因于 B”。说安排时间，用最简单的 manage 就很准确。',same:[['attribute money to schools','allocate money to schools'],['arrange my time well','manage my time well']],check:'“安排时间”直接写 manage your time，不冒险用长词。'},
+C10:{why:'中文“即使、虽然”常常可以互换。英语分得很清：even though 后面是已经发生的事实，even if 后面是还没发生、只是假设的事。',same:[['Even if it was cold yesterday, we went out.','Even though it was cold yesterday, we went out.'],["I'll go even though it rains tomorrow.","I'll go even if it rains tomorrow."]],check:'问：这件事已经是真的了吗？是，就用 though。'},
+C11:{why:'中文说“给我布置任务”，直译容易写成 set a task to me。英语的 give、assign 后面先说人，再说东西，不需要 to。另外 leader 是带头的人，工作上管你的人是 manager。',same:[['He gave to me a book.','He gave me a book.'],['She assigned to us homework.','She assigned us homework.']],check:'give / assign 后面：先人，后东西。'},
+C12:{why:'中文“做决定”用“做”，直译就成了 do。英语里哪个名词配 make、哪个配 do，是固定搭配，讲不出道理，只能整块记：make a decision、make friends、make progress。',same:[['do a mistake','make a mistake'],['get friends with her','make friends with her']],check:'decision、friends、progress、mistake 前面都用 make。'}
+};
+/* 本地固定错误的讲解，顺序和 LOCAL 一致：[规则, 同类错句, 同类对句] */
+const LOCAL_WHY = [
+['very 只能修饰形容词和副词，比如 very good。后面是动词时，换一个能修饰动词的词，或者把“很”放到句尾。','I very need it.','I really need it.'],
+['一句话只要一个谓语。后面已经有动词了，am / is / are 就多余；如果后面是形容词，才需要它。','She is live here.','She lives here.'],
+['“我很容易做某事”里，容易的是这件事，不是你这个人。英语用 it 开头，把事情放到 to do 后面。',"I'm difficult to sleep.",'It is difficult for me to sleep.'],
+['有些动词后面固定接 doing，不接 to do：avoid、enjoy、finish、consider。','I enjoy to cook.','I enjoy cooking.'],
+['can、will、should 已经表示了时间和语气，后面的动词不用再变，用最原本的样子。','She can speaks French.','She can speak French.'],
+['without 后面只能放名词或 doing；after、before 后面放 doing，或者放有主语的完整句子。','He left without pay.','He left without paying.'],
+['make 和 let 后面是“人 + 动词原形”，中间不加 to。allow、ask、encourage 才要加 to。','It made me to cry.','It made me cry.'],
+['lack 当动词用时，后面直接接东西；当名词用时才说 a lack of。先看它前面有没有主语。','We lack of time.','We lack time.'],
+['好、快、强这类短词，自己有比较级，不用再加 more；“更了解”的“更”要放到动词后面。','This one is more taller.','This one is taller.'],
+['information、advice、knowledge 这类词在英语里不能数，不能配 many，也不能说 these。','many homeworks','a lot of homework'],
+['不可数名词没有复数形式，不能加 s。想说“几条”，可以用 a piece of 或 some。','useful advices','useful advice'],
+['后面的词读出来是元音开头，就用 an，这样念着才顺。看的是读音，不只是字母。','a old house','an old house'],
+['people 和 children 已经是复数了，前面不能放表示“一个”的词。another 也表示“另一个”。','another children','other children'],
+['中文“虽然……但是”要成对，英语两个连接词只留一个，留哪个都行。','Although it rained, but we went.','Although it rained, we went.'],
+['because 带的只是半句话，说明原因，不能自己当一个句子。把它和结果放在同一句里。','I stayed home. Because I was ill.','I stayed home because I was ill.'],
+['Firstly、Therefore 这类词是用来开头的，没有连接两个句子的力气。前面那句说完了，就要先用句号。','It is cheap, therefore I bought it.','It is cheap. Therefore, I bought it.'],
+['有些动词的过去式不加 ed，要单独记，写的时候没把握就换一个熟悉的动词。','He buyed a car.','He bought a car.'],
+['discuss 和 mention 自己就带“关于”的意思，后面直接接内容。','We discussed about it.','We discussed it.'],
+['“生活方式”“学生时代”都有固定说法，不能一个词一个词地拼出来。','eating model','eating habits']
+];
 (function(){
 KEYS.gram = 'eol_grammar';           /* 加进 KEYS 后，「完整备份 / 导入」会自动包含语法进度 */
-const DAY = 86400000, root = $('#panel-gram'), body = $('#gBody');
+const root = $('#panel-gram'), holder = $('#gBody');
+const within = el => q => el.querySelector(q);   /* 每个页面只在自己里面找元素，切走时也不会丢 */
 const dkey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
 const addDays = (k, n) => { const [y,m,d] = k.split('-').map(Number); return dkey(new Date(y, m-1, d+n, 12).getTime()); };
-const blank = () => ({it:{}, custom:[], extra:{}, days:{}, today:null, checks:[], draft:'', sub:{}});
+const blank = () => ({it:{}, custom:[], extra:{}, days:{}, today:null, checks:[], runs:[], draft:'', sub:{}});
 const load = () => Object.assign(blank(), LS.get(KEYS.gram, {}));
 let S = load();
 const save = () => { S.ts = Date.now(); LS.set(KEYS.gram, S); };
@@ -2010,19 +2074,73 @@ const STRICT = `判断标准（非常重要）：
 - 换一种正确的说法不算错；英式和美式拼写、用法都算对；大小写和句末标点不算错。
 - 文风、词汇高级程度、是否简洁，都不是错误。
 - 逐字引用学习者写的内容，不要改动引文。
-- 用中文解释，只说这一处错在哪，不超过 40 字，不用语法术语堆砌。
+- 用中文解释，说大白话，不堆语法术语。
 - 只输出 JSON，不要任何其他文字。`;
 const GRADE_SYS = `你是严谨的雅思写作语法老师，批改中国学习者写的一句英文。
 ${STRICT}
-输出：{"used":true或false,"target_ok":true或false,"must_fix":[{"wrong":"原文片段","right":"改正后的片段","why":"中文解释","type":"类别"}],"corrected":"在学习者原句上只改错误得到的完整句子","better":"可选，一条更自然的说法，没有就空字符串"}
+输出：{"used":true或false,"target_ok":true或false,"must_fix":[{"wrong":"原文片段","right":"改正后的片段","type":"类别","where":"错在哪","why":"为什么错","how":"怎么改","same":[["同类错句","正确句"],["同类错句","正确句"]],"check":"下次怎么查"}],"corrected":"在学习者原句上只改错误得到的完整句子","better":"可选，一条更自然的说法，没有就空字符串"}
 - used：这句话有没有用到「要练的规则」。绕开了就是 false。
 - target_ok：要练的规则用对了没有。
 - must_fix 只放真正的错误，没有就是空数组。意思和题目明显不符也放进来，type 写「意思不符」。
-- type 只能从这些里选：${GRAM_TYPES.join('、')}、拼写、意思不符。`;
+- type 只能从这些里选：${GRAM_TYPES.join('、')}、拼写、意思不符。
+- 和「要练的规则」有关的错误放在 must_fix 第一条。同一个原因造成的几处错误，分开列，但第二处起 why 可以简短。
+
+解释是最重要的部分，学习者看完要能自己改对下一句：
+- where：点名句子里具体哪个词有问题，它现在是什么，本来应该是什么。30 字左右。
+- why：结合这句话的意思讲原因，50 到 90 字。如果是受中文影响，说清楚中文怎么想、英语怎么想；不是受中文影响就不要硬扯。不能只写“语法错误”“不符合规则”“应该用过去式”这种结论。必须用术语时，马上用大白话说明。
+- how：一步一步说怎么改，30 字左右。
+- same：2 组很短的同类例子，换别的词，不要重复这句话。每组第一句必须真的错，第二句必须完全正确。
+- check：一个写完能马上用的自查问题，25 字以内。
+
+示范（学习者写 Last year I went to Yunnan and make some friends.）：
+{"wrong":"make","right":"made","type":"主谓一致和时态","where":"make 是现在的形式，但交朋友是去年的事，要用 made。","why":"中文说“去年去了云南，交了朋友”，一个“去年”就管住了整句。英语每个动词都要自己标出过去：went 改对了，and 后面的 make 和它是同一时间发生的，也要一起改。","how":"找到 and 后面的动词，make 改成 made。","same":[["I got up and have breakfast.","I got up and had breakfast."],["We talked and laugh.","We talked and laughed."]],"check":"and 前面是过去式，后面的动词也是吗？"}`;
 const flat = s => String(s||'').toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
 const norm = s => flat(s).replace(/\bcan't\b|\bcannot\b/g,'can not').replace(/n't\b/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/\bit's\b/g,'it is')
   .replace(/[^a-z0-9%.' ]+/g,' ').replace(/\.(?!\d)/g,' ').replace(/\s+/g,' ').trim();
 const cleanFix = (list, ans) => (Array.isArray(list) ? list : []).filter(f => f && f.wrong && f.right && norm(f.wrong) !== norm(f.right) && (f.type === '意思不符' || flat(ans).includes(flat(f.wrong))));
+
+const pairs = list => (Array.isArray(list) ? list : []).filter(p => Array.isArray(p) && p[0] && p[1] && norm(p[0]) !== norm(p[1])).slice(0,2)
+  .map(p => `<div class="g-pair"><s>${esc(p[0])}</s><br><b>${esc(p[1])}</b></div>`).join('');
+const part = (t, v) => v ? `<div class="g-part"><span>${t}</span><div>${v}</div></div>` : '';
+/* 一处错误的完整讲解；第一处展开，其余先收起 */
+function explainHtml(f, i){
+  const head = `<s>${esc(f.wrong)}</s> → <b>${esc(f.right)}</b>`;
+  const inner = part('错在哪', esc(f.where)) + part('为什么', esc(f.why)) + part('怎么改', esc(f.how)) + part('同类的错', pairs(f.same)) + part('下次自查', esc(f.check));
+  return `<details class="g-exp"${i ? '' : ' open'}><summary>${head}</summary>${inner}</details>`;
+}
+/* 内置讲解：没连上 AI，或者 AI 没说清时用 */
+function ruleExplain(q){
+  const w = q.why; if(!w) return `<div class="g-box tip"><h4>${esc(q.ruleName)}</h4>${esc(q.tip)}</div>`;
+  return `<div class="g-box tip"><h4>${esc(q.ruleName)}</h4>${part('规则', esc(q.tip))}${part('为什么', esc(w.why))}${part('同类的错', pairs(w.same))}${part('下次自查', esc(w.check))}</div>`;
+}
+/* 在整句里标出改了哪里 */
+function markIn(text, words, tag){
+  const low = flat(text), hit = [];
+  words.filter(Boolean).forEach(w => { const re = new RegExp('(^|[^a-z])(' + flat(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![a-z])', 'g'); let m; while((m = re.exec(low))){ const a = m.index + m[1].length, b = a + m[2].length; if(!hit.some(h => a < h[1] && b > h[0])){ hit.push([a, b]); break; } } });
+  hit.sort((a,b) => a[0] - b[0]); let out = '', p = 0; hit.forEach(([a,b]) => { out += esc(text.slice(p,a)) + `<${tag}>${esc(text.slice(a,b))}</${tag}>`; p = b; }); return out + esc(text.slice(p));
+}
+const ASK_SYS = `你是耐心的英语老师，学习者是中国雅思考生。他刚写错一句英文，看了讲解还有疑问。
+- 直接回答他的问题，用中文大白话，120 字以内。
+- 换一个角度讲，不要重复已有的讲解。可以用一个生活里的比喻，或者一组对比例子。
+- 英文例句必须完全正确。如果他的说法其实也对，就明确告诉他。
+- 只输出 JSON：{"answer":"回答","eg":["英文例句（中文意思）"]}，eg 最多 2 条。`;
+function askBox(q, ans, fixes, corrected, qid = 'gQs'){
+  if(!hasKey()) return null;
+  const d = h(`<label class="g-lab" for="${qid}">还是不明白？直接问</label><input type="text" id="${qid}" autocomplete="off" placeholder="比如：为什么不能用 make？"><div class="row g-act"><button class="btn small secondary" data-q>问一下</button><button class="btn small secondary" data-r>换个说法再讲一遍</button></div><div data-o></div>`);
+  const inp = d.querySelector('input'), o = d.querySelector('[data-o]');
+  const run = async (b, text) => {
+    const t = b.textContent; b.disabled = true; b.textContent = '想一下…';
+    try{
+      const g = await ask(ASK_SYS, `题目：${q.prompt}\n他写的：${ans}\n改正后：${corrected}\n要练的规则：${q.ruleName}（${q.tip}）\n已有讲解：${fixes.map(f => f.wrong + ' → ' + f.right + '：' + (f.why || '')).join('；') || (q.why ? q.why.why : q.tip)}\n他的问题：${text}`, 1200);
+      o.insertAdjacentHTML('beforeend', `<div class="g-box ref">${esc(g.answer || '')}${(Array.isArray(g.eg) ? g.eg : []).map(x => `<br>· ${esc(x)}`).join('')}</div>`); inp.value = '';
+    }catch(e){ o.insertAdjacentHTML('beforeend', '<div class="g-box tip">没连上，再试一次。</div>'); }
+    b.disabled = false; b.textContent = t;
+  };
+  d.querySelector('[data-q]').onclick = e => { const v = inp.value.trim(); v ? run(e.currentTarget, v) : inp.focus(); };
+  d.querySelector('[data-r]').onclick = e => run(e.currentTarget, '我没看懂上面的讲解，请换一种更简单的说法重新讲。');
+  inp.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.isComposing) d.querySelector('[data-q]').click(); });
+  return d;
+}
 
 /* ---------- 语音输入（浏览器支持才显示） ---------- */
 function speech(btn, ta){
@@ -2040,8 +2158,9 @@ function speech(btn, ta){
 }
 
 /* ---------- 通用造句练习：q = {top, ruleName, refs, tip, plain, ph, prompt} ---------- */
-function practice(box, q, onResult, onNext, nextText = '下一题'){
-  let hint = false, first = true;
+function practice(box, q, onResult, onNext, nextText = '下一题', saved = null){
+  const $ = within(box);
+  let hint = !!(saved && saved.hint), first = !saved;
   box.innerHTML = q.top +
     (q.plain ? `<label class="g-lab" for="gPlain">先改成大白话：谁，做了什么？（心里想好也行）</label><input type="text" id="gPlain" autocomplete="off">` : '') +
     `<label class="g-lab" for="gAns">${q.ph || '写成英文'}</label><textarea id="gAns" style="min-height:92px;" autocapitalize="sentences" autocorrect="off" spellcheck="false"></textarea>
@@ -2051,13 +2170,15 @@ function practice(box, q, onResult, onNext, nextText = '下一题'){
   ta.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); go.click(); } });
   const refBox = () => `<div class="g-box ref"><b>参考</b><br>${q.refs.map(esc).join('<br>')}</div>`;
   const ruleBox = () => `<div class="g-box tip"><h4>${esc(q.ruleName)}</h4>${esc(q.tip)}</div>`;
-  const finish = (ok, fixes, ans) => { if(first){ first = false; onResult(ok && !hint, {hint, ok, fixes, ans}); } };
+  const refFold = () => `<details class="g-exp ref"><summary>看参考答案</summary><div style="padding-bottom:6px;">${q.refs.map(esc).join('<br>')}</div></details>`;
+  const finish = (ok, fixes, ans) => { if(first){ first = false; onResult(ok && !hint, {hint, ok, fixes, ans, g:cur}); } };
   const nextRow = () => { const r = h(`<button class="btn">${nextText}</button>`); r.className = 'row'; r.firstChild.onclick = onNext; out.appendChild(r); return r; };
+  let cur = null;
   const lock = () => { go.style.display = 'none'; hb.style.display = 'none'; };
 
   function selfCheck(ans, why){
     lock();
-    out.innerHTML = `<div class="g-box ref">${why}<br><b>参考</b><br>${q.refs.map(esc).join('<br>')}</div>` + ruleBox() +
+    out.innerHTML = `<div class="g-box ref">${why}<br><b>参考</b><br>${q.refs.map(esc).join('<br>')}</div>` + ruleExplain(q) +
       `<div class="row g-act"><button class="btn" id="gYes">我写对了</button><button class="btn secondary" id="gNo">有错，过几天再练</button></div>`;
     $('#gYes').onclick = () => { finish(true, [], ans); onNext(); };
     $('#gNo').onclick = () => { finish(false, [], ans); onNext(); };
@@ -2066,8 +2187,7 @@ function practice(box, q, onResult, onNext, nextText = '下一题'){
     const ans = ta.value.trim();
     if(!ans){ ta.focus(); return; }
     if(q.refs.some(r => norm(r) === norm(ans))){
-      lock(); out.innerHTML = `<div class="g-box ok"><h4>全对</h4>${hint ? '这次看了提示，不算进度，过两天再来一次。' : '和参考句一致。'}</div>` + ruleBox();
-      finish(true, [], ans); nextRow(); return;
+      show({used:true, target_ok:true, must_fix:[], better:''}, ans); return;
     }
     if(!hasKey()){ selfCheck(ans, '还没填 DeepSeek API Key，先自己对照。'); return; }
     go.disabled = true; go.textContent = '批改中…';
@@ -2076,28 +2196,37 @@ function practice(box, q, onResult, onNext, nextText = '下一题'){
       g = await ask(GRADE_SYS, `题目：${q.prompt}\n要练的规则：${q.ruleName}（${q.tip}）\n参考答案（不是唯一答案）：${q.refs.join(' / ')}\n学习者写的：${ans}`);
     }catch(e){ go.disabled = false; go.textContent = '提交'; selfCheck(ans, 'AI 没连上（' + esc(e.message).slice(0,80) + '），先自己对照。'); return; }
     go.disabled = false; go.textContent = '提交';
+    show(g, ans);
+  };
+  function show(g, ans){
+    cur = g;
     const fixes = cleanFix(g.must_fix, ans), ok = g.target_ok !== false && g.used !== false;
     if(g.used === false && !fixes.length){
       out.innerHTML = `<div class="g-box tip"><h4>句子没错，但绕开了要练的结构</h4>${esc(q.ruleName)}。用它再写一遍。</div>`; ta.focus(); return;
     }
     finish(ok, fixes, ans);
-    const list = fixes.map(f => `<div class="g-fix"><s>${esc(f.wrong)}</s> → <b>${esc(f.right)}</b><br>${esc(f.why)}</div>`).join('');
     const better = g.better && norm(g.better) !== norm(ans) ? `<div class="g-box ref"><b>也可以这样说（不是错误）</b><br>${esc(g.better)}</div>` : '';
     if(!fixes.length && ok){
       lock(); out.innerHTML = `<div class="g-box ok"><h4>${hint ? '写对了，这次看了提示，不算进度' : '写对了'}</h4></div>` + ruleBox() + better + refBox(); nextRow(); return;
     }
     lock();
     const target = fixes.length ? (g.corrected || q.refs[0]) : q.refs[0];
-    out.innerHTML = `<div class="g-box bad"><h4>${ok ? '要练的写对了，其他地方要改' : '这个点还要再练'}</h4>${list || '要练的结构没用对，看下面的规则。'}</div>` + ruleBox() + better + refBox() +
-      `<label class="g-lab" for="gRe">不看上面，把正确的句子完整写一遍</label><textarea id="gRe" style="min-height:76px;" autocorrect="off" spellcheck="false"></textarea><div id="gReOut"></div>
+    const clear = fixes.some(f => String(f.why || '').length > 15);
+    out.innerHTML = `<div class="g-box bad"><h4>${ok ? '要练的写对了，其他地方要改' : '这个点还要再练'}</h4>
+        <div class="g-cmp"><span>你写的</span><div>${markIn(ans, fixes.map(f => f.wrong), 's')}</div><span>改正后</span><div>${markIn(target, fixes.map(f => f.right), 'b')}</div></div></div>` +
+      (fixes.length ? `<div class="g-box why">${fixes.map(explainHtml).join('')}</div>` : '') +
+      (!ok && !clear ? ruleExplain(q) : '') + better + refFold() + `<div id="gAsk"></div>` +
+      `<label class="g-lab" for="gRe" style="margin-top:18px;">看懂了，不看上面，把正确的句子完整写一遍</label><textarea id="gRe" style="min-height:76px;" autocorrect="off" spellcheck="false"></textarea><div id="gReOut"></div>
        <div class="row g-act"><button class="btn" id="gReGo">对一下</button><button class="btn secondary" id="gSkip">跳过</button></div>`;
+    const ab = askBox(q, ans, fixes, target); if(ab) $('#gAsk').appendChild(ab);
     $('#gSkip').onclick = onNext;
     $('#gReGo').onclick = () => {
       const re = norm($('#gRe').value); if(!re) return;
       if([target].concat(q.refs).some(r => norm(r) === re)){ $('#gReGo').parentNode.remove(); $('#gReOut').innerHTML = '<div class="g-box ok"><h4>这次对了</h4></div>'; nextRow(); }
       else $('#gReOut').innerHTML = `<div class="g-box tip">还有出入，对照这句：<br>${esc(target)}</div>`;
     };
-  };
+  }
+  if(saved){ ta.value = saved.ans; show(saved.g, saved.ans); }
 }
 
 async function genMore(r){
@@ -2145,9 +2274,10 @@ const itemTop = (r, v) => {
 };
 function qOf(r){
   const vs = variants(r), v = vs[prog(r.id).n % vs.length], zh = r.k === 'zh' && v.length > 2;
-  return {top:itemTop(r, v), ruleName:r.name, tip:r.tip, plain: zh ? v[1] : '', refs: zh ? v.slice(2) : v.slice(1), prompt: v[0] ? '把中文写成英文：' + v[0] : '改正这句英文：' + r.mine, ph: v[0] ? '写成英文' : '写出改正后的句子'};
+  return {top:itemTop(r, v), ruleName:r.name, tip:r.tip, why:GRAM_WHY[r.id], plain: zh ? v[1] : '', refs: zh ? v.slice(2) : v.slice(1), prompt: v[0] ? '把中文写成英文：' + v[0] : '改正这句英文：' + r.mine, ph: v[0] ? '写成英文' : '写出改正后的句子'};
 }
-function viewToday(){
+function viewToday(body){
+  const $ = within(body);
   buildToday();
   const T = S.today, total = T.ids.length, done = T.i >= total;
   body.innerHTML = `<div class="card"><div class="g-top"><b>${done ? '今天的练完了' : '第 ' + (T.i + 1) + ' / ' + total + ' 题'}</b>${weekDots()}</div><div class="g-bar"><i style="width:${total ? Math.round(T.i / total * 100) : 100}%"></i></div></div><div class="card" id="gQ"></div>`;
@@ -2159,14 +2289,16 @@ function viewToday(){
     box.querySelector('[data-go]').onclick = () => go('check');
     $('#gMore').onclick = () => {
       const more = allRules().filter(r => !T.ids.includes(r.id)).sort((a,b) => (prog(b.id).bad||0) - (prog(a.id).bad||0) || prog(a.id).step - prog(b.id).step).slice(0,5).map(r => r.id);
-      T.ids = T.ids.concat(more.length ? more : T.ids.slice(0,5)); save(); viewToday();
+      T.ids = T.ids.concat(more.length ? more : T.ids.slice(0,5)); save(); viewToday(body);
     };
     return;
   }
   const r = rule(T.ids[T.i]);
-  const step = () => { T.i++; save(); viewToday(); root.scrollIntoView({block:'start'}); };
-  if(!r){ T.i++; save(); viewToday(); return; }
-  practice(box, qOf(r), (ok, info) => { record(r.id, ok, info); if(ok) T.ok++; S.days[dkey()] = (S.days[dkey()] || 0) + 1; save(); topUp(r); }, step, T.i + 1 >= total ? '完成' : '下一题');
+  const step = () => { T.i++; T.cur = null; save(); viewToday(body); root.scrollIntoView({block:'start'}); };
+  if(!r){ T.i++; T.cur = null; save(); viewToday(body); return; }
+  const kept = T.cur && T.cur.i === T.i ? T.cur : null;   /* 批改过还没点下一题：恢复当时的题目和讲解 */
+  const q = kept ? kept.q : qOf(r);
+  practice(box, q, (ok, info) => { if(info.g) T.cur = {i:T.i, ans:info.ans, hint:info.hint, g:info.g, q}; record(r.id, ok, info); if(ok) T.ok++; S.days[dkey()] = (S.days[dkey()] || 0) + 1; save(); topUp(r); }, step, T.i + 1 >= total ? '完成' : '下一题', kept);
 }
 
 /* ---------- 交卷前安检 ---------- */
@@ -2194,19 +2326,27 @@ const LOCAL = [ /* 不联网也能查的固定错误：[正则, 类别, 提示, 
 ];
 function localScan(t){
   const out = [];
-  LOCAL.forEach(([re, type, hint, ok]) => { re.lastIndex = 0; let m; while((m = re.exec(t))){ if(!m[0]) { re.lastIndex++; continue; } if(ok && !ok(m)) continue; const q = m[1] && /^because/i.test(m[1]) ? m[1] : m[0]; const at = m.index + m[0].lastIndexOf(q); out.push({quote:q, at, type, hint}); } });
+  LOCAL.forEach(([re, type, hint, ok], li) => { re.lastIndex = 0; let m; while((m = re.exec(t))){ if(!m[0]) { re.lastIndex++; continue; } if(ok && !ok(m)) continue; const q = m[1] && /^because/i.test(m[1]) ? m[1] : m[0]; const at = m.index + m[0].lastIndexOf(q); const w = LOCAL_WHY[li] || []; out.push({quote:q, at, type, hint, rule:w[0], eg:w[1] ? [w[1], w[2]] : null}); } });
   return out;
 }
 const CHECK_SYS = `你是雅思写作语法老师。学习者要自己改错，你只负责指出位置，绝对不能给出答案。
 ${STRICT}
-输出：{"issues":[{"quote":"有错的原文片段，逐字照抄，2 到 10 个词","type":"类别","hint":"一句中文提问或提示，引导自己发现，不写正确答案"}]}
+输出：{"issues":[{"quote":"有错的原文片段，逐字照抄，2 到 10 个词","type":"类别","hint":"看哪里","rule":"规则","eg":["同类错句","正确句"]}]}
+- hint：点名看这个片段里的哪个词，再问一个能引导他发现问题的问题，30 字左右。不能说出正确答案。
+- rule：用大白话讲清楚这里要用到的规则，以及中国学生为什么容易在这里错，40 到 70 字。不能直接说出这一处该改成什么。
+- eg：一组很短的同类例子，必须换别的词，不能用学习者这句话的内容。第一句真的错，第二句完全正确。
 - 逐句检查，同一处只报一次，按出现顺序排列，最多 25 条。
 - 重点看：逗号连接两个完整句子、一句两个谓语或缺谓语、单数主语动词没加 s、过去的事没用过去式、名词单复数、漏冠词、动词后面接错形式、词性用错。
 - type 只能从这些里选：${GRAM_TYPES.join('、')}、拼写。`;
 const FIX_SYS = `你是雅思写作语法老师。学习者已经自己改过一遍，现在给出仍然有错的地方和正确写法。
 ${STRICT}
-输出：{"remaining":[{"quote":"有错的原文片段，逐字照抄","fix":"只改这个片段","type":"类别","why":"中文解释","sentence_fixed":"改好后的完整句子，不超过 25 个词，必要时可以拆短","zh":"这个完整句子的自然中文"}]}
-- 最多 25 条，已经改对的不要列。不要改写没有错的地方。
+输出：{"remaining":[{"quote":"有错的原文片段，逐字照抄","fix":"只改这个片段","type":"类别","where":"错在哪","why":"为什么错","how":"怎么改","same":[["同类错句","正确句"]],"check":"下次怎么查","sentence_fixed":"改好后的完整句子，不超过 25 个词，必要时可以拆短","zh":"这个完整句子的自然中文"}]}
+- where：点名具体哪个词有问题，它现在是什么，本来应该是什么，30 字左右。
+- why：结合这句话的意思讲原因，50 到 80 字。受中文影响的，说清楚中文怎么想、英语怎么想；不是就不要硬扯。不能只写“语法错误”“不符合规则”这种结论，用到术语就马上用大白话说明。
+- how：一步一步说怎么改，30 字左右。
+- same：1 组很短的同类例子，换别的词。第一句真的错，第二句完全正确。
+- check：写完能马上用的自查问题，25 字以内。
+- 最多 15 条，先列影响最大、反复出现的。已经改对的不要列。不要改写没有错的地方。
 - type 只能从这些里选：${GRAM_TYPES.join('、')}、拼写。`;
 function locate(text, issues){
   const low = flat(text), used = [];
@@ -2230,61 +2370,87 @@ const essayHtml = (text, iss) => { let out = '', p = 0; iss.forEach((x, i) => { 
 function linkMarks(box){
   const pickI = i => { box.querySelectorAll('.cur').forEach(x => x.classList.remove('cur')); box.querySelectorAll(`[data-i="${i}"]`).forEach(x => x.classList.add('cur')); };
   box.querySelectorAll('mark').forEach(m => m.onclick = () => { pickI(m.dataset.i); box.querySelector('.g-iss[data-i="' + m.dataset.i + '"]').scrollIntoView({block:'center', behavior:'smooth'}); });
-  box.querySelectorAll('.g-iss').forEach(m => m.onclick = e => { if(!e.target.closest('button')) pickI(m.dataset.i); });
+  box.querySelectorAll('.g-iss').forEach(m => m.onclick = e => { if(!e.target.closest('button,summary')) pickI(m.dataset.i); });
 }
-function viewCheck(){
+function viewCheck(body){
+  const $ = within(body);
   const last = S.checks.slice(-6);
   const max = Math.max(1, ...last.map(c => c.n / Math.max(c.words,1) * 100));
   body.innerHTML = `<div class="card"><div class="g-h">先找出来，自己改，再看答案</div><p class="muted" style="margin:0 0 10px;">第一遍只标位置，不给答案。没标出来的地方也可能有错，AI 会漏。</p>
     <label class="g-lab" for="gEssay">贴入作文，或者口语文字稿</label><textarea id="gEssay" style="min-height:220px;" spellcheck="false" autocorrect="off"></textarea>
     <div class="row g-act"><button class="btn" id="gScan">开始安检</button><button class="btn secondary" id="gClr">清空</button><span class="muted" id="gWc"></span></div></div>
     <div id="gRes"></div>
+    <div id="gOld"></div>
     ${last.length ? `<div class="card"><div class="g-h">每 100 词的错误数（第一遍安检时）</div><p class="muted" style="margin:0 0 10px;">只看它有没有慢慢变少。不同题目会有起伏。</p><div class="g-hist">${last.map(c => { const v = c.n / Math.max(c.words,1) * 100; return `<span>${c.d.slice(5).replace('-','/')}</span><span class="tr"><i style="width:${Math.round(v / max * 100)}%"></i></span><span>${v.toFixed(1)} 处 · 无错句 ${c.tot ? Math.round(c.clean / c.tot * 100) : 0}%${c.ai ? '' : ' · 仅本地'}</span>`; }).join('')}</div></div>` : ''}`;
+  const drawOld = () => {
+    const old = S.runs.filter(x => x.ts !== S.run);
+    $('#gOld').innerHTML = old.length ? `<div class="card"><div class="g-h">以前的安检</div><p class="muted" style="margin:0 0 6px;">讲解会自动保存，留最近 5 篇。</p>${old.map(x => `<button class="g-old" data-run="${x.ts}"><span>${esc(x.text.slice(0, 60))}…</span><small>${dkey(x.ts).slice(5).replace('-','/')} · ${wc(x.text)} 词 · 标出 ${x.iss.length} 处</small></button>`).join('')}</div>` : '';
+    body.querySelectorAll('[data-run]').forEach(b => b.onclick = () => { const x = S.runs.find(z => z.ts === +b.dataset.run); if(!x) return; S.run = x.ts; S.draft = x.text; save(); viewCheck(body); $('#gRes').scrollIntoView({block:'start'}); });
+  };
   const ta = $('#gEssay'), res = $('#gRes'), cnt = () => { $('#gWc').textContent = wc(ta.value) + ' 词'; };
   ta.value = S.draft; cnt();
   let tm; ta.addEventListener('input', () => { cnt(); clearTimeout(tm); tm = setTimeout(() => { S.draft = ta.value; save(); }, 500); });
   ta.addEventListener('blur', () => { S.draft = ta.value; save(); });
-  $('#gClr').onclick = () => { if(!ta.value || confirm('清空这篇文字？')){ ta.value = ''; S.draft = ''; save(); cnt(); res.innerHTML = ''; } };
+  $('#gClr').onclick = () => { if(!ta.value || confirm('清空输入框？这次的讲解会留在下面「以前的安检」里。')){ ta.value = ''; S.draft = ''; S.run = 0; save(); viewCheck(body); } };
   $('#gScan').onclick = async () => {
     const text = ta.value.trim(); if(wc(text) < 5){ ta.focus(); return; }
+    const same = S.runs.find(x => x.ts === S.run);
+    if(same && same.text === text && !confirm('文字没有变，现在的讲解还在下面。要重新检查一遍吗？')) return;
     S.draft = ta.value = text; const b = $('#gScan'); b.disabled = true; b.textContent = '检查中…';
-    res.innerHTML = '<div class="card loading-box"><div class="spinner"></div>逐句检查中，长文章要等半分钟左右</div>';
+    res.innerHTML = '<div class="card loading-box"><div class="spinner"></div>逐句检查中，一篇大作文大约要等一分钟</div>';
     let iss = localScan(text), ai = false, note = '';
-    if(hasKey()){ try{ const g = await ask(CHECK_SYS, '学习者的文字：\n' + text, 6000); iss = (Array.isArray(g.issues) ? g.issues : []).filter(x => x && x.quote).map(x => ({quote:String(x.quote), type:x.type, hint:x.hint})).concat(iss); ai = true; }catch(e){ note = 'AI 没连上（' + esc(e.message).slice(0,80) + '），下面只有本地能查的固定错误。'; } }
+    if(hasKey()){ try{ const g = await ask(CHECK_SYS, '学习者的文字：\n' + text, 8000); iss = (Array.isArray(g.issues) ? g.issues : []).filter(x => x && x.quote).map(x => ({quote:String(x.quote), type:x.type, hint:x.hint, rule:x.rule, eg:Array.isArray(x.eg) ? x.eg : null})).concat(iss); ai = true; }catch(e){ note = 'AI 没连上（' + esc(e.message).slice(0,80) + '），下面只有本地能查的固定错误。'; } }
     else note = '还没填 DeepSeek API Key，下面只有本地能查的固定错误，会漏掉很多。';
     iss = locate(text, iss);
-    S.checks.push(Object.assign(stat(text, iss), {ai})); S.checks = S.checks.slice(-40); save();
+    S.checks.push(Object.assign(stat(text, iss), {ai})); S.checks = S.checks.slice(-40);
+    const run = {ts:Date.now(), text, iss, note, ai, fix:text, left:null};
+    S.runs = [run].concat(S.runs).slice(0, 5); S.run = run.ts; save();
     b.disabled = false; b.textContent = '重新安检';
-    if(!root.contains(res)) return;
-    stage1(res, text, iss, note, ai);
+    stage1(res, run); drawOld(); res.scrollIntoView({block:'start', behavior:'smooth'}); ready('check');
   };
+  const open = S.runs.find(x => x.ts === S.run);
+  if(open){ $('#gScan').textContent = '重新安检'; stage1(res, open); }
+  drawOld();
 }
-function stage1(res, text, iss, note, ai){
+function stage1(res, run){
+  const $ = within(res), {text, iss, note, ai} = run;
   res.innerHTML = `${note ? `<div class="card" style="background:#f4efe2;border-color:#ddd0a8;">${note}</div>` : ''}<div class="g-two"><div class="card"><div class="g-h">${iss.length ? '标出 ' + iss.length + ' 处' : '没有查到明显错误'}</div><div class="g-essay">${essayHtml(text, iss)}</div></div>
-    <div class="card"><div class="g-h">自己想一想</div>${iss.map((x,i) => `<div class="g-iss" data-i="${i}"><span class="g-tag">${i+1} · ${esc(x.type)}</span><br>${esc(x.hint)}</div>`).join('') || '<p class="muted">可以换一篇，或者直接收工。</p>'}</div></div>
+    <div class="card"><div class="g-h">自己想一想</div>${iss.map((x,i) => `<div class="g-iss" data-i="${i}"><span class="g-tag">${i+1} · ${esc(x.type)}</span><div style="margin-top:6px;"><mark class="q">${esc(x.quote)}</mark></div>${part('看哪里', esc(x.hint))}${x.rule || x.eg ? `<details class="g-exp more"><summary>不知道怎么改？看规则和例子</summary>${part('规则', esc(x.rule))}${part('类似的错', pairs([x.eg]))}</details>` : ''}</div>`).join('') || '<p class="muted">可以换一篇，或者直接收工。</p>'}</div></div>
     ${iss.length ? `<div class="card"><label class="g-lab" for="gFix" style="margin-top:0;">在这里改</label><textarea id="gFix" style="min-height:220px;" spellcheck="false" autocorrect="off"></textarea><div class="row g-act"><button class="btn" id="gDone">改好了，看答案</button></div><div id="gFixOut"></div></div>` : ''}`;
-  linkMarks(res); res.scrollIntoView({block:'start', behavior:'smooth'});
+  linkMarks(res);
   if(!iss.length) return;
-  $('#gFix').value = text;
+  const fx = $('#gFix'); fx.value = run.fix || text; let ft;
+  fx.addEventListener('input', () => { clearTimeout(ft); ft = setTimeout(() => { run.fix = fx.value; save(); }, 500); });
+  fx.addEventListener('blur', () => { run.fix = fx.value; save(); });
+  if(run.left){ stage2($('#gFixOut'), run.fixed, run.left, iss); $('#gDone').textContent = '再核对一次'; }
   $('#gDone').onclick = async () => {
     const t2 = $('#gFix').value.trim(), b = $('#gDone'), out = $('#gFixOut');
     if(!hasKey()){ const left = locate(t2, localScan(t2)); out.innerHTML = `<div class="g-box ${left.length ? 'tip' : 'ok'}"><h4>${left.length ? '还剩 ' + left.length + ' 处固定错误' : '本地能查的错误都改掉了'}</h4>${left.map(x => esc(x.quote) + '：' + esc(x.hint)).join('<br>')}</div><p class="muted">填好 API Key 才能看到正确写法和解释。</p>`; return; }
-    b.disabled = true; b.textContent = '核对中…';
+    b.disabled = true; b.textContent = '核对中，大约一分钟…';
     try{
-      const g = await ask(FIX_SYS, '学习者改过的文字：\n' + t2 + '\n\n第一遍标出的地方：' + iss.map(x => x.quote).join(' | '), 8000);
+      const g = await ask(FIX_SYS, '学习者改过的文字：\n' + t2 + '\n\n第一遍标出的地方：' + iss.map(x => x.quote).join(' | '), 10000);
       const left = locate(t2, (Array.isArray(g.remaining) ? g.remaining : []).filter(x => x && x.quote && x.fix && norm(x.quote) !== norm(x.fix)));
-      stage2(out, t2, left);
+      run.fix = run.fixed = t2; run.left = left; save();
+      stage2(out, t2, left, iss); ready('check');
       addHistory({module:'语法攻克·安检', question:'交卷前安检（' + wc(t2) + ' 词）', answer:t2, ts:Date.now(), taskType:'', feedback:null, gram:left.length});
     }catch(e){ out.innerHTML = `<div class="g-box bad"><h4>没连上</h4>${esc(e.message).slice(0,120)}。你改的内容还在，可以再点一次。</div>`; }
     b.disabled = false; b.textContent = '再核对一次';
   };
 }
-function stage2(out, text, left){
-  out.innerHTML = `<div style="margin-top:16px;"><div class="g-h">${left.length ? '还剩 ' + left.length + ' 处' : '剩下的没有查到错误'}</div>${left.length ? '<p class="muted" style="margin:0 0 10px;">只挑反复错的加进错句库，不用全加。</p>' : ''}
-    ${left.map((x,i) => `<div class="g-iss"><span class="g-tag">${esc(x.type)}</span><div class="g-fix"><s>${esc(x.quote)}</s> → <b>${esc(x.fix)}</b><br>${esc(x.why)}</div>${x.sentence_fixed && x.zh ? `<div class="muted">${esc(x.zh)}<br>${esc(x.sentence_fixed)}</div><button class="btn small secondary" data-add="${i}" style="margin-top:8px;">加进错句库</button>` : ''}</div>`).join('')}
+function stage2(out, text, left, iss){
+  const low = flat(text), good = iss.filter(x => !low.includes(flat(x.quote)) && !left.some(l => flat(l.quote).includes(flat(x.quote)) || flat(x.quote).includes(flat(l.quote))));
+  out.innerHTML = `<div style="margin-top:16px;">${good.length ? `<div class="g-box ok" style="margin:0 0 14px;"><h4>这 ${good.length} 处你改过了，没有再查到错</h4>${good.map(x => esc(x.quote)).join('<br>')}</div>` : ''}
+    <div class="g-h">${left.length ? '还剩 ' + left.length + ' 处' : '剩下的没有查到错误'}</div>${left.length ? '<p class="muted" style="margin:0 0 10px;">一处一处看懂再往下。只挑反复错的加进错句库，不用全加。</p>' : ''}
+    ${left.map((x,i) => `<div class="g-iss"><span class="g-tag">${i+1} · ${esc(x.type)}</span>${explainHtml({wrong:x.quote, right:x.fix, where:x.where, why:x.why, how:x.how, same:x.same, check:x.check}, 0)}${x.sentence_fixed ? part('整句', `${esc(x.sentence_fixed)}${x.zh ? `<br><span class="muted">${esc(x.zh)}</span>` : ''}`) : ''}<div class="row"><button class="btn small secondary" data-huh="${i}">没看懂</button>${x.sentence_fixed && x.zh ? `<button class="btn small secondary" data-add="${i}">加进错句库</button>` : ''}</div><div data-box="${i}"></div></div>`).join('')}
     ${left.length ? '<button class="btn small secondary" id="gCopy">复制成语法清单的表格行</button>' : ''}</div>`;
-  out.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { const x = left[+b.dataset.add]; addCustom({t:x.type, name:x.fix, mine:x.quote, tip:x.why, v:[[x.zh, x.sentence_fixed]]}); b.textContent = '已加进错句库'; b.disabled = true; });
-  const c = $('#gCopy'); if(c) c.onclick = () => copy(left.map(x => [GRAM_TYPES.includes(x.type) ? (GRAM_TYPES.indexOf(x.type) + 1) + ' ' + x.type : x.type, '', x.quote, x.fix, '', x.why].map(s => String(s||'').replace(/[\t\n]/g,' ')).join('\t')).join('\n'), c);
+  out.querySelectorAll('[data-huh]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.huh, x = left[i], bx = out.querySelector(`[data-box="${i}"]`); b.remove();
+    const d = askBox({prompt:'雅思作文或口语稿里的一句', ruleName:x.type, tip:x.check || ''}, x.quote, [{wrong:x.quote, right:x.fix, why:x.why}], x.sentence_fixed || x.fix, 'gQs' + i);
+    if(d){ bx.appendChild(d); d.querySelector('[data-r]').click(); }
+  });
+  out.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { const x = left[+b.dataset.add]; addCustom({t:x.type, name:x.fix, mine:x.quote, tip:[x.where, x.check].filter(Boolean).join(' 自查：') || x.why, v:[[x.zh, x.sentence_fixed]]}); b.textContent = '已加进错句库'; b.disabled = true; });
+  out.querySelectorAll('[data-add]').forEach(b => { if(S.custom.some(z => z.mine === left[+b.dataset.add].quote)){ b.textContent = '已加进错句库'; b.disabled = true; } });
+  const c = out.querySelector('#gCopy'); if(c) c.onclick = () => copy(left.map(x => [GRAM_TYPES.includes(x.type) ? (GRAM_TYPES.indexOf(x.type) + 1) + ' ' + x.type : x.type, '', x.quote, x.fix, x.where, x.why, x.how, (x.same || []).map(p => p.join(' → ')).join('；'), x.check].map(s => String(s||'').replace(/[\t\n]/g,' ')).join('\t')).join('\n'), c);
 }
 function addCustom(o){ S.custom.unshift(Object.assign({id:'M' + Date.now() + Math.floor(Math.random()*1000), k:'rule', t:'其他', name:'', mine:'', tip:''}, o)); save(); }
 async function copy(text, btn){
@@ -2298,25 +2464,33 @@ const SUBS = [['up','句子升级'],['lis','听力填空预判'],['tense','时�
 let sub = 'up';
 function nextIdx(key, len){ const i = (S.sub[key] || 0) % len; return i; }
 const bump = key => { S.sub[key] = (S.sub[key] || 0) + 1; save(); };
-function viewSpec(){
-  body.innerHTML = `<div class="card"><div class="g-nav sub" style="margin-top:0;">${SUBS.map(([k,n]) => `<button data-s="${k}" class="${k === sub ? 'on' : ''}">${n}</button>`).join('')}</div></div><div class="card" id="gQ"></div>`;
-  body.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sub = b.dataset.s; viewSpec(); });
-  const on = body.querySelector('.on'); on.parentNode.scrollLeft = Math.max(0, on.offsetLeft - 60);
-  ({up:specUp, lis:specLis, tense:specTense, trunk:specTrunk, t1:specT1})[sub]($('#gQ'));
+const specPages = {};
+function viewSpec(body){
+  body.innerHTML = `<div class="card"><div class="g-nav sub" style="margin-top:0;">${SUBS.map(([k,n]) => `<button data-s="${k}">${n}</button>`).join('')}</div></div><div class="card" data-hold></div>`;
+  body.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sub = b.dataset.s; showSub(body); });
+  showSub(body);
 }
-const again = key => () => { bump(key); viewSpec(); };
+function showSub(body, fresh){
+  if(fresh || !specPages[sub]){ const p = specPages[sub] = document.createElement('div'); ({up:specUp, lis:specLis, tense:specTense, trunk:specTrunk, t1:specT1})[sub](p, () => { bump(sub); showSub(body, true); }); }
+  body.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === sub));
+  body.querySelector('[data-hold]').replaceChildren(specPages[sub]);
+  requestAnimationFrame(() => { const on = body.querySelector('.on'); on.parentNode.scrollLeft = Math.max(0, on.offsetLeft - 60); });
+}
 const count = (key, len) => `<span class="g-tag">${nextIdx(key, len) + 1} / ${len}</span>`;
-function specUp(box){
+function specUp(box, next){
+  const $ = within(box);
   const x = GRAM_UP[nextIdx('up', GRAM_UP.length)];
   practice(box, {top:count('up', GRAM_UP.length) + `<div class="g-sent" style="margin-top:8px;">${esc(x.a)}<br>${esc(x.b)}</div><div class="g-box tip" style="margin-top:10px;">用 <b>${esc(x.need)}</b> 合成一句</div>`,
-    ruleName:'用 ' + x.need + ' 合成一句', tip:x.tip, refs:x.ref, prompt:`把两句合成一句，必须用 ${x.need}：${x.a} ${x.b}`, ph:'写出合并后的句子'}, () => {}, again('up'));
+    ruleName:'用 ' + x.need + ' 合成一句', tip:x.tip, refs:x.ref, prompt:`把两句合成一句，必须用 ${x.need}：${x.a} ${x.b}`, ph:'写出合并后的句子'}, () => {}, next);
 }
-function specT1(box){
+function specT1(box, next){
+  const $ = within(box);
   const x = GRAM_T1[nextIdx('t1', GRAM_T1.length)];
   practice(box, {top:count('t1', GRAM_T1.length) + `<div class="g-zh">${esc(x.zh)}</div><div class="g-scroll"><table class="g-data">${x.d.map(r => '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('')}</table></div>`,
-    ruleName:x.rule, tip:x.tip, refs:x.ref, prompt:`${x.zh} 数据：${x.d.map(r => r.join('，')).join('；')}`, ph:'用英文写一句'}, () => {}, again('t1'));
+    ruleName:x.rule, tip:x.tip, refs:x.ref, prompt:`${x.zh} 数据：${x.d.map(r => r.join('，')).join('；')}`, ph:'用英文写一句'}, () => {}, next);
 }
-function specLis(box){
+function specLis(box, next){
+  const $ = within(box);
   const x = GRAM_LIS[nextIdx('lis', GRAM_LIS.length)];
   box.innerHTML = count('lis', GRAM_LIS.length) + `<div class="g-sent" style="margin:8px 0 4px;">${esc(x.s)}</div><div class="g-lab">第一步：听之前先判断，空里要填什么？</div><div class="g-opts" id="gA">${GRAM_POS.map(p => `<button>${p}</button>`).join('')}</div><div id="gOut"></div>`;
   const pick = (wrap, right, then) => wrap.querySelectorAll('button').forEach(b => b.onclick = () => { wrap.querySelectorAll('button').forEach(z => { z.disabled = true; if(z.textContent === right) z.classList.add('right'); }); if(b.textContent !== right) b.classList.add('wrong'); then(b.textContent === right); });
@@ -2324,11 +2498,12 @@ function specLis(box){
     $('#gOut').innerHTML = `<div class="g-lab">第二步：选出能填进去的写法</div><div class="g-opts" id="gB">${x.o.map(o => `<button>${esc(o)}</button>`).join('')}</div>`;
     pick($('#gB'), x.a, ok2 => {
       const d = h(`<div class="g-box ${ok1 && ok2 ? 'ok' : 'bad'}"><h4>${ok1 && ok2 ? '两步都对' : '看一下线索'}</h4>${esc(x.w)}</div><div class="row"><button class="btn">下一题</button></div>`);
-      d.querySelector('.btn').onclick = again('lis'); $('#gOut').appendChild(d);
+      d.querySelector('.btn').onclick = next; $('#gOut').appendChild(d);
     });
   });
 }
-function specTrunk(box){
+function specTrunk(box, next){
+  const $ = within(box);
   const x = GRAM_TRUNK[nextIdx('trunk', GRAM_TRUNK.length)], toks = [];
   x.s.replace(/\*([^*]+)\*|_([^_]+)_|(\S+)/g, (m, s, v, w) => { toks.push({w:s || v || w, k:s ? 's' : v ? 'v' : ''}); });
   box.innerHTML = count('trunk', GRAM_TRUNK.length) + `<div class="g-lab" id="gStep">先点主语的核心词</div><div class="g-words">${toks.map((t,i) => /^[,.]$/.test(t.w) ? `<span>${t.w}</span>` : `<button data-t="${i}">${esc(t.w)}</button>`).join('')}</div><div id="gOut"></div>`;
@@ -2341,20 +2516,21 @@ function specTrunk(box){
     const good = got.s && got.v, sv = k => toks.find(z => z.k === k).w;
     $('#gStep').textContent = '绿色虚线是答案';
     $('#gOut').innerHTML = `<div class="g-box ${good ? 'ok' : 'bad'}"><h4>${good ? '找对了' : '主干是：' + esc(sv('s')) + ' … ' + esc(sv('v'))}</h4>${esc(x.w)}<br>${esc(x.zh)}</div><div class="row"><button class="btn">下一题</button></div>`;
-    $('#gOut .btn').onclick = again('trunk');
+    $('#gOut .btn').onclick = next;
   });
 }
 const TENSE_SYS = `你是雅思口语老师，只检查三段口语回答里的时态和动词形式。
 ${STRICT}
 - 口语里的重复、停顿、不完整句不算错。
-输出：{"answers":[{"n":1,"ok":true或false,"fixes":[{"wrong":"原文片段","right":"改正","why":"中文解释"}]}]}，三段都要有。`;
-function specTense(box){
+输出：{"answers":[{"n":1,"ok":true或false,"fixes":[{"wrong":"原文片段","right":"改正","why":"结合这句话说清楚为什么要用这个时态，30 到 60 字"}]}]}，三段都要有。`;
+function specTense(box, next){
+  const $ = within(box);
   const x = GRAM_TENSE[nextIdx('tense', GRAM_TENSE.length)];
   box.innerHTML = count('tense', GRAM_TENSE.length) + `<div class="g-h" style="margin-top:8px;">话题：${esc(x.zh)}</div><p class="muted" style="margin:0;">同一个话题连答三问，每问两三句，时态跟着问题换。语音输入有时会自动把语法改对，所以以你实际说的为准。</p>` +
     x.q.map((q,i) => `<label class="g-lab" for="gT${i}" style="font-size:15.5px;color:#4a4540;font-weight:600;">${i+1}. ${esc(q)}</label><textarea id="gT${i}" style="min-height:84px;" spellcheck="false" autocorrect="off"></textarea><button class="btn small secondary" data-mic="${i}" style="margin-top:6px;">🎤 语音输入</button><div id="gTo${i}"></div>`).join('') +
     `<div class="row g-act"><button class="btn" id="gGo">检查时态</button><button class="btn secondary" id="gNx">换一个话题</button></div><div id="gOut"></div>`;
   box.querySelectorAll('[data-mic]').forEach(b => speech(b, $('#gT' + b.dataset.mic)));
-  $('#gNx').onclick = again('tense');
+  $('#gNx').onclick = next;
   $('#gGo').onclick = async () => {
     const a = [0,1,2].map(i => $('#gT' + i).value.trim()); if(!a.some(Boolean)){ $('#gT0').focus(); return; }
     const self = msg => { $('#gOut').innerHTML = `<div class="g-box ref">${msg}</div>`; GRAM_TENSE_TAG.forEach((t,i) => $('#gTo' + i).innerHTML = `<div class="g-box tip">${esc(t)}。逐个看动词，对上了吗？</div>`); };
@@ -2372,7 +2548,8 @@ function specTense(box){
 
 /* ---------- 错句库 ---------- */
 const stText = p => !p.n ? '没开始' : p.step >= 3 ? '已过关' : '写对 ' + p.step + ' / 3 次';
-function viewLib(){
+function viewLib(body){
+  const $ = within(body);
   const rs = allRules().slice().sort((a,b) => (prog(b.id).bad||0) - (prog(a.id).bad||0));
   const grp = [['练习中', r => prog(r.id).n && prog(r.id).step < 3],['还没开始', r => !prog(r.id).n],['已过关', r => prog(r.id).step >= 3]];
   body.innerHTML = `<div class="card"><div class="g-h">怎样算过关</div><p class="muted" style="margin:0;">同一个点，在三个不同的日子都一次写对，内置的点每次还会换句子。过关后两周左右会再抽查一次。</p><p class="muted" style="margin:8px 0 0;">${listItems().length ? '语法清单已同步到 ' + esc(window.GRAM_LIST.updated) + '，共 ' + listItems().length + ' 条。' : '还没读到语法清单，联网后重新打开试试。'}</p></div>` +
@@ -2380,7 +2557,7 @@ function viewLib(){
     `<div class="card"><div class="g-h">加自己的错句</div><label class="g-lab" for="gW">你写错的</label><input type="text" id="gW" autocorrect="off" autocapitalize="off"><label class="g-lab" for="gR">正确的</label><input type="text" id="gR" autocorrect="off"><label class="g-lab" for="gZ">中文（可不填，不填就出成改错题）</label><input type="text" id="gZ"><div class="row"><button class="btn" id="gAdd">加入</button></div>
       <details class="g-rule" style="margin-top:14px;"><summary><span class="nm">从「语法清单」批量导入</span></summary><div class="in"><p class="muted" style="margin:0 0 8px;">在表格里选中「你的原句」和「正确写法」两列，复制，贴到这里。建议一次不超过 10 条。</p><textarea id="gBulk" style="min-height:110px;"></textarea><div class="row"><button class="btn small" id="gImp">导入</button><span class="muted" id="gImpO"></span></div></div></details></div>
     <div class="card"><div class="g-h">换设备时带走进度</div><p class="muted" style="margin:0 0 10px;">进度存在当前浏览器里，手机、平板、电脑不会自动同步。在旧设备复制，发给自己，在新设备贴进来。</p><div class="row g-act"><button class="btn secondary" id="gOutB">复制进度</button></div><label class="g-lab" for="gIn">贴入另一台设备的进度</label><textarea id="gIn" style="min-height:76px;"></textarea><div class="row"><button class="btn" id="gInB">合并进来</button><span class="muted" id="gInO"></span></div></div>`;
-  body.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const id = b.closest('details').dataset.id; if(confirm('删除这条错句？')){ S.custom = S.custom.filter(r => r.id !== id); delete S.it[id]; delete S.extra[id]; save(); viewLib(); } });
+  body.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const id = b.closest('details').dataset.id; if(confirm('删除这条错句？')){ S.custom = S.custom.filter(r => r.id !== id); delete S.it[id]; delete S.extra[id]; save(); viewLib(body); } });
   body.querySelectorAll('[data-ai]').forEach(b => b.onclick = async () => {
     const r = rule(b.closest('details').dataset.id); if(!hasKey()){ alert('要先在右上角填 DeepSeek API Key'); return; }
     b.disabled = true; b.textContent = '出题中…';
@@ -2388,14 +2565,14 @@ function viewLib(){
       const n = await genMore(r); b.textContent = '已加入 ' + n + ' 句';
     }catch(e){ b.disabled = false; b.textContent = '没成功，再试一次'; }
   });
-  $('#gAdd').onclick = () => { const w = $('#gW').value.trim(), r = $('#gR').value.trim(), z = $('#gZ').value.trim(); if(!r || (!w && !z)){ (r ? $('#gW') : $('#gR')).focus(); return; } addCustom({t:'自己加的', name:r, mine:w, tip:w ? '你以前写成：' + w : '自己加的句子', v:[[z, r]]}); viewLib(); };
+  $('#gAdd').onclick = () => { const w = $('#gW').value.trim(), r = $('#gR').value.trim(), z = $('#gZ').value.trim(); if(!r || (!w && !z)){ (r ? $('#gW') : $('#gR')).focus(); return; } addCustom({t:'自己加的', name:r, mine:w, tip:w ? '你以前写成：' + w : '自己加的句子', v:[[z, r]]}); viewLib(body); };
   $('#gImp').onclick = () => {
     const have = new Set(S.custom.map(r => r.mine)); let n = 0;
     $('#gBulk').value.split(/\r?\n/).forEach(l => { const c = l.split('\t').map(s => s.trim().replace(/^"|"$/g,'')); if(c.length >= 2 && c[0] && c[1] && /[a-z]/i.test(c[1]) && !have.has(c[0])){ have.add(c[0]); addCustom({t:'语法清单', name:c[1], mine:c[0], tip:'你以前写成：' + c[0], v:[['', ...new Set(c[1].split(/\s+\/\s+/))]]}); n++; } });
-    if(n) viewLib(); else $('#gImpO').textContent = '没读到两列内容';
+    if(n) viewLib(body); else $('#gImpO').textContent = '没读到两列内容';
   };
-  $('#gOutB').onclick = e => copy('EOLG1' + btoa(unescape(encodeURIComponent(JSON.stringify(S)))), e.target);
-  $('#gInB').onclick = () => { try{ const raw = $('#gIn').value.replace(/\s+/g,''); if(!raw.startsWith('EOLG1')) throw 0; merge(JSON.parse(decodeURIComponent(escape(atob(raw.slice(5)))))); save(); viewLib(); alert('进度已合并'); }catch(e){ $('#gInO').textContent = '内容不完整，重新复制一次'; } };
+  $('#gOutB').onclick = e => copy('EOLG1' + btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({}, S, {runs:[], run:0}))))), e.target);
+  $('#gInB').onclick = () => { try{ const raw = $('#gIn').value.replace(/\s+/g,''); if(!raw.startsWith('EOLG1')) throw 0; merge(JSON.parse(decodeURIComponent(escape(atob(raw.slice(5)))))); save(); pages.today = pages.check = null; viewLib(body); alert('进度已合并'); }catch(e){ $('#gInO').textContent = '内容不完整，重新复制一次'; } };
 }
 function merge(o){
   Object.entries(o.it || {}).forEach(([k,p]) => { const m = S.it[k]; if(!m || (p.last || '') > (m.last || '') || ((p.last || '') === (m.last || '') && p.n > m.n)) S.it[k] = p; });
@@ -2410,11 +2587,32 @@ function merge(o){
 
 /* ---------- 导航 ---------- */
 const VIEWS = {today:viewToday, check:viewCheck, spec:viewSpec, lib:viewLib};
-function go(v){ root.querySelectorAll('[data-v]').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); VIEWS[v](); }
+/* 四个页面各留一份，切走再回来内容和位置都在 */
+const pages = {}, scrolls = {}; let at = '';
+const navBtn = v => root.querySelector(`[data-v="${v}"]`);
+const ready = v => { if(at !== v || !root.classList.contains('active')) navBtn(v).classList.add('dot'); };
+function go(v){
+  if(at) scrolls[at] = window.scrollY;
+  const stale = !pages[v] || v === 'lib' || (v === 'today' && S.today && S.today.d !== dkey());
+  if(!pages[v]) pages[v] = document.createElement('div');
+  root.querySelectorAll('[data-v]').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  navBtn(v).classList.remove('dot');
+  const back = at !== v; at = v; holder.replaceChildren(pages[v]);
+  if(stale) VIEWS[v](pages[v]);
+  if(S.view !== v){ S.view = v; save(); }
+  if(back) window.scrollTo(0, scrolls[v] || 0);
+}
 root.querySelectorAll('[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
 let opened = false;
-(function loadList(){ const d = new Date(), el = document.createElement('script'); el.src = 'grammar-list.js?t=' + dkey() + '-' + d.getHours(); el.onload = () => { if(root.querySelector('[data-v="lib"].on')) viewLib(); }; document.head.appendChild(el); })();
-document.querySelector('.tab-btn[data-tab="gram"]').addEventListener('click', () => { const fresh = load(); if(!opened || (fresh.ts || 0) > (S.ts || 0)){ S = fresh; opened = true; go('today'); } });
+(function loadList(){ const d = new Date(), el = document.createElement('script'); el.src = 'grammar-list.js?t=' + dkey() + '-' + d.getHours(); el.onload = () => { if(at === 'lib') viewLib(pages.lib); }; document.head.appendChild(el); })();
+/* 切到顶部其他栏目再回来，也回到原来的位置 */
+let leftAt = 0;
+document.querySelector('#tabsBar').addEventListener('click', e => { if(e.target.closest('.tab-btn') && root.classList.contains('active')) leftAt = window.scrollY; }, true);
+document.querySelector('.tab-btn[data-tab="gram"]').addEventListener('click', () => {
+  const fresh = load();
+  if(!opened || (fresh.ts || 0) > (S.ts || 0)){ S = fresh; opened = true; Object.keys(pages).forEach(k => delete pages[k]); const v = VIEWS[S.view] && S.today && S.today.d === dkey() ? S.view : 'today'; at = ''; go(v); }
+  else { navBtn(at).classList.remove('dot'); window.scrollTo(0, leftAt); }
+});
 if(location.hash === '#gram') document.querySelector('.tab-btn[data-tab="gram"]').click();
 })();
 </script>
