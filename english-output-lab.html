@@ -108,134 +108,147 @@
     .upg-table td.yours,.upg-table td.better{width:auto;}
   }
   /* ===== 语法攻克 ===== */
-  #panel-gram{--ok:#4e6350;--ok-bg:#ebefe8;--ok-bd:#c2d0be;--bad:#9c5148;--bad-bg:#f2e7e5;--bad-bd:#dcbcb5;--tip:#7d6234;--tip-bg:#f4efe2;--tip-bd:#ddd0a8;}
-  #panel-gram .g-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
-  #panel-gram .g-nav::-webkit-scrollbar{display:none;}
-  #panel-gram .g-nav button{flex:0 0 auto;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid #c8c2b8;background:#fff;color:#5a544d;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;touch-action:manipulation;}
-  #panel-gram .g-nav button.on{background:var(--b2-bg);border-color:var(--blue-dark);color:var(--b2-fg);}
-  #panel-gram .g-nav.sub{margin-top:10px;}
-  #panel-gram .g-nav.sub button{font-size:13px;padding:6px 13px;}
-  #panel-gram .btn{min-height:44px;touch-action:manipulation;font-family:inherit;}
-  #panel-gram .btn.small{font-size:13px;padding:8px 14px;}
-  #panel-gram textarea,#panel-gram input[type=text]{font-size:16px;color:#4a4540;}
-  #panel-gram input[type=text]{width:100%;min-height:44px;border:1px solid #c8c2b8;border-radius:8px;padding:9px 12px;font-family:inherit;background:#fff;}
-  #panel-gram .muted{color:#756e65;line-height:1.7;}
-  #panel-gram .g-zh{font-size:20px;font-weight:700;line-height:1.6;margin:6px 0 12px;}
-  #panel-gram .g-lab{display:block;font-size:13px;color:#756e65;margin:12px 0 6px;}
-  #panel-gram .g-tag{display:inline-block;background:#e8e4de;color:#635c54;border-radius:4px;padding:2px 8px;font-size:12px;margin-right:6px;}
-  #panel-gram .g-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
-  #panel-gram .g-bar{height:6px;border-radius:3px;background:#e8e4de;margin:10px 0 0;overflow:hidden;}
-  #panel-gram .g-bar i{display:block;height:100%;background:var(--blue);}
-  #panel-gram .g-week{display:flex;gap:6px;align-items:center;font-size:13px;color:#756e65;}
-  #panel-gram .g-week i{width:12px;height:12px;border-radius:50%;border:1.5px solid #b0a99e;display:inline-block;}
-  #panel-gram .g-week i.on{background:var(--blue);border-color:var(--blue);}
-  #panel-gram .g-box{border-radius:8px;padding:12px 14px;margin-top:12px;font-size:15px;line-height:1.75;border:1px solid;overflow-wrap:anywhere;}
-  #panel-gram .g-box.ok{background:var(--ok-bg);border-color:var(--ok-bd);}
-  #panel-gram .g-box.bad{background:var(--bad-bg);border-color:var(--bad-bd);}
-  #panel-gram .g-box.tip{background:var(--tip-bg);border-color:var(--tip-bd);}
-  #panel-gram .g-box.ref{background:#f7f5f1;border-color:#d8d2c8;}
-  #panel-gram .g-box h4{margin:0 0 4px;font-size:15px;}
-  #panel-gram .g-box.ok h4{color:var(--ok);} #panel-gram .g-box.bad h4{color:var(--bad);} #panel-gram .g-box.tip h4{color:var(--tip);}
-  #panel-gram .g-fix{padding:6px 0;} #panel-gram .g-fix+.g-fix{border-top:1px solid var(--bad-bd);}
-  #panel-gram .g-fix s{color:var(--bad);} #panel-gram .g-fix b{color:var(--ok);}
-  #panel-gram .g-two{display:grid;grid-template-columns:1fr;gap:14px;}
-  #panel-gram .g-essay{white-space:pre-wrap;line-height:2;font-size:15.5px;overflow-wrap:anywhere;}
-  #panel-gram .g-essay mark{background:#f0dfb8;color:inherit;border-bottom:2px solid #b08a3e;border-radius:2px;padding:1px 0;cursor:pointer;}
-  #panel-gram .g-essay mark.cur{background:#e6c98a;}
-  #panel-gram .g-essay sup{font-size:11px;font-weight:700;color:#7d6234;margin-left:1px;}
-  #panel-gram .g-iss{border:1px solid #d8d2c8;border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:14.5px;line-height:1.7;overflow-wrap:anywhere;}
-  #panel-gram .g-iss.cur{border-color:#b08a3e;background:#fbf7ec;}
-  #panel-gram .g-opts{display:flex;flex-wrap:wrap;gap:8px;}
-  #panel-gram .g-opts button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid #c8c2b8;background:#fff;color:#4a4540;font-size:15px;font-family:inherit;cursor:pointer;touch-action:manipulation;}
-  #panel-gram .g-opts button.right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700;}
-  #panel-gram .g-opts button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);}
-  #panel-gram .g-sent{font-size:18px;line-height:1.7;}
-  #panel-gram .g-words{display:flex;flex-wrap:wrap;gap:6px 4px;font-size:18px;}
-  #panel-gram .g-words button{min-height:44px;min-width:32px;padding:4px 7px;border:1px solid transparent;border-radius:6px;background:#f7f5f1;color:#4a4540;font-size:17px;font-family:inherit;cursor:pointer;touch-action:manipulation;}
-  #panel-gram .g-words button.s{background:var(--b1-bg);border-color:var(--b1-fg);color:var(--b1-fg);font-weight:700;}
-  #panel-gram .g-words button.v{background:var(--c2-bg);border-color:var(--c2-fg);color:var(--c2-fg);font-weight:700;}
-  #panel-gram .g-words button.miss{border:2px dashed var(--ok);}
-  #panel-gram .g-words span{align-self:center;padding:0 2px;}
-  #panel-gram table.g-data{border-collapse:collapse;font-size:15px;margin:4px 0 8px;} #panel-gram table.g-data td{border:1px solid #d8d2c8;padding:7px 12px;}
-  #panel-gram table.g-data tr:first-child td{background:#f0ede8;font-weight:600;}
-  #panel-gram .g-scroll{overflow-x:auto;}
-  #panel-gram .g-rule{border-top:1px solid #e8e4de;} #panel-gram .g-rule summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 0;cursor:pointer;font-size:15px;font-weight:600;list-style:none;}
-  #panel-gram .g-rule summary::-webkit-details-marker{display:none;}
-  #panel-gram .g-rule summary .nm{flex:1;min-width:0;overflow-wrap:anywhere;}
-  #panel-gram .g-rule summary .st{font-size:12.5px;font-weight:500;color:#756e65;white-space:nowrap;}
-  #panel-gram .g-rule .in{padding:0 0 14px;font-size:14.5px;line-height:1.75;overflow-wrap:anywhere;}
-  #panel-gram .g-h{font-size:16px;font-weight:700;margin:0 0 6px;}
-  #panel-gram .g-hist{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:13.5px;}
-  #panel-gram .g-hist .tr{height:12px;background:#e8e4de;border-radius:6px;overflow:hidden;} #panel-gram .g-hist .tr i{display:block;height:100%;background:#c08a7f;border-radius:6px;}
-  #panel-gram button:focus-visible,#panel-gram summary:focus-visible{outline:2px solid var(--blue-dark);outline-offset:2px;}
-  @media (min-width:820px){#panel-gram .g-two{grid-template-columns:1.25fr 1fr;align-items:start;}}
-  @media (max-width:640px){#panel-gram .card{padding:14px;}#panel-gram .g-act .btn{flex:1 1 auto;}#panel-gram .g-zh{font-size:19px;}}
+  :is(#panel-gram,#panel-think){--ok:#4e6350;--ok-bg:#ebefe8;--ok-bd:#c2d0be;--bad:#9c5148;--bad-bg:#f2e7e5;--bad-bd:#dcbcb5;--tip:#7d6234;--tip-bg:#f4efe2;--tip-bd:#ddd0a8;}
+  :is(#panel-gram,#panel-think) .g-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  :is(#panel-gram,#panel-think) .g-nav::-webkit-scrollbar{display:none;}
+  :is(#panel-gram,#panel-think) .g-nav button{flex:0 0 auto;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid #c8c2b8;background:#fff;color:#5a544d;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;touch-action:manipulation;}
+  :is(#panel-gram,#panel-think) .g-nav button.on{background:var(--b2-bg);border-color:var(--blue-dark);color:var(--b2-fg);}
+  :is(#panel-gram,#panel-think) .g-nav.sub{margin-top:10px;}
+  :is(#panel-gram,#panel-think) .g-nav.sub button{font-size:13px;padding:6px 13px;}
+  :is(#panel-gram,#panel-think) .btn{min-height:44px;touch-action:manipulation;font-family:inherit;}
+  :is(#panel-gram,#panel-think) .btn.small{font-size:13px;padding:8px 14px;}
+  :is(#panel-gram,#panel-think) textarea,:is(#panel-gram,#panel-think) input[type=text]{font-size:16px;color:#4a4540;}
+  :is(#panel-gram,#panel-think) input[type=text]{width:100%;min-height:44px;border:1px solid #c8c2b8;border-radius:8px;padding:9px 12px;font-family:inherit;background:#fff;}
+  :is(#panel-gram,#panel-think) .muted{color:#756e65;line-height:1.7;}
+  :is(#panel-gram,#panel-think) .g-zh{font-size:20px;font-weight:700;line-height:1.6;margin:6px 0 12px;}
+  :is(#panel-gram,#panel-think) .g-lab{display:block;font-size:13px;color:#756e65;margin:12px 0 6px;}
+  :is(#panel-gram,#panel-think) .g-tag{display:inline-block;background:#e8e4de;color:#635c54;border-radius:4px;padding:2px 8px;font-size:12px;margin-right:6px;}
+  :is(#panel-gram,#panel-think) .g-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  :is(#panel-gram,#panel-think) .g-bar{height:6px;border-radius:3px;background:#e8e4de;margin:10px 0 0;overflow:hidden;}
+  :is(#panel-gram,#panel-think) .g-bar i{display:block;height:100%;background:var(--blue);}
+  :is(#panel-gram,#panel-think) .g-week{display:flex;gap:6px;align-items:center;font-size:13px;color:#756e65;}
+  :is(#panel-gram,#panel-think) .g-week i{width:12px;height:12px;border-radius:50%;border:1.5px solid #b0a99e;display:inline-block;}
+  :is(#panel-gram,#panel-think) .g-week i.on{background:var(--blue);border-color:var(--blue);}
+  :is(#panel-gram,#panel-think) .g-box{border-radius:8px;padding:12px 14px;margin-top:12px;font-size:15px;line-height:1.75;border:1px solid;overflow-wrap:anywhere;}
+  :is(#panel-gram,#panel-think) .g-box.ok{background:var(--ok-bg);border-color:var(--ok-bd);}
+  :is(#panel-gram,#panel-think) .g-box.bad{background:var(--bad-bg);border-color:var(--bad-bd);}
+  :is(#panel-gram,#panel-think) .g-box.tip{background:var(--tip-bg);border-color:var(--tip-bd);}
+  :is(#panel-gram,#panel-think) .g-box.ref{background:#f7f5f1;border-color:#d8d2c8;}
+  :is(#panel-gram,#panel-think) .g-box h4{margin:0 0 4px;font-size:15px;}
+  :is(#panel-gram,#panel-think) .g-box.ok h4{color:var(--ok);} :is(#panel-gram,#panel-think) .g-box.bad h4{color:var(--bad);} :is(#panel-gram,#panel-think) .g-box.tip h4{color:var(--tip);}
+  :is(#panel-gram,#panel-think) .g-fix{padding:6px 0;} :is(#panel-gram,#panel-think) .g-fix+.g-fix{border-top:1px solid var(--bad-bd);}
+  :is(#panel-gram,#panel-think) .g-fix s{color:var(--bad);} :is(#panel-gram,#panel-think) .g-fix b{color:var(--ok);}
+  :is(#panel-gram,#panel-think) .g-two{display:grid;grid-template-columns:1fr;gap:14px;}
+  :is(#panel-gram,#panel-think) .g-essay{white-space:pre-wrap;line-height:2;font-size:15.5px;overflow-wrap:anywhere;}
+  :is(#panel-gram,#panel-think) .g-essay mark{background:#f0dfb8;color:inherit;border-bottom:2px solid #b08a3e;border-radius:2px;padding:1px 0;cursor:pointer;}
+  :is(#panel-gram,#panel-think) .g-essay mark.cur{background:#e6c98a;}
+  :is(#panel-gram,#panel-think) .g-essay sup{font-size:11px;font-weight:700;color:#7d6234;margin-left:1px;}
+  :is(#panel-gram,#panel-think) .g-iss{border:1px solid #d8d2c8;border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:14.5px;line-height:1.7;overflow-wrap:anywhere;}
+  :is(#panel-gram,#panel-think) .g-iss.cur{border-color:#b08a3e;background:#fbf7ec;}
+  :is(#panel-gram,#panel-think) .g-opts{display:flex;flex-wrap:wrap;gap:8px;}
+  :is(#panel-gram,#panel-think) .g-opts button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid #c8c2b8;background:#fff;color:#4a4540;font-size:15px;font-family:inherit;cursor:pointer;touch-action:manipulation;}
+  :is(#panel-gram,#panel-think) .g-opts button.right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700;}
+  :is(#panel-gram,#panel-think) .g-opts button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad);}
+  :is(#panel-gram,#panel-think) .g-sent{font-size:18px;line-height:1.7;}
+  :is(#panel-gram,#panel-think) .g-words{display:flex;flex-wrap:wrap;gap:6px 4px;font-size:18px;}
+  :is(#panel-gram,#panel-think) .g-words button{min-height:44px;min-width:32px;padding:4px 7px;border:1px solid transparent;border-radius:6px;background:#f7f5f1;color:#4a4540;font-size:17px;font-family:inherit;cursor:pointer;touch-action:manipulation;}
+  :is(#panel-gram,#panel-think) .g-words button.s{background:var(--b1-bg);border-color:var(--b1-fg);color:var(--b1-fg);font-weight:700;}
+  :is(#panel-gram,#panel-think) .g-words button.v{background:var(--c2-bg);border-color:var(--c2-fg);color:var(--c2-fg);font-weight:700;}
+  :is(#panel-gram,#panel-think) .g-words button.miss{border:2px dashed var(--ok);}
+  :is(#panel-gram,#panel-think) .g-words span{align-self:center;padding:0 2px;}
+  :is(#panel-gram,#panel-think) table.g-data{border-collapse:collapse;font-size:15px;margin:4px 0 8px;} :is(#panel-gram,#panel-think) table.g-data td{border:1px solid #d8d2c8;padding:7px 12px;}
+  :is(#panel-gram,#panel-think) table.g-data tr:first-child td{background:#f0ede8;font-weight:600;}
+  :is(#panel-gram,#panel-think) .g-scroll{overflow-x:auto;}
+  :is(#panel-gram,#panel-think) .g-rule{border-top:1px solid #e8e4de;} :is(#panel-gram,#panel-think) .g-rule summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 0;cursor:pointer;font-size:15px;font-weight:600;list-style:none;}
+  :is(#panel-gram,#panel-think) .g-rule summary::-webkit-details-marker{display:none;}
+  :is(#panel-gram,#panel-think) .g-rule summary .nm{flex:1;min-width:0;overflow-wrap:anywhere;}
+  :is(#panel-gram,#panel-think) .g-rule summary .st{font-size:12.5px;font-weight:500;color:#756e65;white-space:nowrap;}
+  :is(#panel-gram,#panel-think) .g-rule .in{padding:0 0 14px;font-size:14.5px;line-height:1.75;overflow-wrap:anywhere;}
+  :is(#panel-gram,#panel-think) .g-h{font-size:16px;font-weight:700;margin:0 0 6px;}
+  :is(#panel-gram,#panel-think) .g-hist{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:13.5px;}
+  :is(#panel-gram,#panel-think) .g-hist .tr{height:12px;background:#e8e4de;border-radius:6px;overflow:hidden;} :is(#panel-gram,#panel-think) .g-hist .tr i{display:block;height:100%;background:#c08a7f;border-radius:6px;}
+  :is(#panel-gram,#panel-think) button:focus-visible,:is(#panel-gram,#panel-think) summary:focus-visible{outline:2px solid var(--blue-dark);outline-offset:2px;}
+  @media (min-width:820px){:is(#panel-gram,#panel-think) .g-two{grid-template-columns:1.25fr 1fr;align-items:start;}}
+  @media (max-width:640px){:is(#panel-gram,#panel-think) .card{padding:14px;}:is(#panel-gram,#panel-think) .g-act .btn{flex:1 1 auto;}:is(#panel-gram,#panel-think) .g-zh{font-size:19px;}}
   @media (max-width:640px){header{gap:6px;}header .logo small{display:none;}header input[type=password]{font-size:16px;}.tab-btn{min-height:44px;}}
-  #panel-gram,#gRes{scroll-margin-top:60px;}
-  @media (max-width:640px){#panel-gram .g-nav:not(.sub){gap:6px;justify-content:space-between;}#panel-gram .g-nav:not(.sub) button{padding:8px 10px;font-size:13.5px;}}
-  #panel-gram .g-box.why{background:#fff;border-color:#d8d2c8;padding:4px 14px;}
-  #panel-gram .g-exp+.g-exp{border-top:1px solid #e8e4de;}
-  #panel-gram .g-exp summary{min-height:44px;padding:10px 0;cursor:pointer;font-size:16px;line-height:1.5;overflow-wrap:anywhere;}
-  #panel-gram .g-exp s,#panel-gram .g-pair s,#panel-gram .g-cmp s{color:#9c5148;} #panel-gram .g-exp summary b,#panel-gram .g-pair b,#panel-gram .g-cmp b{color:#4e6350;}
-  #panel-gram .g-exp.ref{margin-top:12px;font-size:15px;line-height:1.75;} #panel-gram .g-exp.ref summary{font-size:14px;color:#756e65;font-weight:600;}
-  #panel-gram .g-part{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:7px 0;font-size:15px;line-height:1.75;}
-  #panel-gram .g-part>span,#panel-gram .g-cmp>span{font-size:13px;color:#756e65;font-weight:600;line-height:1.95;}
-  #panel-gram .g-pair+.g-pair{margin-top:8px;}
-  #panel-gram .g-cmp{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;font-size:16px;line-height:1.7;}
-  #panel-gram mark.q{background:#f0dfb8;color:inherit;border-radius:3px;padding:1px 4px;}
-  #panel-gram .g-exp.more summary{font-size:14px;font-weight:600;color:#6f5a2c;padding:8px 0;}
-  #panel-gram .g-nav button.dot::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#a35a50;margin-left:6px;vertical-align:middle;}
-  #panel-gram .g-old{display:block;width:100%;min-height:48px;text-align:left;background:none;border:0;border-top:1px solid #e8e4de;padding:10px 0;font-family:inherit;font-size:15px;color:#4a4540;cursor:pointer;line-height:1.6;}
-  #panel-gram .g-old span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} #panel-gram .g-old small{font-size:12.5px;color:#756e65;}
-  #panel-gram .g-no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#a35a50;color:#fff;font-size:12.5px;font-weight:700;margin-right:8px;}
+  :is(#panel-gram,#panel-think),#gRes{scroll-margin-top:60px;}
+  @media (max-width:640px){:is(#panel-gram,#panel-think) .g-nav:not(.sub){gap:6px;justify-content:space-between;}:is(#panel-gram,#panel-think) .g-nav:not(.sub) button{padding:8px 10px;font-size:13.5px;}}
+  :is(#panel-gram,#panel-think) .g-box.why{background:#fff;border-color:#d8d2c8;padding:4px 14px;}
+  :is(#panel-gram,#panel-think) .g-exp+.g-exp{border-top:1px solid #e8e4de;}
+  :is(#panel-gram,#panel-think) .g-exp summary{min-height:44px;padding:10px 0;cursor:pointer;font-size:16px;line-height:1.5;overflow-wrap:anywhere;}
+  :is(#panel-gram,#panel-think) .g-exp s,:is(#panel-gram,#panel-think) .g-pair s,:is(#panel-gram,#panel-think) .g-cmp s{color:#9c5148;} :is(#panel-gram,#panel-think) .g-exp summary b,:is(#panel-gram,#panel-think) .g-pair b,:is(#panel-gram,#panel-think) .g-cmp b{color:#4e6350;}
+  :is(#panel-gram,#panel-think) .g-exp.ref{margin-top:12px;font-size:15px;line-height:1.75;} :is(#panel-gram,#panel-think) .g-exp.ref summary{font-size:14px;color:#756e65;font-weight:600;}
+  :is(#panel-gram,#panel-think) .g-part{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:7px 0;font-size:15px;line-height:1.75;}
+  :is(#panel-gram,#panel-think) .g-part>span,:is(#panel-gram,#panel-think) .g-cmp>span{font-size:13px;color:#756e65;font-weight:600;line-height:1.95;}
+  :is(#panel-gram,#panel-think) .g-pair+.g-pair{margin-top:8px;}
+  :is(#panel-gram,#panel-think) .g-cmp{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;font-size:16px;line-height:1.7;}
+  :is(#panel-gram,#panel-think) mark.q{background:#f0dfb8;color:inherit;border-radius:3px;padding:1px 4px;}
+  :is(#panel-gram,#panel-think) .g-exp.more summary{font-size:14px;font-weight:600;color:#6f5a2c;padding:8px 0;}
+  :is(#panel-gram,#panel-think) .g-nav button.dot::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#a35a50;margin-left:6px;vertical-align:middle;}
+  :is(#panel-gram,#panel-think) .g-old{display:block;width:100%;min-height:48px;text-align:left;background:none;border:0;border-top:1px solid #e8e4de;padding:10px 0;font-family:inherit;font-size:15px;color:#4a4540;cursor:pointer;line-height:1.6;}
+  :is(#panel-gram,#panel-think) .g-old span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} :is(#panel-gram,#panel-think) .g-old small{font-size:12.5px;color:#756e65;}
+  :is(#panel-gram,#panel-think) .g-no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#a35a50;color:#fff;font-size:12.5px;font-weight:700;margin-right:8px;}
   /* 安检：点哪处看哪处 */
-  #panel-gram [hidden]{display:none!important;}
-  #panel-gram .g-seg{display:inline-flex;border:1px solid #c8c2b8;border-radius:10px;overflow:hidden;}
-  #panel-gram .g-seg button{min-height:44px;padding:8px 18px;border:0;background:#fff;color:#5a544d;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer;}
-  #panel-gram .g-seg button.on{background:var(--b2-bg);color:var(--b2-fg);}
-  #panel-gram .g-links{display:flex;gap:4px;} #panel-gram .g-links button{min-height:44px;padding:8px 10px;border:0;background:none;color:#5f745f;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;}
-  #panel-gram .g-links.left{margin-left:-10px;}
-  #panel-gram .g-essay mark{padding:3px 0;} #panel-gram .g-essay mark.cur{background:#dfb667;box-shadow:0 0 0 2px #b08a3e;}
-  #panel-gram .g-done{background:#dfe9da;border-bottom:2px solid #6f856f;border-radius:2px;padding:3px 0;cursor:pointer;} #panel-gram .g-done.cur{background:#c4d8bb;box-shadow:0 0 0 2px #6f856f;}
-  #panel-gram .g-phead{display:flex;align-items:center;gap:6px;} #panel-gram .g-phead b{flex:1;text-align:center;font-size:15px;}
-  #panel-gram .g-phead button{min-width:48px;min-height:44px;border:1px solid #c8c2b8;border-radius:8px;background:#fff;color:#4a4540;font-size:22px;line-height:1;font-family:inherit;cursor:pointer;} #panel-gram .g-phead button:disabled{opacity:.35;}
-  #panel-gram .g-phead .g-x{font-size:14px;border:0;color:#756e65;}
-  #panel-gram .g-pbody{padding-top:12px;font-size:15px;line-height:1.7;overflow-wrap:anywhere;} #panel-gram .g-pbody textarea{min-height:84px;}
-  #panel-gram .g-pfoot{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;} #panel-gram .g-pfoot .btn{flex:1 1 auto;}
-  #panel-gram .g-big{font-size:17px;margin-top:8px;} #panel-gram .g-big s{color:#9c5148;} #panel-gram .g-big b{color:#4e6350;}
+  :is(#panel-gram,#panel-think) [hidden]{display:none!important;}
+  :is(#panel-gram,#panel-think) .g-seg{display:inline-flex;border:1px solid #c8c2b8;border-radius:10px;overflow:hidden;}
+  :is(#panel-gram,#panel-think) .g-seg button{min-height:44px;padding:8px 18px;border:0;background:#fff;color:#5a544d;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer;}
+  :is(#panel-gram,#panel-think) .g-seg button.on{background:var(--b2-bg);color:var(--b2-fg);}
+  :is(#panel-gram,#panel-think) .g-links{display:flex;gap:4px;} :is(#panel-gram,#panel-think) .g-links button{min-height:44px;padding:8px 10px;border:0;background:none;color:#5f745f;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;}
+  :is(#panel-gram,#panel-think) .g-links.left{margin-left:-10px;}
+  :is(#panel-gram,#panel-think) .g-essay mark{padding:3px 0;} :is(#panel-gram,#panel-think) .g-essay mark.cur{background:#dfb667;box-shadow:0 0 0 2px #b08a3e;}
+  :is(#panel-gram,#panel-think) .g-done{background:#dfe9da;border-bottom:2px solid #6f856f;border-radius:2px;padding:3px 0;cursor:pointer;} :is(#panel-gram,#panel-think) .g-done.cur{background:#c4d8bb;box-shadow:0 0 0 2px #6f856f;}
+  :is(#panel-gram,#panel-think) .g-phead{display:flex;align-items:center;gap:6px;} :is(#panel-gram,#panel-think) .g-phead b{flex:1;text-align:center;font-size:15px;}
+  :is(#panel-gram,#panel-think) .g-phead button{min-width:48px;min-height:44px;border:1px solid #c8c2b8;border-radius:8px;background:#fff;color:#4a4540;font-size:22px;line-height:1;font-family:inherit;cursor:pointer;} :is(#panel-gram,#panel-think) .g-phead button:disabled{opacity:.35;}
+  :is(#panel-gram,#panel-think) .g-phead .g-x{font-size:14px;border:0;color:#756e65;}
+  :is(#panel-gram,#panel-think) .g-pbody{padding-top:12px;font-size:15px;line-height:1.7;overflow-wrap:anywhere;} :is(#panel-gram,#panel-think) .g-pbody textarea{min-height:84px;}
+  :is(#panel-gram,#panel-think) .g-pfoot{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;} :is(#panel-gram,#panel-think) .g-pfoot .btn{flex:1 1 auto;}
+  :is(#panel-gram,#panel-think) .g-big{font-size:17px;margin-top:8px;} :is(#panel-gram,#panel-think) .g-big s{color:#9c5148;} :is(#panel-gram,#panel-think) .g-big b{color:#4e6350;}
   @media (min-width:720px){
-    #panel-gram .g-view{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;}
-    #panel-gram .g-panel{position:sticky;top:62px;max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px);display:flex;flex-direction:column;}
-    #panel-gram .g-pbody{overflow-y:auto;min-height:0;overscroll-behavior:contain;} #panel-gram .g-x,#panel-gram .g-start{display:none;}
+    :is(#panel-gram,#panel-think) .g-view{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;}
+    :is(#panel-gram,#panel-think) .g-panel{position:sticky;top:62px;max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px);display:flex;flex-direction:column;}
+    :is(#panel-gram,#panel-think) .g-pbody{overflow-y:auto;min-height:0;overscroll-behavior:contain;} :is(#panel-gram,#panel-think) .g-x,:is(#panel-gram,#panel-think) .g-start{display:none;}
   }
   @media (max-width:719px){
-    #panel-gram .g-panel{display:none;} 
-    #panel-gram .g-panel.open{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:60;margin:0;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:10px 14px calc(12px + env(safe-area-inset-bottom));max-height:calc(var(--vh,100vh) * .62);box-shadow:0 -6px 24px rgba(74,69,64,.18);}
-    #panel-gram .g-panel.open .g-pbody{overflow-y:auto;min-height:0;overscroll-behavior:contain;}
-    #panel-gram .g-view:has(.g-panel.open){padding-bottom:62vh;}
+    :is(#panel-gram,#panel-think) .g-panel{display:none;} 
+    :is(#panel-gram,#panel-think) .g-panel.open{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:60;margin:0;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:10px 14px calc(12px + env(safe-area-inset-bottom));max-height:calc(var(--vh,100vh) * .62);box-shadow:0 -6px 24px rgba(74,69,64,.18);}
+    :is(#panel-gram,#panel-think) .g-panel.open .g-pbody{overflow-y:auto;min-height:0;overscroll-behavior:contain;}
+    :is(#panel-gram,#panel-think) .g-view:has(.g-panel.open){padding-bottom:62vh;}
   }
-  #panel-gram .g-done.wait{background:#e4e9ee;border-bottom:2px dashed #7d93a5;} #panel-gram .g-done.bad{background:#f2dfdb;border-bottom-color:#a35a50;}
-  #panel-gram .g-done.wait.cur{background:#cfdae3;box-shadow:0 0 0 2px #7d93a5;} #panel-gram .g-done.bad.cur{background:#ebc9c3;box-shadow:0 0 0 2px #a35a50;}
-  #panel-gram .g-key{font-size:12.5px;} #panel-gram .g-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px;} #panel-gram .g-key i:first-child{margin-left:0;}
-  #panel-gram .g-key .y{background:#e6c98a;} #panel-gram .g-key .w{background:#b9c8d4;} #panel-gram .g-key .b{background:#dba79d;} #panel-gram .g-key .g{background:#a9c49c;}
-  #panel-gram .g-ans{border-top:1px solid #d8d2c8;margin-top:14px;padding-top:4px;} #panel-gram .g-sm{font-size:14px;color:#5a544d;}
-  #panel-gram .g-essay mark.seen{border-bottom-style:dotted;}
-  #panel-gram .g-opt{display:inline-block;background:#e4e0ec;color:#5b4f78;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;}
-  #panel-gram .g-essay mark.opt{background:#ebe7f2;border-bottom-color:#8c7fb0;} #panel-gram .g-essay mark.opt.cur{background:#d3cbe4;box-shadow:0 0 0 2px #8c7fb0;} #panel-gram .g-essay mark.opt sup{color:#5b4f78;}
-  #panel-gram .g-key .o{background:#c3b8da;}
-  #panel-gram .g-say{font-size:14px;color:#756e65;margin:-4px 0 4px;} #panel-gram .g-say.on{display:inline-block;background:#e4e9ee;color:#3f5568;font-weight:600;border-radius:6px;padding:6px 12px;}
-  #panel-gram .g-sents{margin-top:12px;} #panel-gram .g-si{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #eeeae3;padding:8px 0;font-size:15px;line-height:1.6;}
-  #panel-gram .g-si small{flex:0 0 auto;font-size:12.5px;color:#756e65;line-height:1.9;} #panel-gram .g-si small.y{color:#4e6350;} #panel-gram .g-si small.n{color:#9c5148;}
+  :is(#panel-gram,#panel-think) .g-done.wait{background:#e4e9ee;border-bottom:2px dashed #7d93a5;} :is(#panel-gram,#panel-think) .g-done.bad{background:#f2dfdb;border-bottom-color:#a35a50;}
+  :is(#panel-gram,#panel-think) .g-done.wait.cur{background:#cfdae3;box-shadow:0 0 0 2px #7d93a5;} :is(#panel-gram,#panel-think) .g-done.bad.cur{background:#ebc9c3;box-shadow:0 0 0 2px #a35a50;}
+  :is(#panel-gram,#panel-think) .g-key{font-size:12.5px;} :is(#panel-gram,#panel-think) .g-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px;} :is(#panel-gram,#panel-think) .g-key i:first-child{margin-left:0;}
+  :is(#panel-gram,#panel-think) .g-key .y{background:#e6c98a;} :is(#panel-gram,#panel-think) .g-key .w{background:#b9c8d4;} :is(#panel-gram,#panel-think) .g-key .b{background:#dba79d;} :is(#panel-gram,#panel-think) .g-key .g{background:#a9c49c;}
+  :is(#panel-gram,#panel-think) .g-ans{border-top:1px solid #d8d2c8;margin-top:14px;padding-top:4px;} :is(#panel-gram,#panel-think) .g-sm{font-size:14px;color:#5a544d;}
+  :is(#panel-gram,#panel-think) .g-essay mark.seen{border-bottom-style:dotted;}
+  :is(#panel-gram,#panel-think) .g-opt{display:inline-block;background:#e4e0ec;color:#5b4f78;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;}
+  :is(#panel-gram,#panel-think) .g-essay mark.opt{background:#ebe7f2;border-bottom-color:#8c7fb0;} :is(#panel-gram,#panel-think) .g-essay mark.opt.cur{background:#d3cbe4;box-shadow:0 0 0 2px #8c7fb0;} :is(#panel-gram,#panel-think) .g-essay mark.opt sup{color:#5b4f78;}
+  :is(#panel-gram,#panel-think) .g-key .o{background:#c3b8da;}
+  :is(#panel-gram,#panel-think) .g-say{font-size:14px;color:#756e65;margin:-4px 0 4px;} :is(#panel-gram,#panel-think) .g-say.on{display:inline-block;background:#e4e9ee;color:#3f5568;font-weight:600;border-radius:6px;padding:6px 12px;}
+  :is(#panel-gram,#panel-think) .g-sents{margin-top:12px;} :is(#panel-gram,#panel-think) .g-si{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #eeeae3;padding:8px 0;font-size:15px;line-height:1.6;}
+  :is(#panel-gram,#panel-think) .g-si small{flex:0 0 auto;font-size:12.5px;color:#756e65;line-height:1.9;} :is(#panel-gram,#panel-think) .g-si small.y{color:#4e6350;} :is(#panel-gram,#panel-think) .g-si small.n{color:#9c5148;}
   /* 一句里的每一处 */
-  #panel-gram .g-card{border:1px solid #e0dad0;border-radius:10px;padding:10px 12px;margin-top:10px;background:#fff;} #panel-gram .g-card.on{border-color:#b08a3e;box-shadow:0 0 0 1px #b08a3e;}
-  #panel-gram .g-card.ok{background:var(--ok-bg);border-color:var(--ok-bd);} #panel-gram .g-card.bad{border-color:var(--bad-bd);}
-  #panel-gram .g-ph{display:flex;gap:10px;align-items:flex-start;} #panel-gram .g-ph small{display:block;font-size:12.5px;color:#756e65;} #panel-gram .g-ph>div{min-width:0;} #panel-gram .g-q{font-weight:700;} #panel-gram .g-card.ok .g-q{font-weight:400;text-decoration:line-through;color:#756e65;} #panel-gram .g-card b{color:#4e6350;}
-  #panel-gram .g-stt{flex:0 0 24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#e6c98a;color:#5c4617;} #panel-gram .g-stt.ok{background:#6f856f;color:#fff;} #panel-gram .g-stt.wait{background:#b9c8d4;color:#34495a;} #panel-gram .g-stt.bad{background:#a35a50;color:#fff;}
-  #panel-gram .g-hint{margin-top:6px;} #panel-gram .g-card .g-box{margin-top:8px;} #panel-gram .g-card .g-links{margin-bottom:-8px;} #panel-gram .g-card .g-links:empty{display:none;}
-  #panel-gram .g-done.part{background:none;border-bottom:2px dotted #b9b1a5;} #panel-gram .g-done.part.cur{box-shadow:0 0 0 2px #b9b1a5;}
-  #panel-gram .g-essay mark.bad{background:#f2d6d1;border-bottom-color:#a35a50;}
-  #panel-gram .g-grp>summary{font-size:16px;font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer;list-style:none;} #panel-gram .g-grp>summary::-webkit-details-marker{display:none;}
-  #panel-gram .g-grp>summary::after{content:"展开";margin-left:auto;font-size:13px;font-weight:600;color:#5f745f;} #panel-gram .g-grp[open]>summary::after{content:"收起";}
+  :is(#panel-gram,#panel-think) .g-card{border:1px solid #e0dad0;border-radius:10px;padding:10px 12px;margin-top:10px;background:#fff;} :is(#panel-gram,#panel-think) .g-card.on{border-color:#b08a3e;box-shadow:0 0 0 1px #b08a3e;}
+  :is(#panel-gram,#panel-think) .g-card.ok{background:var(--ok-bg);border-color:var(--ok-bd);} :is(#panel-gram,#panel-think) .g-card.bad{border-color:var(--bad-bd);}
+  :is(#panel-gram,#panel-think) .g-ph{display:flex;gap:10px;align-items:flex-start;} :is(#panel-gram,#panel-think) .g-ph small{display:block;font-size:12.5px;color:#756e65;} :is(#panel-gram,#panel-think) .g-ph>div{min-width:0;} :is(#panel-gram,#panel-think) .g-q{font-weight:700;} :is(#panel-gram,#panel-think) .g-card.ok .g-q{font-weight:400;text-decoration:line-through;color:#756e65;} :is(#panel-gram,#panel-think) .g-card b{color:#4e6350;}
+  :is(#panel-gram,#panel-think) .g-stt{flex:0 0 24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#e6c98a;color:#5c4617;} :is(#panel-gram,#panel-think) .g-stt.ok{background:#6f856f;color:#fff;} :is(#panel-gram,#panel-think) .g-stt.wait{background:#b9c8d4;color:#34495a;} :is(#panel-gram,#panel-think) .g-stt.bad{background:#a35a50;color:#fff;}
+  :is(#panel-gram,#panel-think) .g-hint{margin-top:6px;} :is(#panel-gram,#panel-think) .g-card .g-box{margin-top:8px;} :is(#panel-gram,#panel-think) .g-card .g-links{margin-bottom:-8px;} :is(#panel-gram,#panel-think) .g-card .g-links:empty{display:none;}
+  :is(#panel-gram,#panel-think) .g-done.part{background:none;border-bottom:2px dotted #b9b1a5;} :is(#panel-gram,#panel-think) .g-done.part.cur{box-shadow:0 0 0 2px #b9b1a5;}
+  :is(#panel-gram,#panel-think) .g-essay mark.bad{background:#f2d6d1;border-bottom-color:#a35a50;}
+  :is(#panel-gram,#panel-think) .g-grp>summary{font-size:16px;font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer;list-style:none;} :is(#panel-gram,#panel-think) .g-grp>summary::-webkit-details-marker{display:none;}
+  :is(#panel-gram,#panel-think) .g-grp>summary::after{content:"展开";margin-left:auto;font-size:13px;font-weight:600;color:#5f745f;} :is(#panel-gram,#panel-think) .g-grp[open]>summary::after{content:"收起";}
+  /* 思路训练 */
+  :is(#panel-gram,#panel-think) .t-field{margin-top:4px;} :is(#panel-gram,#panel-think) .t-field textarea{min-height:64px;resize:vertical;}
+  :is(#panel-gram,#panel-think) .t-l{display:flex;justify-content:space-between;gap:10px;} :is(#panel-gram,#panel-think) .t-l b{color:#4a4540;font-size:14.5px;} :is(#panel-gram,#panel-think) .t-l i{font-style:normal;white-space:nowrap;} :is(#panel-gram,#panel-think) .t-l i.ok{color:#4e6350;font-weight:700;} :is(#panel-gram,#panel-think) .t-l i.bad{color:#9c5148;font-weight:700;}
+  :is(#panel-gram,#panel-think) .t-old{opacity:.6;} :is(#panel-gram,#panel-think) .t-fix summary{cursor:pointer;min-height:40px;padding:8px 0;font-size:14px;font-weight:600;}
+  :is(#panel-gram,#panel-think) .t-card{border:1px solid #d8d2c8;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px;line-height:1.75;overflow-wrap:anywhere;} :is(#panel-gram,#panel-think) .t-re{line-height:1.9;}
+  :is(#panel-gram,#panel-think) .t-line{padding:6px 0;line-height:1.7;} :is(#panel-gram,#panel-think) .t-line+.t-line{border-top:1px solid #e8e4de;}
+  :is(#panel-gram,#panel-think) .t-types{display:grid;gap:8px;margin-top:12px;} :is(#panel-gram,#panel-think) .t-types button{min-height:48px;text-align:left;padding:10px 14px;border-radius:8px;border:1px solid #c8c2b8;background:#fff;color:#4a4540;font-size:15px;line-height:1.6;font-family:inherit;cursor:pointer;touch-action:manipulation;} :is(#panel-gram,#panel-think) .t-types small{display:block;font-size:13px;color:#756e65;}
+  :is(#panel-gram,#panel-think) .t-types button.right{background:var(--ok-bg);border-color:var(--ok);} :is(#panel-gram,#panel-think) .t-types button.wrong{background:var(--bad-bg);border-color:var(--bad);}
+  :is(#panel-gram,#panel-think) .g-opts button.on{background:var(--b2-bg);border-color:var(--blue-dark);color:var(--b2-fg);font-weight:700;}
+  :is(#panel-gram,#panel-think) .t-next{margin-top:16px;} :is(#panel-gram,#panel-think) .t-next .btn{flex:1 1 auto;}
+  :is(#panel-gram,#panel-think) .t-ok,:is(#panel-gram,#panel-think) .t-no{display:inline-block;font-size:12.5px;font-weight:700;margin-right:8px;} :is(#panel-gram,#panel-think) .t-ok{color:#4e6350;} :is(#panel-gram,#panel-think) .t-no{color:#9c5148;}
+  @media (min-width:720px){:is(#panel-gram,#panel-think) .t-types{grid-template-columns:1fr 1fr;}}
+  :is(#panel-gram,#panel-think) #tOwn{min-height:76px;}
 </style>
 </head>
 <body>
@@ -250,6 +263,7 @@
 <div id="tabsSpacer" style="display:none;"></div>
 <div class="tabs" id="tabsBar">
   <button class="tab-btn active" data-tab="gram">🧩 语法攻克</button>
+  <button class="tab-btn" data-tab="think">🧠 思路训练</button>
   <button class="tab-btn" data-tab="pic">🖼️ 即兴开口</button>
   <button class="tab-btn" data-tab="c2e">🔁 直觉翻译</button>
   <button class="tab-btn" data-tab="topic">📝 主题输出</button>
@@ -404,6 +418,13 @@
     <button data-v="today">今日练习</button><button data-v="check">交卷前安检</button><button data-v="spec">专项</button><button data-v="lib">错句库</button>
   </div></div>
   <div id="gBody"></div>
+</div>
+<!-- ================= 思路训练 ================= -->
+<div class="panel" id="panel-think">
+  <div class="card"><div class="g-nav">
+    <button data-p="plan">列提纲</button><button data-p="sift">选理由</button><button data-p="brk">找断点</button><button data-p="want">观点方向</button>
+  </div></div>
+  <div id="tBody"></div>
 </div>
 </main>
 
@@ -884,7 +905,7 @@ $('#importFile').addEventListener('change', e => {
     try{
       const data = JSON.parse(r.result);
       Object.values(KEYS).forEach(k => { if(data[k] != null) localStorage.setItem(k, data[k]); });
-      renderFav(); alert('导入成功');
+      renderFav(); alert('导入成功'); window.EOL_IMPORTED = 1; location.reload();
     }catch(err){ alert('导入失败：' + err.message); }
   };
   r.readAsText(f);
@@ -2041,6 +2062,94 @@ const GRAM_T1 = [
  {id:'G9',d:[['地图','1990','现在'],['村子东边','农田','停车场']],zh:'地图题：写一句，农田被停车场取代了。',ref:['The farmland to the east of the village has been replaced by a car park.','The farmland in the east of the village has been replaced by a car park.','The farmland in the east of the village has been replaced with a car park.'],rule:'从过去变到现在：has been replaced by',tip:'farmland 不可数，用 has；a car park 别漏 a。'},
  {id:'G10',d:[['','整体趋势'],['A、B','上升'],['C','下降']],zh:'写一句 overview：总体来看，A 和 B 上升，C 下降。',ref:['Overall, the figures for A and B rose, while the figure for C fell.','Overall, the figures for A and B increased, while the figure for C decreased.'],rule:'Overall, + 句子；while 连接对比；过去式',tip:'overview 不写具体数字，只写大方向。'}
 ];
+/* ================= 思路训练 · 数据 ================= */
+const TH_TYPES = {
+ e:{n:'好坏',f:'ATES',d:'问一件事的结果是好是坏'}, de:{n:'双边好坏',f:'两组 ATES',d:'两种做法放在一起，比哪个更好'},
+ f:{n:'对错',f:'SFVS',d:'判断一个说法对不对'}, df:{n:'双边对错',f:'两组 SFVS',d:'两个说法，比哪个更对'}, a:{n:'分析',f:'ICESS',d:'一个现象的原因、影响、办法'}
+};
+/* 每个主题：r=[想要的结果, 更近时的说法, 更远时的说法]，f=[普遍事实, 反例] */
+const TH_THEMES = {
+ edu:{n:'教育',core:'让一个人全面发展',r:[['学业进步','gain a solid understanding of a subject','fall behind in their studies'],['开眼界、职业发展','discover what they really want to do','leave university without practical skills'],['社交和沟通','learn to work with different people','lack confidence when talking to others'],['身心健康','have enough time to rest and exercise','suffer from exam stress'],['品德、责任感','learn to take responsibility','care only about grades']],
+  f:[['每个孩子的学习方式和速度不同','读写这类基础，每个孩子都需要学'],['孩子常常模仿身边的大人','同一个家庭长大的孩子，性格也可能很不一样'],['有学历的人，工作选择往往更多','有些成功的人没有上过大学']]},
+ tech:{n:'科技',core:'让人做到以前做不到的事',r:[['效率','get more done in less time','waste hours on their phones'],['人际关系','keep in touch with friends abroad','spend less time talking face to face'],['思考更深、更多样','be exposed to different opinions','rely on technology instead of thinking for themselves'],['身心健康','detect diseases at an early stage','lead to poor sleep and a lack of exercise'],['经济和就业','create new industries and jobs','some workers may lose their jobs'],['公平','give children in remote areas access to good lessons','older people may be left behind']],
+  f:[['现在大多数工作都会用到电脑','照顾老人这类工作主要靠人'],['科技让信息更容易找到','网上很多信息是错的'],['新技术会取代一部分工作','它也带来了以前没有的工作']]},
+ soc:{n:'社会',core:'公平、安全，每个人都过得下去',r:[['公平','give everyone an equal chance','widen the gap between rich and poor'],['安全','make people feel safe','crime rates may rise'],['经济和就业','create more jobs','put pressure on public spending'],['好的公共服务','improve access to healthcare and education','hospitals and schools become overcrowded'],['人与人的信任','bring people closer together','feel like strangers to their neighbours']],
+  f:[['政府的预算是有限的','有些投入以后反而省钱，比如预防疾病'],['犯罪常和贫困、缺少教育有关','有钱、学历高的人也会犯罪'],['很多国家的人口在变老','有些国家年轻人仍然很多']]},
+ env:{n:'环境与健康',core:'活得健康，也给以后的人留下资源',r:[['干净的环境','reduce air pollution','rivers and seas become polluted'],['资源够用','protect resources for future generations','run out of natural resources'],['保护动物','protect endangered animals','animals lose their homes'],['身体健康','live longer and healthier lives','health problems such as obesity'],['心理健康','feel more relaxed','feel anxious and stressed']],
+  f:[['预防往往比治疗省钱','有些病和遗传有关，没办法完全预防'],['日常习惯会影响健康','空气质量、工作时间，个人很难改变'],['工厂和汽车是主要的污染来源','家庭垃圾和用电加起来也不少']]},
+ life:{n:'生活',core:'过得开心，也有自己的选择',r:[['幸福和满足','lead a happier life','never feel satisfied with what they have'],['家庭关系','spend quality time with family','parents and children grow apart'],['自己的时间','have time for their hobbies','have no time for themselves'],['自由和选择','live the life they want','feel pressure to follow others'],['开眼界','see how other people live','stick to what they already know'],['不为钱发愁','save money for the future','spend more than they earn']],
+  f:[['基本生活需要钱','基本需求满足以后，钱更多不一定更开心'],['现在的生活节奏比过去快','有人主动选择慢生活'],['人会受广告影响','也有人会先比较，只买需要的东西']]},
+ work:{n:'商业与工作',core:'员工要收入和成长，公司要效率和利润',r:[['稳定的收入','support their families','worry about losing their jobs'],['成就感','feel proud of their work','lose interest in their jobs'],['成长和晋升','learn new skills at work','get stuck in the same position'],['工作和生活平衡','finish work on time','work long hours and burn out'],['公司效率和利润','increase productivity','lose experienced staff'],['顾客的利益','get better products at lower prices','be misled by false advertising']],
+  f:[['人工作不只是为了钱','生活困难时，收入往往是第一位的'],['有经验的员工往往错得更少','遇到新技术，经验不一定有用'],['公司要赚钱才能活下去','只看利润、伤害顾客的公司很难长久']]},
+ cul:{n:'文化与媒体',core:'留住自己的文化，也了解别人的',r:[['文化传承','pass traditions on to the next generation','old customs may disappear'],['创造力','give people a way to express themselves','copy others instead of creating something new'],['互相理解','understand people from other cultures','lead to misunderstandings'],['可靠的信息','keep the public informed','spread false news'],['认同感','feel proud of their country','lose their sense of identity']],
+  f:[['语言和文化分不开','看电影、吃当地菜、旅行，也能了解一种文化'],['媒体会影响大众的看法','很多人会对比几个来源再判断'],['很多艺术和体育项目需要资金','跑步、唱歌、画画，花很少的钱也能做']]}
+};
+const TH_CAUSES = [['自身原因','习惯、能力、想法变了吗？'],['经济','钱够不够？贵不贵？'],['科技','有什么新东西取代了它？'],['文化和生活方式','大家的时间、节奏、观念变了吗？']];
+/* t 题型；c 比较类（两面都要谈）；at/tg/sc 审题参考；flip 过筛时换成什么；r 参考理由 [结果, 观点, C, A, E]；x 反方和反驳 */
+const TH_Q = [
+ {id:'museum',t:'e',th:['soc','cul'],en:'Some people think museums and art galleries should be free for everyone, while others believe visitors should pay. What is your opinion?',zh:'博物馆和美术馆该免费，还是该收费？',at:'免门票',tg:'所有人，尤其是低收入家庭和孩子',sc:'博物馆和美术馆；对每个人',flip:'收费',
+  r:[['公平','免费让每个人都有同样的机会接触文化','低收入家庭觉得一家人的门票太贵','不收门票，他们周末就能随时去','文化不会变成有钱人的特权'],['文化传承','免费让孩子更愿意了解历史','孩子只看课本，觉得历史离自己很远','免费以后，父母和学校可以常带他们去看实物','他们对自己的文化更感兴趣，愿意传下去']],x:['博物馆需要门票收入来维护','同样谈钱：还可以靠政府拨款、捐款和纪念品店']},
+ {id:'phone',t:'e',th:['edu','tech'],en:'Some schools do not allow students to use mobile phones during the school day. Do you think this is a positive or negative development?',zh:'学校不让学生在校时用手机，是好事还是坏事？',at:'禁止在校用手机',tg:'中小学生',sc:'在学校的时间，不是全天',flip:'可以用手机',
+  r:[['学业进步','不用手机，学生上课更专心','很多学生忍不住看消息，注意力常被打断','手机收起来，就没有消息干扰','能听完整节课，不容易跟不上'],['社交和沟通','不用手机，学生会更多面对面聊天','课间大家各自低头看屏幕','没有手机，只能一起聊天、打球','更会和不同的人相处']],x:['家长遇到急事联系不到孩子','同样谈联系：可以打学校办公室的电话']},
+ {id:'aiwork',t:'e',c:1,th:['tech','work'],en:'Many employees now use artificial intelligence to do part of their work. Do the advantages of this outweigh the disadvantages?',zh:'员工用 AI 完成部分工作，利大于弊吗？',at:'用 AI 做一部分工作',tg:'员工和公司',sc:'一部分工作，不是全部',flip:'完全自己做',
+  r:[['效率','AI 让员工少做重复的事','整理数据、写邮件占掉大半天','这些交给 AI，几分钟就能做完','有时间做需要判断的工作'],['成长和晋升','依赖 AI 会让新人学不到基本功（坏处）','新人原本靠自己动手来学会一项工作','现在直接用 AI 的结果，不清楚怎么来的','出了错看不出来，很难独立工作']],x:['会让一些人失业','同样谈工作：题目说的只是一部分工作，人仍要检查和决定']},
+ {id:'remote',t:'e',c:1,th:['work','life'],en:'More and more companies let their staff work from home. Do the benefits of this trend outweigh the drawbacks?',zh:'越来越多公司让员工在家工作，利大于弊吗？',at:'在家工作',tg:'员工，也包括公司',sc:'是一种趋势；要比较利弊',flip:'去办公室上班',
+  r:[['工作和生活平衡','在家工作给员工更多时间陪家人','大城市里很多人每天通勤两小时','在家工作就不用通勤','省下的时间可以陪孩子、休息'],['成长和晋升','新员工在家很难学会工作（坏处）','新人靠看同事怎么做来学习','大家都在家，有小问题不方便马上问','学得慢，错得也多']],x:['员工在家会偷懒','同样谈效率：公司可以看完成了什么，不看坐了多久']},
+ {id:'cars',t:'e',th:['env','soc'],en:'Private cars should be banned from city centres. To what extent do you agree or disagree?',zh:'市中心应该禁止私家车吗？',at:'禁止私家车进入',tg:'住在或来到市中心的人',sc:'只是市中心，只是私家车',flip:'允许私家车进入',
+  r:[['干净的环境','禁止私家车能让市中心空气更好','市中心车多，常常堵着排尾气','没有私家车，路上只剩公交和自行车','住在附近的人能呼吸更干净的空气'],['安全','没有私家车，行人更安全','市中心孩子和老人过马路要躲车','车少了，街道可以留给行人','家长敢让孩子走路上学']],x:['不方便的老人需要开车','同样谈出行：可以给老人和残障人士发通行证']},
+ {id:'plastic',t:'e',th:['env','work'],en:'Governments should ban plastic bags in shops. Do you agree or disagree?',zh:'政府应该禁止商店使用塑料袋吗？',at:'禁止塑料袋',tg:'顾客、商店、环境',sc:'商店里的塑料袋',flip:'继续使用塑料袋',
+  r:[['干净的环境','禁用塑料袋能减少河流和海洋里的垃圾','塑料袋用几分钟就扔，却要很多年才分解','商店不再提供，人们会自带布袋','流进河里、海里的塑料变少'],['保护动物','禁用塑料袋能保护海洋动物','海龟和鸟会把塑料袋当成食物','海里的塑料袋变少','因为吃塑料而死的动物也会变少']],x:['替代的袋子更贵','同样谈钱：一个布袋能用上百次，算下来更便宜']},
+ {id:'sugar',t:'e',th:['env','soc'],en:'Some governments have introduced a tax on sugary drinks. Is this a good way to improve public health?',zh:'对含糖饮料收税，是改善大众健康的好办法吗？',at:'对含糖饮料收税',tg:'消费者，尤其是年轻人',sc:'对改善健康有没有用',flip:'不收税',
+  r:[['身体健康','收税会让人少喝含糖饮料','饮料很便宜，年轻人每天都买','涨价后，他们会改喝水或无糖的','摄入的糖变少，肥胖的人也会变少'],['好的公共服务','税收可以用在健康项目上','学校和社区常常没钱建运动场地','这笔税可以专门用来建场地','更多人能就近运动，身体更好']],x:['低收入的人负担更重','同样谈负担：水和无糖饮料不收税，他们有别的选择']},
+ {id:'online',t:'e',c:1,th:['life','work'],en:'Many people now buy most of the things they need online. Do the advantages of this outweigh the disadvantages?',zh:'大部分东西都在网上买，利大于弊吗？',at:'在网上买大部分东西',tg:'消费者和本地商店',sc:'大部分东西；比较利弊',flip:'去实体店买',
+  r:[['自己的时间','网购帮人省下时间','上班的人只有周末能去商店，还要排队','在手机上几分钟就能下单','周末可以休息、做喜欢的事'],['不为钱发愁','网购容易让人花太多钱（坏处）','人看到打折和推荐容易心动','点一下就能付款，没有时间多想','买了很多用不上的东西，存不下钱']],x:['看不到实物，容易买错','同样谈买错：大多数网店可以免费退货']},
+ {id:'socialnews',t:'e',c:1,th:['cul','tech'],en:'Many young people get their news from social media rather than newspapers. Do the advantages of this outweigh the disadvantages?',zh:'年轻人从社交媒体看新闻，利大于弊吗？',at:'从社交媒体看新闻',tg:'年轻人',sc:'看新闻这件事，不是整个社交媒体',flip:'看报纸',
+  r:[['可靠的信息','社交媒体让年轻人更愿意关心新闻','很多年轻人觉得报纸又长又难懂','社交媒体上有短视频，用简单的话解释','不看报纸的人也知道世界上发生了什么'],['可靠的信息','社交媒体上容易看到假新闻（坏处）','谁都能发消息，没有人先核实','吸引人的假消息很快被转发','很多人相信了错的信息']],x:['内容太短，不够深入','同样谈深度：感兴趣的人可以点进完整报道']},
+ {id:'service',t:'e',th:['edu','life'],en:'Some people think children should do unpaid work in the community as part of their school programme. Do you agree or disagree?',zh:'社区义工应该成为学校课程的一部分吗？',at:'把义工放进课程',tg:'中小学生',sc:'没有报酬；是学校安排的',flip:'只上普通课程',
+  r:[['品德、责任感','做义工让孩子学会负责','很多孩子在家不用做事，很少为别人着想','每周去照顾老人或打扫公园，有自己的任务','明白自己的行为会影响别人'],['社交和沟通','做义工让孩子学会和不同的人相处','在学校只接触同龄人','在社区要和老人、陌生人说话、合作','更有自信，也更会沟通']],x:['会占用学习时间','同样谈时间：每周一两个小时，可以换掉一节活动课']},
+ {id:'artfund',t:'de',c:1,th:['cul','soc'],en:'Some people think the arts should be funded by the government, while others think the money should come from other sources. Discuss both views and give your opinion.',zh:'艺术该由政府出钱，还是由其他来源出钱？',at:'政府出钱 / 企业和个人出钱',tg:'艺术家、普通观众、纳税人',sc:'艺术这个领域；两种出钱方式都要谈',flip:'另一种出钱方式',
+  r:[['文化传承','政府出钱能留住不赚钱的传统艺术','地方戏这类艺术观众少，很难赚钱','政府资助让他们能继续演出、教学生','传统不会因为没有市场而消失'],['经济和公共服务','企业和个人出钱，政府能把钱用在更急的地方','政府预算有限，医院和学校也缺钱','艺术由企业赞助、观众买票来支持','公共资金可以先用在看病和上学']],x:['企业只会赞助赚钱的艺术','同样谈艺术种类：政府可以只补助没有市场的那部分']},
+ {id:'prevent',t:'de',c:1,th:['env','soc'],en:'Some people believe governments should spend more on preventing illness, while others think treating sick people is more important. Discuss both views and give your opinion.',zh:'政府的钱该多用在预防疾病，还是多用在治疗病人？',at:'多花钱预防 / 多花钱治疗',tg:'健康的人 / 已经生病的人',sc:'政府的钱；两边都要谈',flip:'另一种花钱方式',
+  r:[['身体健康','预防能让更多人不生病','很多病和饮食、缺少运动有关，早期没有感觉','免费体检和健康课让人早点发现、改变习惯','得大病的人变少，医院压力也变小'],['好的公共服务','治疗能救马上需要帮助的人','已经得重病的人等不了，很多人付不起药费','政府出钱买药、买设备','他们能及时治好，回到正常生活']],x:['预防的效果很慢','同样谈效果：打疫苗这类预防，几年内就能看到病人变少']},
+ {id:'oldbuild',t:'de',c:1,th:['cul','soc'],en:'Some people think old buildings should be protected, while others believe they should be replaced by modern ones. Discuss both views and give your opinion.',zh:'老建筑该保护，还是该拆掉建新的？',at:'保护老建筑 / 换成新建筑',tg:'城市居民、游客',sc:'老建筑；两种做法都要谈',flip:'另一种做法',
+  r:[['文化传承','保护老建筑能留住城市的历史','年轻人很少有机会看到过去的人怎么生活','老房子改成博物馆或咖啡馆，大家可以走进去','城市有自己的记忆，不会都长得一样'],['好的公共服务','建新楼能解决住房问题','市中心土地少，老房子又矮又旧','换成高楼，同一块地能住更多人','更多家庭住得起，离上班的地方也近']],x:['维护老建筑太贵','同样谈钱：开放参观和出租能带来收入']},
+ {id:'prison',t:'f',th:['soc'],en:'The best way to reduce crime is to give longer prison sentences. To what extent do you agree or disagree?',zh:'减少犯罪最好的办法，是延长刑期吗？',at:'延长刑期是减少犯罪最好的办法',tg:'犯过罪的人、可能犯罪的人',sc:'「最好的」办法，不是「有没有用」',flip:'',
+  r:[['普遍事实','很多犯罪和贫困有关，刑期再长也没解决原因','有些人没有技能，找不到工作','为了生活去偷东西，出来以后还是没有工作','说明帮他们学技能比关更久有用'],['反例','有些国家刑期不长，犯罪也不多','那里的人能得到教育和就业帮助','犯过错的人在监狱里上课，出来能找到工作','说明长刑期不是最好的办法']],x:['长刑期能让人害怕','同样谈害怕：很多人犯罪时很冲动，没想过后果']},
+ {id:'hardwork',t:'f',th:['life','work'],en:'Success in life comes from hard work, and luck has nothing to do with it. To what extent do you agree or disagree?',zh:'成功只靠努力，和运气无关，对吗？',at:'成功只靠努力，和运气完全无关',tg:'想要成功的人',sc:'「完全无关」，说得很绝对，这里最好反驳',flip:'',
+  r:[['普遍事实','努力是成功的基础','大多数技能都要很长时间才能学会','医生、运动员每天练习很多年','说明没有努力，机会来了也抓不住'],['反例','出生的环境是运气，也会影响成功','有的孩子出生在没有好学校的地方','同样努力，他们能遇到的机会却更少','说明运气并不是完全无关']],x:['有人出身不好也成功了','同样谈出身：他们往往遇到过愿意帮忙的老师或老板，这也是运气']},
+ {id:'langculture',t:'f',th:['cul','edu'],en:'It is impossible to understand a country without living there. Do you agree or disagree?',zh:'不在一个国家生活，就不可能了解它，对吗？',at:'不生活在那里就不可能了解',tg:'想了解别国的人',sc:'「不可能」，一个反例就能推翻',flip:'',
+  r:[['反例','通过书、电影和朋友也能了解一个国家','很多人没有钱或时间出国','他们看当地的节目，和当地朋友聊天','说明不住在那里，也能了解不少'],['普遍事实','住在那里能了解得更深','游客只看到景点','住下来要买菜、看病、和邻居打交道','说明生活在那里有帮助，但不是唯一的办法']],x:['网上的内容不真实','同样谈真实：对比几个来源，再问当地人，就能避开大部分错误']},
+ {id:'parentteach',t:'df',c:1,th:['edu'],en:'Some people think children learn the most important lessons from their parents, while others think they learn them at school. Discuss both views and give your opinion.',zh:'孩子最重要的东西，是跟父母学的，还是在学校学的？',at:'跟父母学 / 在学校学',tg:'孩子',sc:'「最重要的」东西；两个说法都要谈',flip:'',
+  r:[['普遍事实','孩子的习惯和态度主要跟父母学','孩子从小每天和父母在一起','看父母怎么对待别人、怎么面对困难，就跟着做','说明诚实、负责这些东西先从家里来'],['普遍事实','和很多人合作，要在学校学','在家里，大人常常让着孩子','在学校要排队、分工、解决矛盾','说明怎么和别人相处，学校教得更多']],x:['有些父母很忙，没时间教','同样谈时间：孩子学的是父母平时怎么做，不需要专门上课']},
+ {id:'reading',t:'a',th:['edu','tech'],part:'办法',en:'Many children today read far fewer books than children in the past. Why is this happening? What can be done about it?',zh:'现在的孩子比过去读书少很多，为什么？怎么办？',at:'孩子读书变少',tg:'孩子',sc:'问了两项：原因 + 办法',flip:'',
+  r:[['科技','手机和游戏比书更有吸引力','孩子放学后手边就有平板','短视频马上就有趣，读书要慢慢进入','父母每天留半小时，全家一起看书，不碰手机'],['文化和生活方式','孩子课后太忙，没有时间读书','很多孩子放学后还要上补习班','到家只剩写作业的时间','学校少留一点作业，每周安排一节自由阅读课']],x:null},
+ {id:'exercise',t:'a',th:['env','work'],part:'办法',en:'In many cities, adults do very little exercise. What are the reasons for this? What can be done to solve this problem?',zh:'很多城市里的成年人很少运动，为什么？怎么办？',at:'成年人很少运动',tg:'城市里的成年人',sc:'问了两项：原因 + 办法；只谈城市',flip:'',
+  r:[['文化和生活方式','工作时间太长，没有力气运动','很多人坐在办公室里一整天','下班已经七八点，只想躺着休息','公司每周留一小时给员工运动'],['经济','附近没有便宜的运动场所','住处周围只有收费的健身房','去公园要坐很久的车，慢慢就不去了','政府在小区附近建免费的运动场地']],x:null},
+ {id:'village',t:'a',th:['soc','life'],part:'好坏',en:'In many countries, young people are leaving the countryside to live in cities. Why is this happening? Is this a positive or negative development?',zh:'年轻人离开农村去城市，为什么？是好事还是坏事？',at:'年轻人离开农村',tg:'年轻人、留在农村的人',sc:'问了两项：原因 + 好还是坏',flip:'',
+  r:[['经济','城市的工作更多，收入更高','农村能做的工作很少，多半是种地','年轻人想存钱，只能去城市找工作','对他们是好事：收入更高，能帮到家里'],['文化和生活方式','城市的学校、医院更好','农村的学校和医院比较少','有了孩子以后，更想住在城市','对农村是坏事：只剩老人和孩子，没人照顾']],x:null}
+];
+/* 小练习一：理由过筛。ok=真的回答了题目 */
+const TH_SIFT = [
+ {q:'博物馆应该免费吗？',o:[['博物馆能让人学到很多历史知识',0,'收费的博物馆也能学到。它说的是「博物馆好」，不是「免费好」。'],['低收入家庭不用担心门票，也能常去',1,'收费就不成立了，所以它回答的是「免费」。'],['博物馆里的艺术品非常珍贵',0,'和免费还是收费没有关系。']]},
+ {q:'学校应该禁止学生用手机吗？',o:[['手机现在是生活里很重要的工具',0,'只说手机重要，没说「在学校禁止」会怎样。'],['手机收起来，上课时不会被消息打断',1,'说清了「禁止」带来的结果。'],['学生应该努力学习',0,'谁都同意，但和手机没有连上。']]},
+ {q:'大学应该把大部分课程搬到网上吗？',o:[['住得远的学生不用搬家也能上课',1,'只有「搬到网上」才有这个结果。'],['大学教育对找工作很重要',0,'线上线下都一样，没有回答题目。'],['好老师能让学生更有动力',0,'说的是老师，不是上课方式。']]},
+ {q:'市中心应该禁止私家车吗？',o:[['现在的汽车比过去更舒服',0,'和「禁止进市中心」无关。'],['环境保护是每个人的责任',0,'太大了，没有落到市中心和私家车。'],['市中心车少了，行人过马路更安全',1,'做法、范围、结果都对上了。']]},
+ {q:'公司让员工在家工作，对员工有好处吗？',o:[['公司可以少租办公室，省下很多钱',0,'这是对公司的好处。题目问的是员工，漏看了 Scope。'],['员工每天省下通勤时间，可以多陪家人',1,'对象是员工，结果也只有在家工作才有。'],['工作让人有成就感',0,'在哪里工作都有，没有回答题目。']]},
+ {q:'政府应该对含糖饮料收税来改善健康吗？',o:[['涨价以后，很多年轻人会改喝水',1,'说清了「收税」怎么影响健康。'],['政府可以多一笔收入',0,'只说收入，没连到「改善健康」。补一句「用来建运动场地」就可以。'],['健康是人最重要的东西',0,'没人反对，但没说收税有没有用。']]},
+ {q:'科技是否破坏了人际关系？你不同意。',o:[['科技让工作效率更高',0,'换了话题。题目谈人际关系，就不能去谈效率。'],['住在国外的人能每天和父母视频',1,'同样谈人际关系，而且正好反驳了题目。'],['科技发展得很快',0,'只是事实，没有表明立场。']]},
+ {q:'孩子应该从小学外语吗？',o:[['外语对找工作有帮助',0,'长大再学也有帮助，没说「从小」有什么不同。'],['小孩子更不怕说错，发音也学得更自然',1,'抓住了「从小」这个限定。'],['学外语很有意思',0,'大人学也可能觉得有意思。']]}
+];
+/* 小练习二：哪一步断了。b=C/A/E/ok */
+const TH_BREAK = [
+ {i:'在家工作给员工更多时间陪家人。',C:'很多人每天通勤要两个小时。',A:'在家工作就不用通勤了。',E:'因此，公司能省下租办公室的钱。',b:'E',w:'C 说的是没时间，E 就要写省下了时间。跳到公司省钱，就断了。'},
+ {i:'免费的博物馆让孩子更喜欢历史。',C:'孩子只看课本，觉得历史很无聊。',A:'免费以后，父母可以常带他们去看实物。',E:'因此，他们会对历史更感兴趣。',b:'ok',w:'C 的问题是「觉得无聊」，E 正好回应「更感兴趣」。三步接上了。'},
+ {i:'禁止塑料袋能保护海洋。',C:'塑料是一种很常见的材料。',A:'禁止以后，人们会自己带布袋。',E:'流进海里的塑料袋会变少。',b:'C',w:'C 只介绍了塑料，没说海洋现在有什么问题。可以改成：很多塑料袋用一次就扔，最后流进海里。'},
+ {i:'学习音乐能让孩子更自信。',C:'有些孩子不敢在别人面前说话。',A:'音乐是一门很美的艺术。',E:'慢慢地，他们在很多人面前也不紧张了。',b:'A',w:'A 要写发生了什么改变。可以改成：学音乐的孩子常常要上台表演。'},
+ {i:'网上课程对住得远的学生有帮助。',C:'有些学生住在没有大学的小镇。',A:'网上课程让他们在家就能上课。',E:'所以网上课程对他们很有帮助。',b:'E',w:'E 只是把观点又说了一遍。要写具体结果，比如：不用搬去大城市，也能拿到学位。'},
+ {i:'市中心禁止私家车会让空气更好。',C:'市中心常常堵车，汽车一直在排尾气。',A:'私家车不能进来，人们改坐公交或骑车。',E:'尾气变少，附近的居民能呼吸更干净的空气。',b:'ok',w:'问题是尾气，结果也落在尾气和空气上，对得上。'},
+ {i:'依赖 AI 会让新员工学得更慢。',C:'新员工要自己动手做，才能学会一项工作。',A:'公司现在的竞争很激烈。',E:'因此，他们很难独立工作。',b:'A',w:'这是坏处，A 要写问题怎么变大。可以改成：现在他们直接用 AI 的结果，不清楚是怎么来的。'},
+ {i:'社区义工能让孩子学会负责。',C:'孩子们都很可爱。',A:'他们每周要去照顾老人，有自己的任务。',E:'他们明白，自己不去就会影响别人。',b:'C',w:'C 要写这群人现在缺什么。可以改成：很多孩子在家不用做事，很少为别人着想。'}
+];
 /* 内置 24 个点的讲解：why=为什么会错，same=[错, 对]，check=下次自查 */
 const GRAM_WHY = {
 R11:{why:'中文动词不变形，“去年去、住、交”长得和现在一样，时间全靠“去年”两个字。英语每个动词都要自己标出是过去，第一个改了，后面的也都要改。',same:[['I got up and go to work.','I got up and went to work.'],['We talked and have fun.','We talked and had fun.']],check:'从头到尾只看动词，一个一个问：这是过去的事吗？'},
@@ -2099,7 +2208,7 @@ const addDays = (k, n) => { const [y,m,d] = k.split('-').map(Number); return dke
 const blank = () => ({it:{}, custom:[], extra:{}, days:{}, today:null, checks:[], runs:[], draft:'', sub:{}, did:{}, focus:null, sk:{}});
 const load = () => Object.assign(blank(), LS.get(KEYS.gram, {}));
 let S = load();
-const save = () => { S.ts = Date.now(); LS.set(KEYS.gram, S); };
+const save = () => { if(window.EOL_IMPORTED) return; S.ts = Date.now(); LS.set(KEYS.gram, S); };
 /* 「语法清单」同步来的条目：同目录的 grammar-list.js，每次打开都取最新 */
 const listItems = () => ((window.GRAM_LIST && Array.isArray(window.GRAM_LIST.items)) ? window.GRAM_LIST.items : []).filter(x => x && /^L\d+$/.test(x.id) && Array.isArray(x.v) && x.v.length)
   .map(x => Object.assign({k:'rule'}, x)).sort((a,b) => (b.n||1) - (a.n||1) || String(b.d||'').localeCompare(String(a.d||'')) || a.id.localeCompare(b.id));
@@ -3001,8 +3110,8 @@ await genMore(r); const box = b.closest('.in').querySelector('[data-sents]'); if
     $('#gBulk').value.split(/\r?\n/).forEach(l => { const c = l.split('\t').map(s => s.trim().replace(/^"|"$/g,'')); if(c.length >= 2 && c[0] && c[1] && /[a-z]/i.test(c[1]) && !have.has(c[0])){ have.add(c[0]); addCustom({t:'语法清单', name:c[1], mine:c[0], tip:'你以前写成：' + c[0], v:[['', ...new Set(c[1].split(/\s+\/\s+/))]]}); n++; } });
     if(n) viewLib(body); else $('#gImpO').textContent = '没读到两列内容';
   };
-  $('#gOutB').onclick = e => copy('EOLG1' + btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({}, S, {runs:[], run:0}))))), e.target);
-  $('#gInB').onclick = () => { try{ const raw = $('#gIn').value.replace(/\s+/g,''); if(!raw.startsWith('EOLG1')) throw 0; merge(JSON.parse(decodeURIComponent(escape(atob(raw.slice(5)))))); save(); pages.today = pages.check = null; viewLib(body); alert('进度已合并'); }catch(e){ $('#gInO').textContent = '内容不完整，重新复制一次'; } };
+  $('#gOutB').onclick = e => copy('EOLG1' + btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({}, S, {runs:[], run:0, think:thLoad()}))))), e.target);
+  $('#gInB').onclick = () => { try{ const raw = $('#gIn').value.replace(/\s+/g,''); if(!raw.startsWith('EOLG1')) throw 0; const inc = JSON.parse(decodeURIComponent(escape(atob(raw.slice(5))))); merge(inc); thMerge(inc.think); save(); pages.today = pages.check = null; viewLib(body); alert('进度已合并'); }catch(e){ $('#gInO').textContent = '内容不完整，重新复制一次'; } };
 }
 function merge(o){
   Object.entries(o.it || {}).forEach(([k,p]) => { const m = S.it[k]; if(!m || (p.last || '') > (m.last || '') || ((p.last || '') === (m.last || '') && p.n > m.n)) S.it[k] = p; });
@@ -3052,6 +3161,283 @@ document.querySelector('.tab-btn[data-tab="gram"]').addEventListener('click', ()
 holder.innerHTML = '<div class="card loading-box"><div class="spinner"></div>正在打开</div>';   /* 打开或刷新都先到语法攻克 */
 document.addEventListener('visibilitychange', () => { if(!document.hidden && opened && at === 'today' && S.today && S.today.d !== dkey() && !S.today.cur) viewToday(pages.today); });
 window.addEventListener('pagehide', () => { if(opened) document.activeElement && document.activeElement.blur && document.activeElement.blur(); });
+
+/* ================= 思路训练 ================= */
+KEYS.think = 'eol_think';
+const thRoot = document.querySelector('#panel-think'), thHold = document.querySelector('#tBody');
+const thLoad = () => Object.assign({cur:'', runs:{}, own:[], dr:{}, page:'plan', done:[]}, LS.get(KEYS.think, {}));
+let T = thLoad(), thTm;
+const thSave = () => { clearTimeout(thTm); thTm = 0; if(window.EOL_IMPORTED) return; T.ts = Date.now(); LS.set(KEYS.think, T); };
+const thLater = () => { clearTimeout(thTm); thTm = setTimeout(thSave, 400); };
+const thQ = id => T.own.concat(TH_Q).find(q => q.id === id);
+const fam = q => q.t === 'a' ? 'a' : /f/.test(q.t) ? 'f' : 'e';
+const STEPS = q => [['type','审题'],['idea','找观点'],['sift','过筛'],['chain','推理链'],['ex','例子']].concat(q.c || q.t === 'a' ? [] : [['con','让步拉回']], [['plan','提纲']]);
+const newRun = q => ({id:q.id, step:'type', type:'', pick:[], v:{}, J:{}, log:{}, ms:0, seen:{}});
+/* 只算真正在做题的时间：停下超过 1 分钟不计 */
+let thTick = 0; const active = r => { const n = Date.now(); if(thTick && n - thTick < 60000) r.ms += n - thTick; thTick = n; };
+
+/* ---------- 检查：一次看完这一步的所有格子，通过的不再翻案 ---------- */
+const DEPS = k => { const m = k.match(/^(r\d)\.(\w+)$/); if(!m) return k === 'cb' ? ['stance','ca'] : k === 'ca' ? ['stance'] : []; const p = m[1] + '.'; return ({txt:['stance'], C:[p+'txt'], A:[p+'txt',p+'C'], E:[p+'txt',p+'C',p+'A'], ex:[p+'txt']})[m[2]] || []; };
+const sig = (r, k) => [k].concat(DEPS(k)).map(x => (r.v[x] || '').trim()).join('¦');
+const verdict = (r, k) => { const j = r.J[k]; return j && (r.v[k] || '').trim() ? Object.assign({fresh:j.sig === sig(r, k)}, j) : null; };
+const COACH = `你是雅思大作文的思路教练，学习者在列提纲。他可以写中文、英文或中英混合。
+- 只看思路，不评论语法、用词和拼写。
+- 判断要宽松：意思到了就算通过，简短也可以。和参考想法不同，只要合理，也算通过。不能因为“可以更好”就不通过。
+- 不通过时，say 先用一句话说清楚缺了什么，再问一个问题，引导他自己想出来。40 到 70 字，说大白话，不能直接给出答案。
+- fix 是给他对照的一种写法：在他的想法上改，用一句简单的中文，要和其他格子接得上，也必须符合下面的标准。
+- 标了“之前已通过”的格子保持通过，除非别处改了以后明显接不上。
+- 只输出 JSON：{"r":[{"k":"格子代号","ok":true,"say":"","fix":""}]}，每个格子都要有。通过的 say 写一句具体说明好在哪里，20 字以内，fix 写空字符串。`;
+async function thJudge(q, r, keys, names, rules){
+  const g = await ask(COACH + '\n通过的标准：\n' + rules, `${thCtx(q, r)}\n要检查的格子：\n${keys.map(k => { const j = verdict(r, k); return `${k}（${names[k]}）${j && j.ok ? '【之前已通过】' : ''}：${r.v[k].trim()}`; }).join('\n')}`, 2500);
+  const L = Array.isArray(g.r) ? g.r : []; let n = 0;
+  keys.forEach(k => { const x = L.find(z => z && z.k === k); if(!x) return; n++; r.J[k] = {sig:sig(r, k), ok:x.ok === true || x.ok === 'true', say:String(x.say || ''), fix:String(x.fix || '')}; });
+  if(!n) throw new Error('AI 返回的内容读不出来');
+}
+const dirName = (q, d) => fam(q) === 'a' ? '' : q.t[0] === 'd' ? (d ? '支持第二种' : '支持第一种') : fam(q) === 'f' ? (d ? '反对这个说法' : '支持这个说法') : (d ? '更远（坏处）' : '更近（好处）');
+function thCtx(q, r){
+  const p = r.pick.map((x, i) => { const v = k => (r.v[`r${i}.${k}`] || '').trim(); return `理由${i+1}【${x.n}${dirName(q, x.d) ? '，' + dirName(q, x.d) : ''}】${v('txt') || '（没写）'}${v('C') || v('A') || v('E') ? `\n  C：${v('C')}\n  A：${v('A')}\n  ${LAST(q).k}：${v('E')}` : ''}${v('ex') ? '\n  例子：' + v('ex') : ''}`; }).join('\n');
+  return `题目：${q.en}\n中文：${q.zh}\n类型：${TH_TYPES[q.t].n}类${q.c ? '，需要两面都谈' : ''}\n做法或说法：${q.at}\n影响谁：${q.tg}\n限定：${q.sc}\n他的立场：${r.v.stance || '（没写）'}\n${p}${r.v.ca ? '\n反方：' + r.v.ca : ''}${r.v.cb ? '\n反驳：' + r.v.cb : ''}`;
+}
+const LAST = q => fam(q) === 'f' ? {k:'F', n:'这说明什么', p:'换个说法回到观点，不加新内容'} : fam(q) === 'a' ? (q.part === '好坏' ? {k:'好坏', n:'这样是好还是坏', p:'对谁好，或者对谁坏？为什么？'} : {k:'办法', n:'怎么解决', p:'谁来做？做什么？要对上前面的原因'}) : {k:'E', n:'最后怎样', p:'C 里的问题解决了吗？'};
+const LINKS = (q, x) => { const f = fam(q), L = LAST(q), a = q.at.length > 12 ? '这个做法' : `「${q.at}」`;
+  if(f === 'f') return [['C','C 什么人、什么处境','说法里这群人有什么特点？'],['A','A 他们因此做了什么','具体的事，不要讲大道理'],['E','F ' + L.n, L.p]];
+  if(f === 'a') return [['C','C 现在的情况','这群人现在是什么情况？'],['A','A 他们因此怎么做','为什么会变成题目里的现象？'],['E', L.k + '　' + L.n, L.p]];
+  return x.d && q.t === 'e' ? [['C','C 容易受什么影响','这群人原来是什么情况？'],['A','A 问题怎么变大',`${a}让什么变了？`],['E','E 不想要的结果','最后变成什么样？']]
+    : [['C','C 原来卡在哪','这群人想要什么？现在为什么得不到？'],['A','A 这个做法改变了什么',q.t === 'de' ? '用这种做法以后，具体有什么不同？' : `${a}以后，具体有什么不同？`],['E','E 最后怎样', L.p]]; };
+
+/* ---------- 小部件 ---------- */
+function thAsk(q, r, step, about){
+  if(!hasKey()) return null;
+  const log = r.log[step] = r.log[step] || [], id = 'tQs-' + step;
+  const d = h(`<label class="g-lab" for="${id}">这一步不明白，或者想不出来？直接问</label><input type="text" id="${id}" autocomplete="off" placeholder="比如：我这个想法可以吗？"><div class="row g-act"><button class="btn small secondary" data-q>问一下</button><button class="btn small secondary" data-r>给我一个方向</button></div><div data-o></div>`);
+  d.className = 'g-ans'; const inp = d.querySelector('input'), o = d.querySelector('[data-o]');
+  const draw = x => o.insertAdjacentHTML('beforeend', `<div class="g-box ref"><div class="g-sm">问：${esc(x.q)}</div>${esc(x.a)}</div>`); log.forEach(draw);
+  const run = async (b, text, name) => { const t = b.textContent; b.disabled = true; b.textContent = '想一下…'; o.querySelectorAll('.tip').forEach(z => z.remove());
+    try{ const g = await ask(`你是雅思大作文的思路教练，用中文大白话回答，120 字以内。
+- 他问“可不可以”，先明确说可以或不可以，再说原因。
+- 他想不出来时，给一个思考方向或者一个生活里的场景，让他自己接着想，不要替他写完整的理由。
+- 不要重复已经答过的话，不评论语法。
+- 只输出 JSON：{"answer":"回答"}`, `${thCtx(q, r)}\n他现在在做：${about}\n${log.slice(-4).map(x => `问：${x.q}\n答：${x.a}`).join('\n')}\n他的问题：${text}`, 900);
+      const x = {q:name || text, a:String(g.answer || '')}; if(!x.a) throw new Error('空'); log.push(x); thSave(); draw(x); inp.value = '';
+    }catch(e){ o.insertAdjacentHTML('beforeend', `<div class="g-box tip">${esc(why(String(e.message || e)))}，再试一次。</div>`); }
+    b.disabled = false; b.textContent = t; };
+  d.querySelector('[data-q]').onclick = e => { const v = inp.value.trim(); v ? run(e.currentTarget, v) : inp.focus(); };
+  d.querySelector('[data-r]').onclick = e => run(e.currentTarget, '我这一步想不出来，给我一个和之前不同的思考方向。', '给我一个方向');
+  inp.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.isComposing) d.querySelector('[data-q]').click(); });
+  return d;
+}
+function thField(r, k, label, ph, change = () => {}){
+  const d = h(`<label class="g-lab t-l" for="t-${k}"><b>${esc(label)}</b><i data-m></i></label><textarea id="t-${k}" rows="2" placeholder="${esc(ph)}"></textarea><div data-f></div>`), ta = d.querySelector('textarea'), f = d.querySelector('[data-f]'), m = d.querySelector('[data-m]');
+  d.className = 't-field'; ta.value = r.v[k] || '';
+  const paintF = () => { const j = verdict(r, k); m.textContent = !j ? '' : j.fresh ? (j.ok ? '✓ 通过' : '再想想') : '改过了，可以再检查'; m.className = !j || !j.fresh ? '' : j.ok ? 'ok' : 'bad';
+    f.innerHTML = !j || (!j.say && !j.fix) || (!j.fresh && j.ok) ? '' : `<div class="g-box ${j.ok ? 'ok' : 'bad'}${j.fresh ? '' : ' t-old'}">${esc(j.say)}${!j.ok && j.fix ? `<details class="t-fix"${r.seen[k] === j.fix ? ' open' : ''}><summary>想不出来，看一种写法</summary>${esc(j.fix)}</details>` : ''}</div>`;
+    const x = f.querySelector('details'); if(x) x.ontoggle = () => { r.seen[k] = x.open ? j.fix : ''; thLater(); }; };
+  ta.addEventListener('input', () => { r.v[k] = ta.value; active(r); thLater(); paintAll(); change(); }); ta.addEventListener('blur', thSave);
+  const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.max(64, ta.scrollHeight + 2) + 'px'; }; ta.addEventListener('input', fit); requestAnimationFrame(fit);
+  const paintAll = () => { const p = d.closest('[data-step]'); if(p) p.querySelectorAll('.t-field').forEach(z => z._p && z._p()); else paintF(); };
+  d._p = paintF; paintF(); return d;
+}
+/* 检查按钮：没填的先提醒，填了的交给 AI；没有 Key 时给自查问题 */
+function thCheck(q, r, keys, names, rules, self){
+  const d = h('<div class="row g-act"><button class="btn secondary" data-c>检查这一步</button></div><div data-o></div>'), b = d.querySelector('button'), o = d.querySelector('[data-o]');
+  b.onclick = async () => {
+    const all = keys(), have = all.filter(k => (r.v[k] || '').trim()), none = all.filter(k => !have.includes(k)); o.innerHTML = ''; active(r);
+    if(!have.length){ const t = d.parentNode.querySelector('textarea'); if(t) t.focus(); o.innerHTML = '<div class="g-box tip">先写一点，再检查。</div>'; return; }
+    if(!hasKey()){ o.innerHTML = `<div class="g-box tip"><h4>没有填 API Key，先自己对照</h4>${self.map(x => '· ' + esc(x)).join('<br>')}</div>`; return; }
+    if(have.every(k => (verdict(r, k) || {}).fresh)){ o.innerHTML = `<div class="g-box tip">${have.every(k => r.J[k].ok) ? '写了的都通过了，可以往下走。' : '内容还没有改动。改一改再检查，或者先往下走。'}</div>`; return; }
+    b.disabled = true; b.textContent = '正在看…';
+    try{ await thJudge(q, r, have, names, rules); thSave(); d.closest('[data-step]').querySelectorAll('.t-field').forEach(z => z._p()); const bad = have.filter(k => !r.J[k].ok).length;
+      o.innerHTML = `<div class="g-box ${bad || none.length ? 'tip' : 'ok'}">${bad ? `有 ${bad} 处再想想，看格子下面的问题。` : '写了的都通过了。'}${none.length ? `还有 ${none.length} 格没写。` : ''}</div>`;
+    }catch(e){ o.innerHTML = `<div class="g-box tip">${esc(why(String(e.message || e)))}，再点一次。</div>`; }
+    b.disabled = false; b.textContent = '检查这一步';
+  };
+  return d;
+}
+
+/* ---------- 选题 ---------- */
+function thPick(box){
+  const row = q => { const r = T.runs[q.id], d = T.done.includes(q.id); return `<button class="g-old" data-id="${esc(q.id)}"><span style="white-space:normal;">${esc(q.zh)}</span><small>${d ? '✓ 做完过' : r ? '做到「' + ((STEPS(q).find(s => s[0] === r.step) || [])[1] || '审题') + '」' : '还没做'}</small></button>`; };
+  const grp = (k, n, l) => l.length ? `<details class="g-grp"${k === 'e' ? ' open' : ''}><summary>${n}　${l.length} 题</summary>${l.map(row).join('')}</details>` : '';
+  box.innerHTML = `<div class="card"><div class="g-h">选一道题，列一份提纲</div><div class="muted">一步一步来：审题 → 找观点 → 过筛 → 推理链 → 例子 → 让步 → 提纲。中文、英文都可以写，只练思路，不查语法。</div>
+    <label class="g-lab" for="tOwn">用自己的题目</label><textarea id="tOwn" rows="2" placeholder="把英文题目粘贴到这里"></textarea><div class="row g-act"><button class="btn small" id="tOwnGo">用这道题</button></div><div id="tOwnO"></div></div>
+    <div class="card">${T.own.length ? grp('own', '我加的题目', T.own) : ''}${grp('e', '好坏类', TH_Q.filter(q => q.t === 'e'))}${grp('de', '双边好坏', TH_Q.filter(q => q.t === 'de'))}${grp('f', '对错类', TH_Q.filter(q => /f/.test(q.t)))}${grp('a', '分析类', TH_Q.filter(q => q.t === 'a'))}</div>`;
+  const $ = within(box), ta = $('#tOwn'); ta.value = T.typed || ''; ta.addEventListener('input', () => { T.typed = ta.value; thLater(); });
+  box.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { T.cur = b.dataset.id; thSave(); thGo('plan', true); });
+  $('#tOwnGo').onclick = async e => {
+    const en = ta.value.replace(/\s+/g, ' ').trim(), o = $('#tOwnO'), b = e.currentTarget; if(wc(en) < 6){ ta.focus(); return; }
+    const had = T.own.concat(TH_Q).find(q => norm(q.en) === norm(en)); if(had){ T.cur = had.id; T.typed = ''; thSave(); thGo('plan', true); return; }
+    if(!hasKey()){ o.innerHTML = '<div class="g-box tip">自己的题目要用 AI 分析题型，先在右上角填 API Key。</div>'; return; }
+    b.disabled = true; b.textContent = '正在分析题目…'; o.innerHTML = '';
+    try{ const q = thOwn(await ask(OWN_SYS, '题目：' + en, 2500), en); T.own.unshift(q); T.own = T.own.slice(0, 30); T.cur = q.id; T.typed = ''; thSave(); thGo('plan', true); return; }
+    catch(x){ o.innerHTML = `<div class="g-box tip">${esc(why(String(x.message || x)))}，再点一次。</div>`; }
+    b.disabled = false; b.textContent = '用这道题';
+  };
+}
+const OWN_SYS = `你给雅思大作文题目做审题。只输出 JSON：
+{"zh":"题目的中文，一句话","t":"e","c":false,"th":["edu"],"at":"","tg":"","sc":"","flip":"","part":"","r":[["","","","",""],["","","","",""]],"x":["",""]}
+- t：e＝一个做法带来的结果是好是坏，或者该不该做；de＝比较两种做法；f＝一个说法对不对（常有 only、best、impossible）；df＝比较两个说法；a＝问原因、影响或办法。
+- c：题目要求两面都谈（比较利弊、discuss both views）写 true。t 是 de 或 df 时一定是 true。
+- th：1 到 2 个主题，只能从这里选：${Object.entries(TH_THEMES).map(([k, v]) => k + '＝' + v.n).join('，')}。
+- at：做法或说法，10 字左右。tg：影响谁。sc：题目里的限定。flip：和这个做法相反的情况，几个字；f、df、a 写空字符串。
+- part：t 是 a 时，第二问是办法就写“办法”，是好还是坏就写“好坏”；其他写空字符串。
+- r：两个最好写的理由，每个依次是 [大家想要的结果, 一句话观点, C 原来卡在哪, A 这个做法改变了什么, E 最后怎样]。t 是 f、df 时，第一项写“普遍事实”或“反例”，最后一项写“说明……”。t 是 a 时，第一项写原因的类别，C、A 讲原因，最后一项写办法或好坏。c 是 true 时，两个理由各讲一面。E 必须回应 C。
+- x：[反方最可能说的理由, 在同一点上的反驳]。c 是 true 或 t 是 a 时，写两个空字符串。
+- 全部用简单的中文，每句 30 字以内。`;
+function thOwn(g, en){
+  const S0 = v => typeof v === 'string' ? v.trim() : '', t = S0(g.t), r = (Array.isArray(g.r) ? g.r : []).filter(x => Array.isArray(x) && x.length >= 5 && x.slice(0, 5).every(S0)).map(x => x.slice(0, 5).map(S0)).slice(0, 2);
+  if(!TH_TYPES[t] || r.length < 2 || !S0(g.zh) || !S0(g.at)) throw new Error('AI 没有分析完整');
+  const th = (Array.isArray(g.th) ? g.th : []).filter(k => TH_THEMES[k]).slice(0, 2), x = Array.isArray(g.x) && S0(g.x[0]) && S0(g.x[1]) ? [S0(g.x[0]), S0(g.x[1])] : null;
+  return {id:'own' + Date.now(), t, c:(g.c === true || t[0] === 'd') && t !== 'a' ? 1 : 0, th:th.length ? th : ['soc'], en, zh:S0(g.zh), at:S0(g.at), tg:S0(g.tg), sc:S0(g.sc), flip:/e/.test(t) ? S0(g.flip) : '', part:t === 'a' ? (S0(g.part) === '好坏' ? '好坏' : '办法') : '', r, x};
+}
+
+/* ---------- 一道题，一步一屏 ---------- */
+function thPlan(box){
+  const q = thQ(T.cur); if(!q){ thPick(box); return; }
+  const r = T.runs[q.id] = T.runs[q.id] || newRun(q), st = STEPS(q); let i = Math.max(0, st.findIndex(s => s[0] === r.step)); thTick = Date.now();
+  box.innerHTML = `<div class="card"><div class="g-top"><div class="g-links left"><button data-list>‹ 换一道题</button></div><div class="g-links"><button data-again>重新做</button></div></div>
+    <div class="g-sent">${esc(q.en)}</div><div class="muted" style="margin-top:4px;">${esc(q.zh)}</div>
+    <div class="g-nav sub t-steps">${st.map((s, n) => `<button data-st="${s[0]}" class="${n === i ? 'on' : ''}">${n + 1} ${s[1]}</button>`).join('')}</div></div><div class="card" data-step="${st[i][0]}"></div>`;
+  const c = box.querySelector('[data-step]'), go = k => { r.step = k; active(r); thSave(); thPlan(box); box.scrollIntoView({block:'start'}); };
+  box.querySelector('[data-list]').onclick = () => { T.cur = ''; thSave(); thGo('plan', true); };
+  box.querySelector('[data-again]').onclick = () => { if(confirm('清空这道题写过的内容，重新做一遍？')){ T.runs[q.id] = newRun(q); thSave(); thPlan(box); } };
+  box.querySelectorAll('[data-st]').forEach(b => b.onclick = () => go(b.dataset.st));
+  requestAnimationFrame(() => { const n = box.querySelector('.t-steps'), on = n && n.querySelector('.on'); if(on) n.scrollLeft = Math.max(0, on.offsetLeft - 80); });
+  const about = TH_STEP[st[i][0]](c, q, r, () => thPlan(box));
+  if(st[i][0] !== 'plan'){ const n = h(`<button class="btn" data-next>下一步：${st[i+1][1]}</button>`); n.className = 'row g-act t-next'; n.firstChild.onclick = () => go(st[i+1][0]); c.appendChild(n); }
+  const a = thAsk(q, r, st[i][0], about); if(a) c.appendChild(a);
+}
+const head = (t, s) => `<div class="g-h">${t}</div><div class="muted">${s}</div>`;
+const refFold2 = (t, html) => `<details class="g-exp ref"><summary>${t}</summary><div style="padding-bottom:8px;">${html}</div></details>`;
+const noPick = (c, r) => { c.innerHTML = head('先选观点', '这一步要用到你选的两个理由。回到「找观点」选好，再来这里。'); return '还没有选观点'; };
+const refLine = (q, x) => { const L = LAST(q); return `<b>${esc(x[1])}</b><br>C ${esc(x[2])}<br>A ${esc(x[3])}<br>${L.k} ${esc(x[4])}`; };
+const reason = (q, r, i) => { const x = r.pick[i]; return `<div class="t-re"><span class="g-tag">理由 ${i+1}</span><span class="g-tag">${esc(x.n)}</span>${esc((r.v[`r${i}.txt`] || '').trim() || '还没写')}</div>`; };
+const TH_STEP = {
+  type(c, q, r, redraw){
+    c.innerHTML = head('1 这道题在问什么？', '先分题型。看有没有 only、best、impossible 这种下结论的词；再看题目里是一个做法，还是两个做法在比。') +
+      `<div class="t-types">${Object.entries(TH_TYPES).map(([k, x]) => `<button data-k="${k}" class="${r.type ? (k === q.t ? 'right' : k === r.type ? 'wrong' : '') : ''}"><b>${x.n}</b><small>${x.d}</small></button>`).join('')}</div><div data-o></div>`;
+    c.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { r.type = b.dataset.k; active(r); thSave(); redraw(); });
+    if(r.type){ const f = fam(q), ok = r.type === q.t, o = c.querySelector('[data-o]');
+      o.innerHTML = `<div class="g-box ${ok ? 'ok' : 'bad'}"><h4>${ok ? '对' : '是「' + TH_TYPES[q.t].n + '」'}</h4>${esc(TH_TYPES[q.t].d)}。${q.t === 'a' ? '题目问了两项，两段各答一项。' : q.c ? '题目要求两面都谈，所以两个主体段各写一面，开头仍然要选一边。' : '可以两段都支持自己的立场，再加一处让步拉回。'}</div><div class="g-lab" style="margin-top:16px;">把题目拆开。写几个字就行，写完点对照</div>`;
+      [['at', f === 'f' ? '说法是什么' : f === 'a' ? '现象是什么' : '做法是什么', '几个字'], ['tg', f === 'f' ? '说的是谁' : '影响谁', '哪些人'], ['sc', '题目限定了什么', '时间、地点、范围，或者很绝对的词']].forEach(x => o.appendChild(thField(r, ...x)));
+      const b = h('<button class="btn secondary">对照一下</button>'); b.className = 'row g-act'; o.appendChild(b); const ref = h(''); o.appendChild(ref);
+      const show = () => { ref.innerHTML = `<div class="g-box ref">${f === 'f' ? '说法' : f === 'a' ? '现象' : '做法'}：${esc(q.at)}<br>谁：${esc(q.tg)}<br>限定：<b>${esc(q.sc)}</b><br><span class="g-sm">每个理由都要落在限定里面。意思差不多就算对。</span></div>`; };
+      b.firstChild.onclick = () => { r.seen.ref = 1; thSave(); show(); }; if(r.seen.ref) show(); }
+    return '审题：判断题型，找出做法、影响谁、限定';
+  },
+  idea(c, q, r){
+    const f = fam(q), T1 = q.th.map(k => TH_THEMES[k]), names = f === 'f' ? (q.t === 'df' ? ['支持第一个说法的事实','支持第二个说法的事实'] : ['支持它的普遍事实','反例','另一个反例']) : f === 'a' ? TH_CAUSES.map(x => x[0]) : [];
+    const groups = names.length ? [['', names]] : T1.map(x => [x.n + '：' + x.core, x.r.map(z => z[0])]); groups.push(['', ['别的方向']]);
+    const intro = f === 'f' ? '先想支持它的普遍事实，再找反例。说法越绝对，一个反例越有用。' : f === 'a' ? '原因从四个方向找，选两个最好写的。' : q.t === 'de' ? '先问：这个领域里，大家想要什么结果？选两个，两种做法各写一个。' : `先问：这个领域里，大家想要什么结果？再看「${esc(q.at)}」让它更近还是更远。${q.c ? '选两个，一个写好处，一个写坏处。' : '选两个最好写的。'}`;
+    const draw = () => {
+      c.querySelector('[data-g]').innerHTML = groups.map(([n, l]) => `${n ? `<div class="g-lab">${esc(n)}</div>` : ''}<div class="g-opts"${n ? '' : ' style="margin-top:8px;"'}>${[...new Set(l)].map(x => `<button data-n="${esc(x)}" aria-pressed="${r.pick.some(p => p.n === x)}" class="${r.pick.some(p => p.n === x) ? 'right' : ''}">${esc(x)}</button>`).join('')}</div>`).join('');
+      c.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { const n = b.dataset.n, k = r.pick.findIndex(p => p.n === n), o = c.querySelector('[data-w]'); o.innerHTML = ''; active(r);
+        if(k > -1){ if((r.v[`r${k}.txt`] || '').trim() && !confirm('去掉这个方向？写过的理由也会删掉。')) return; r.pick.splice(k, 1); drop(r, k); }
+        else if(r.pick.length > 1){ o.innerHTML = '<div class="g-box tip">已经选了两个。想换的话，先点掉一个。</div>'; return; } else r.pick.push({n, d:q.c && r.pick.length ? 1 - r.pick[0].d : f === 'f' && /反例/.test(n) ? 1 : /第二/.test(n) ? 1 : 0});
+        thSave(); draw(); });
+      const w = c.querySelector('[data-r]'); w.innerHTML = '';
+      r.pick.forEach((x, i) => { const d = h(`<div class="g-top"><span><span class="g-tag">理由 ${i+1}</span><b>${esc(x.n)}</b></span>${f === 'a' || q.t === 'df' ? '' : `<div class="g-seg">${[0,1].map(z => `<button data-d="${z}" class="${x.d === z ? 'on' : ''}">${f === 'f' ? ['支持说法','反对说法'][z] : q.t === 'de' ? ['第一种','第二种'][z] : ['更近','更远'][z]}</button>`).join('')}</div>`}</div>`); d.className = 't-card';
+        d.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { x.d = +b.dataset.d; delete r.J[`r${i}.txt`]; thSave(); draw(); });
+        const z = f === 'e' && T1.flatMap(t => t.r).find(t => t[0] === x.n), cs = f === 'a' && TH_CAUSES.find(t => t[0] === x.n);
+        d.appendChild(thField(r, `r${i}.txt`, '一句话写出理由', f === 'a' ? (cs ? cs[1] : '为什么会这样？') : f === 'f' ? '很多人都见过的事实' : q.t === 'de' ? '这种做法为什么能带来这个结果？' : `${q.at}以后，为什么会${x.d ? '更远' : '更近'}？`));
+        if(z && q.t === 'e') d.insertAdjacentHTML('beforeend', `<div class="g-sm" style="margin-top:6px;">写作可以用：<b>${esc(z[x.d ? 2 : 1])}</b></div>`); w.appendChild(d); });
+      const warn = q.c && q.t !== 'df' && r.pick.length === 2 && r.pick[0].d === r.pick[1].d; c.querySelector('[data-w]').innerHTML = warn ? '<div class="g-box tip">这道题要两面都谈，现在两个理由在同一边。把其中一个换到另一边。</div>' : '';
+      if(q.t !== 'a' && r.pick.length) w.appendChild(thField(r, 'stance', '我的立场，一句话', q.c ? '开头要选一边，比如：总体来说好处更多' : f === 'f' ? '同意还是不同意？' : '应该，还是不应该？'));
+    };
+    c.innerHTML = head('2 找两个观点', intro) + '<div data-g></div><div data-w></div><div data-r></div>' + (f === 'f' ? refFold2('卡住了？看这个主题常见的事实和反例', T1.flatMap(t => t.f).map(x => `· ${esc(x[0])}<br><span class="g-sm">反例：${esc(x[1])}</span>`).join('<br>')) : ''); draw();
+    return '找两个观点';
+  },
+  sift(c, q, r){
+    if(!r.pick.length) return noPick(c, r);
+    const f = fam(q), test = q.flip ? `把「${q.at.length > 12 ? '题目里的做法' : q.at}」换成「${q.flip}」，这个理由还成立吗？` : f === 'a' ? '它说的是原因吗？还是只把现象换个说法重复了一遍？' : `它落到限定上了吗？限定：${q.sc}`;
+    c.innerHTML = head('3 这个理由回答题目了吗？', q.flip ? '换成相反的情况，理由就不成立了，说明它真的回答了题目。换了还成立，说明太笼统，要改。' : '理由没错，不等于回答了题目。') + '<div data-r></div>';
+    const w = c.querySelector('[data-r]'), keys = r.pick.map((x, i) => `r${i}.txt`);
+    r.pick.forEach((x, i) => { const d = h(''); d.className = 't-card'; d.appendChild(thField(r, keys[i], `理由 ${i+1}　${x.n}`, '一句话写出理由')); const t = h(`<div class="g-lab">${esc(test)}</div><div class="g-opts">${(q.flip ? ['还成立','不成立了'] : f === 'a' ? ['只是重复','是原因'] : ['没有','落到了']).map((n, z) => `<button data-z="${z}">${n}</button>`).join('')}</div><div data-o></div>`); d.appendChild(t);
+      const paintZ = () => { t.querySelectorAll('[data-z]').forEach(b => b.classList.toggle('on', x.z === +b.dataset.z)); t.querySelector('[data-o]').innerHTML = x.z === 0 ? `<div class="g-box tip">${q.flip ? `那它还没回答题目。想一想：「${esc(q.at)}」和「${esc(q.flip)}」，对这群人来说差在哪里？在上面改一改。` : f === 'a' ? '再往前问一步：是什么让他们变成这样的？在上面改一改。' : '把限定里的那个词写进理由，或者直接反驳它。在上面改一改。'}</div>` : ''; };
+      t.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { x.z = +b.dataset.z; active(r); thSave(); paintZ(); }); paintZ(); w.appendChild(d); });
+    c.appendChild(thCheck(q, r, () => keys, Object.fromEntries(keys.map((k, i) => [k, `理由${i+1}：${r.pick[i].n}，${dirName(q, r.pick[i].d)}`])), `- 理由直接回答题目，不只是说这个话题重要${q.flip ? `。把做法换成「${q.flip}」以后，理由就不成立了` : ''}。\n- 在限定里面，对象没有换。\n- 和标出的方向一致。\n- 两个理由讲的是两件不同的事；如果其实是同一件事，第二个不通过，并说清楚怎么重复了。\n- 这一步不要求写出推理过程和例子。`, ['只适用于题目里的做法，换成相反的情况就不成立', '没有超出限定', '两个理由讲的是两件不同的事']));
+    return '过筛：检查两个理由有没有真的回答题目';
+  },
+  chain(c, q, r){
+    if(!r.pick.length) return noPick(c, r);
+    const f = fam(q), L = LAST(q), keys = r.pick.flatMap((x, i) => ['C','A','E'].map(k => `r${i}.${k}`)), names = {};
+    c.innerHTML = head('4 把理由讲通', f === 'f' ? '三句话各有任务：什么人 → 做了什么 → 说明什么。最后一句回到观点。' : f === 'a' ? `C 和 A 讲清楚原因，最后一格写${L.k === '办法' ? '办法，要对上这个原因' : '好坏'}。` : '三句话各有任务：原来卡在哪 → 改变了什么 → 最后怎样。最后一句要回应第一句的问题。') + '<div data-r></div>';
+    const w = c.querySelector('[data-r]');
+    r.pick.forEach((x, i) => { const d = h(reason(q, r, i)); d.className = 't-card'; LINKS(q, x).forEach(([k, n, p]) => { names[`r${i}.${k}`] = `理由${i+1} ${n}`; d.appendChild(thField(r, `r${i}.${k}`, n, p)); }); w.appendChild(d); });
+    const rule = f === 'f' ? '- C 写一群人的特点或处境，不是介绍概念。\n- A 写他们具体做了什么。\n- 代号以 .E 结尾的格子是 F：换个说法回到这个理由，或者升华一层，不能加新观点。' : f === 'a' ? `- C 和 A 连起来，能解释题目里的现象为什么发生。\n- 代号以 .E 结尾的格子写${L.k === '办法' ? '谁来做、做什么，而且能解决这一条原因' : '对谁好或者对谁坏，并说出原因'}。` : '- C 写这群人现在的问题或特点，不是介绍背景。\n- A 写题目里的做法带来的具体变化。\n- E 必须回应 C 提到的同一个问题，写出具体结果；不能换话题，也不能只把观点再说一遍。\n- 写坏处时，C 是容易受影响的特点，A 是问题怎么变大，E 是不想要的结果。';
+    c.appendChild(thCheck(q, r, () => keys, names, rule, ['C 写了具体的人和问题', 'A 写了具体的变化', f === 'e' ? 'E 回应了 C 里的问题' : '最后一句对得上前面']));
+    c.insertAdjacentHTML('beforeend', refFold2('写完再看：参考的两条推理链', q.r.map(x => refLine(q, x)).join('<br><br>') + '<br><span class="g-sm">这只是其中两种，和你的不同也没关系。</span>'));
+    return '推理链：' + (f === 'f' ? 'C 处境，A 做了什么，F 说明什么' : 'C 原来的问题，A 改变，' + L.k + ' ' + L.n);
+  },
+  ex(c, q, r){
+    if(!r.pick.length) return noPick(c, r);
+    c.innerHTML = head('5 给理由配一个例子', '要让很多人都有同感。写清楚三样：谁、遇到什么、结果怎样。至少给一个理由配例子。') + `<div class="t-card"><b>故事</b>：讲一个人。<span class="g-sm">一个父亲下班后还做兼职，供孩子上了大学。</span><br><b>分类</b>：把关键词拆成两类，各说一个。<span class="g-sm">选择多：工作上有很多公司，生活上有很多餐馆和公园。</span></div><div data-r></div>`;
+    const w = c.querySelector('[data-r]'), names = {}, keys = r.pick.map((x, i) => { names[`r${i}.ex`] = `理由${i+1}的例子`; return `r${i}.ex`; });
+    r.pick.forEach((x, i) => { const d = h(reason(q, r, i)); d.className = 't-card'; d.appendChild(thField(r, keys[i], '例子', '自己或身边人的经历也可以')); w.appendChild(d); });
+    c.appendChild(thCheck(q, r, () => keys, names, '- 有具体的人或具体的情况，不是把理由再说一遍。\n- 能看出结果，而且结果支持这个理由。\n- 普遍：很多人有类似经历，不是只有少数家庭才会遇到。\n- 故事和分类举例都可以，自己的经历也可以。', ['有具体的人或情况', '看得出结果', '很多人都有类似经历']));
+    return '例子：谁、遇到什么、结果怎样，要普遍';
+  },
+  con(c, q, r){
+    c.innerHTML = head('6 承认反方，再拉回来', '反驳要打在同一点上。对方谈钱，你就谈钱；对方谈健康，你就谈健康。') + '<div data-r></div>';
+    const w = c.querySelector('[data-r]'); w.appendChild(thField(r, 'ca', '反方最可能说什么？', '用对方的口气写一个理由')); w.appendChild(thField(r, 'cb', '我怎么在同一点上反驳？', '不过……因为……'));
+    c.appendChild(thCheck(q, r, () => ['ca','cb'], {ca:'反方的理由', cb:'我的反驳'}, '- ca 是真的反对他立场的理由，不是换个角度支持自己。\n- cb 和 ca 谈的是同一件事，没有换话题，并且说得通。', ['第一句真的站在对方那边', '反驳谈的是同一件事']));
+    if(q.x) c.insertAdjacentHTML('beforeend', refFold2('写完再看：参考', `反方：${esc(q.x[0])}<br>反驳：${esc(q.x[1])}`)); return '让步拉回：反方理由，以及在同一点上的反驳';
+  },
+  plan(c, q, r){
+    const v = k => (r.v[k] || '').trim(), L = LAST(q), a = q.t === 'a', todo = [], need = (k, n) => { const j = verdict(r, k); if(!v(k)) todo.push(n + '没写'); else if(j && j.fresh && !j.ok) todo.push(n + '还没讲通'); };
+    if(r.pick.length < 2) todo.push('只选了 ' + r.pick.length + ' 个理由');
+    r.pick.forEach((x, i) => { [['txt','观点'],['C','C'],['A','A'],['E',L.k]].forEach(([k, n]) => need(`r${i}.${k}`, `理由 ${i+1} 的 ${n} `)); });
+    if(!a) need('stance', '立场'); if(!q.c && !a){ need('ca', '反方'); need('cb', '反驳'); } if(r.pick.length && !r.pick.some((x, i) => v(`r${i}.ex`))) todo.push('还没有例子');
+    /* 分析类：原因一段，办法一段 */
+    const P = a ? [['主体段 1：原因', r.pick.map((x, i) => [v(`r${i}.txt`), v(`r${i}.C`), v(`r${i}.A`), v(`r${i}.ex`)].filter(Boolean).join('。'))], ['主体段 2：' + (L.k === '办法' ? '办法' : '好还是坏'), r.pick.map((x, i) => v(`r${i}.E`))]]
+      : r.pick.map((x, i) => ['主体段 ' + (i + 1), [v(`r${i}.txt`), v(`r${i}.C`) && 'C ' + v(`r${i}.C`), v(`r${i}.A`) && 'A ' + v(`r${i}.A`), v(`r${i}.E`) && L.k + ' ' + v(`r${i}.E`), v(`r${i}.ex`) && '例子 ' + v(`r${i}.ex`)].concat(i === r.pick.length - 1 && v('ca') && v('cb') && !q.c ? ['让步 有人会说：' + v('ca'), '拉回 ' + v('cb')] : [])]);
+    const paras = [['开头', [a ? '说清现象，再说这篇会讲原因和' + (L.k === '办法' ? '办法' : '好坏') : '大家在争论：' + q.zh, v('stance')]], ...P, ['结尾', [a ? '总结原因，点出最重要的' + (L.k === '办法' ? '办法' : '判断') : '换个说法重复立场，不加新观点']]].map(([n, l]) => [n, l.filter(Boolean)]);
+    const min = Math.max(1, Math.round(r.ms / 60000));
+    c.innerHTML = head(`${STEPS(q).length} 你的提纲`, `大约用了 ${min} 分钟。${min > 10 ? '先求讲通，熟了再求快。' : '考试时留 5 分钟左右列提纲。'}`) + (todo.length ? `<div class="g-box tip"><h4>还可以补</h4>${todo.map(x => '· ' + esc(x)).join('<br>')}</div>` : '<div class="g-box ok"><h4>每一步都写了</h4>可以照着它写作文了。</div>') +
+      paras.map(([n, l]) => `<div class="t-card"><b>${n}</b>${l.map(x => `<div class="t-line">${esc(x)}</div>`).join('') || '<div class="g-sm">还没写</div>'}</div>`).join('') +
+      `<div class="row g-act"><button class="btn" data-copy>复制提纲</button><button class="btn secondary" data-en>给我关键英文</button></div><div data-o></div>` +
+      refFold2('对照参考提纲', q.r.map((x, i) => `理由 ${i+1}（${esc(x[0])}）<br>${refLine(q, x)}`).join('<br><br>') + (q.x ? `<br><br>让步：${esc(q.x[0])}<br>拉回：${esc(q.x[1])}` : '') + '<br><span class="g-sm">和你的不同也没关系，看它每一句是怎么接上的。</span>');
+    if(!todo.length && !T.done.includes(q.id)){ T.done.push(q.id); thSave(); }
+    const o = c.querySelector('[data-o]'), key = JSON.stringify([r.v, r.pick.length]), text = paras.map(([n, l]) => n + '\n' + l.map(x => '- ' + x).join('\n')).join('\n\n');
+    const show = () => { const p = r.phr; o.innerHTML = p ? `<div class="g-box ref"><b>写这篇会用到的英文</b>${p.l.map(x => `<div class="t-line">${esc(x[0])}<br><b>${esc(x[1])}</b></div>`).join('')}${p.key !== key ? '<div class="g-sm">提纲后来改过，可以再点一次更新。</div>' : ''}</div>` : ''; }; show();
+    c.querySelector('[data-copy]').onclick = e => copy(q.en + '\n\n' + text + (r.phr ? '\n\n关键英文\n' + r.phr.l.map(x => '- ' + x[0] + '：' + x[1]).join('\n') : ''), e.currentTarget);
+    c.querySelector('[data-en]').onclick = async e => { const b = e.currentTarget; if(!hasKey()){ o.innerHTML = '<div class="g-box tip">这里要用 AI，先在右上角填 API Key。</div>'; return; } if(!r.pick.length) return; b.disabled = true; b.textContent = '正在找…';
+      try{ const g = await ask(`你是雅思写作老师。根据学习者的提纲，给他写作时需要的关键英文搭配。只给短语，不写完整句子，每个 2 到 7 个词，完全正确，雅思 6.5 到 7 分的考生写得出来，不用生僻词。对应他提纲里的意思，按段落顺序，6 到 9 个。只输出 JSON：{"p":[["中文意思","英文短语"]]}`, `题目：${q.en}\n提纲：\n${text}`, 1200);
+        const l = okPairs(g.p).map(x => [String(x[0]), String(x[1])]).slice(0, 9); if(!l.length) throw new Error('AI 返回的内容读不出来'); r.phr = {key, l}; thSave(); show(); }
+      catch(x){ o.innerHTML = `<div class="g-box tip">${esc(why(String(x.message || x)))}，再点一次。</div>`; } b.disabled = false; b.textContent = '给我关键英文'; };
+    return '看完整提纲';
+  }
+};
+/* 去掉第 k 个理由，后面的往前移 */
+function drop(r, k){ [r.v, r.J, r.seen].forEach(o => { Object.keys(o).filter(z => z.startsWith(`r${k}.`)).forEach(z => delete o[z]); if(k === 0) Object.keys(o).filter(z => z.startsWith('r1.')).forEach(z => { o['r0.' + z.slice(3)] = o[z]; delete o[z]; }); }); }
+
+/* ---------- 两个小练习 ---------- */
+function thDrill(box, key, list, view){
+  const D = T.dr[key] = T.dr[key] || {i:0, pick:-1, ok:0, log:[]}, end = D.i >= list.length;
+  if(end){ box.innerHTML = `<div class="card">${head('这一组做完了', `${list.length} 题里第一次就选对 ${D.ok} 题。`)}<div class="row g-act"><button class="btn" data-a>再做一遍</button><button class="btn secondary" data-b>去列提纲</button></div></div>`; box.querySelector('[data-a]').onclick = () => { T.dr[key] = null; thSave(); thDrill(box, key, list, view); }; box.querySelector('[data-b]').onclick = () => thGo('plan'); return; }
+  const x = list[D.i], V = view(x); box.innerHTML = `<div class="card"><span class="g-tag">${D.i + 1} / ${list.length}</span>${V.top}<div class="${V.wide ? 't-types' : 'g-opts'}" style="margin-top:12px;">${V.opts.map((o, i) => `<button data-i="${i}" class="${D.pick < 0 ? '' : i === V.ans ? 'right' : i === D.pick ? 'wrong' : ''}"${D.pick < 0 ? '' : ' disabled'}>${esc(o)}</button>`).join('')}</div><div data-o></div></div>`;
+  const o = box.querySelector('[data-o]');
+  if(D.pick < 0) box.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { D.pick = +b.dataset.i; if(D.pick === V.ans) D.ok++; D.log = []; thSave(); thDrill(box, key, list, view); });
+  else { o.innerHTML = `<div class="g-box ${D.pick === V.ans ? 'ok' : 'bad'}"><h4>${D.pick === V.ans ? '对' : '再看一下'}</h4>${V.why}</div><div class="row g-act"><button class="btn" data-nx>下一题</button></div>`; o.querySelector('[data-nx]').onclick = () => { D.i++; D.pick = -1; D.log = []; thSave(); thDrill(box, key, list, view); };
+    if(hasKey()){ const fake = {en:V.q, zh:V.q, t:'e', at:'', tg:'', sc:''}, a = thAsk(fake, {pick:[], v:{}, log:{[key]:D.log}}, key, `小练习。${V.about} 他选了：${V.opts[D.pick]}。正确答案：${V.opts[V.ans]}。讲解：${V.why.replace(/<[^>]+>/g, ' ')}`); a.querySelector('[data-r]').remove(); o.appendChild(a); } }
+}
+const thPages = {
+  plan:thPlan,
+  sift:b => thDrill(b, 'sift', TH_SIFT, x => ({q:x.q, wide:1, top:`<div class="g-zh">${esc(x.q)}</div><div class="muted">三个理由都没错，但只有一个真的回答了题目。选出来。</div>`, opts:x.o.map(o => o[0]), ans:x.o.findIndex(o => o[1]), why:x.o.map(o => `<div class="t-line"><b>${o[1] ? '✓' : '✗'} ${esc(o[0])}</b><br>${esc(o[2])}</div>`).join(''), about:'从三个理由里选出真正回答题目的一个：' + x.q})),
+  brk:b => thDrill(b, 'brk', TH_BREAK, x => ({q:x.i, top:`<div class="g-zh">${esc(x.i)}</div><div class="muted">下面三句在解释这个观点。哪一句断了？也可能都接得上。</div><div class="t-card">${['C','A','E'].map(k => `<div class="t-line"><span class="g-tag">${k}</span>${esc(x[k])}</div>`).join('')}</div>`, opts:['C 断了','A 断了','E 断了','没有断'], ans:['C','A','E','ok'].indexOf(x.b), why:esc(x.w), about:`找出推理链断在哪一步。观点：${x.i} C：${x.C} A：${x.A} E：${x.E}`})),
+  want:b => { b.innerHTML = `<div class="card">${head('大家想要什么结果？', '拿到题目，先找到主题，再看题目里的做法让哪个结果更近，哪个更远。更近就是好处，更远就是坏处。')}${Object.values(TH_THEMES).map(t => `<details class="g-grp"><summary>${t.n}</summary><div class="muted">${esc(t.core)}</div>${t.r.map(x => `<div class="t-line"><b>${esc(x[0])}</b><br><span class="t-ok">更近</span>${esc(x[1])}<br><span class="t-no">更远</span>${esc(x[2])}</div>`).join('')}<div class="g-lab">普遍事实和反例（对错类用）</div>${t.f.map(x => `<div class="t-line">${esc(x[0])}<br><span class="g-sm">反例：${esc(x[1])}</span></div>`).join('')}</details>`).join('')}</div>`; }
+};
+let thOpen = false;
+function thGo(p, top){
+  if(!thPages[p]) p = 'plan'; T.page = p; thSave(); thRoot.querySelectorAll('[data-p]').forEach(b => { const on = b.dataset.p === p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const d = document.createElement('div'); d.style.scrollMarginTop = '60px'; thHold.replaceChildren(d); thPages[p](d); if(top) window.scrollTo(0, 0);
+}
+thRoot.querySelectorAll('[data-p]').forEach(b => b.onclick = () => thGo(b.dataset.p));
+let thAt = 0;
+document.querySelector('#tabsBar').addEventListener('click', e => { if(e.target.closest('.tab-btn') && thRoot.classList.contains('active')) thAt = window.scrollY; }, true);
+document.querySelector('.tab-btn[data-tab="think"]').addEventListener('click', () => { const f = thLoad(); if(!thOpen || (f.ts || 0) > (T.ts || 0)){ T = f; thOpen = true; thGo(T.page); } else window.scrollTo(0, thAt); });
+window.addEventListener('pagehide', () => { if(thTm) thSave(); });
+/* 换设备时跟语法进度一起带走 */
+const thMerge = o => { if(!o) return; T = thLoad(); const ids = new Set(T.own.map(q => q.id)); (o.own || []).forEach(q => { if(q && TH_TYPES[q.t] && !ids.has(q.id)) T.own.push(q); }); Object.entries(o.runs || {}).forEach(([k, r]) => { if(!T.runs[k] || (r.ms || 0) > (T.runs[k].ms || 0)) T.runs[k] = r; }); T.done = [...new Set(T.done.concat(o.done || []))]; if(!T.cur) T.cur = o.cur || ''; thSave(); thOpen = false; };
 })();
 </script>
 </body>
