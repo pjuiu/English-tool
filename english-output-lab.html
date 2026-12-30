@@ -200,19 +200,23 @@
   :is(#panel-gram,#panel-think) .g-phead{display:flex;align-items:center;gap:6px;} :is(#panel-gram,#panel-think) .g-phead b{flex:1;text-align:center;font-size:15px;}
   :is(#panel-gram,#panel-think) .g-phead button{min-width:48px;min-height:44px;border:1px solid #c8c2b8;border-radius:8px;background:#fff;color:#4a4540;font-size:22px;line-height:1;font-family:inherit;cursor:pointer;} :is(#panel-gram,#panel-think) .g-phead button:disabled{opacity:.35;}
   :is(#panel-gram,#panel-think) .g-phead .g-x{font-size:14px;border:0;color:#756e65;}
-  :is(#panel-gram,#panel-think) .g-pbody{padding-top:12px;font-size:15px;line-height:1.7;overflow-wrap:anywhere;} :is(#panel-gram,#panel-think) .g-pbody textarea{min-height:84px;}
+  :is(#panel-gram,#panel-think) .g-pbody{padding:12px 2px 2px;font-size:15px;line-height:1.7;overflow-wrap:anywhere;} :is(#panel-gram,#panel-think) .g-pbody textarea{min-height:84px;}
+  :is(#panel-gram,#panel-think) .g-edit{flex:none;padding:8px 0 10px;border-bottom:1px solid #d8d2c8;} :is(#panel-gram,#panel-think) .g-edit textarea{min-height:76px;display:block;} :is(#panel-gram,#panel-think) .g-elab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;} :is(#panel-gram,#panel-think) .g-elab .g-lab{margin:0;} :is(#panel-gram,#panel-think) .g-pbody>.g-elab{margin-top:-10px;} :is(#panel-gram,#panel-think) .g-elab .g-links{margin-right:-10px;}
+  :is(#panel-gram,#panel-think) .g-ph[role=button]{cursor:pointer;min-height:44px;margin:-10px -12px;padding:10px 12px;} :is(#panel-gram,#panel-think) .g-ph[role=button]>div{flex:1;} :is(#panel-gram,#panel-think) .g-ph[role=button]:focus-visible{outline:2px solid #6f856f;border-radius:10px;}
+  :is(#panel-gram,#panel-think) .g-arr{flex:none;width:9px;height:9px;margin:7px 4px 0;border:solid #756e65;border-width:0 2px 2px 0;transform:rotate(-135deg) translate(-3px,-3px);} :is(#panel-gram,#panel-think) .shut .g-arr{transform:rotate(45deg);} :is(#panel-gram,#panel-think) .g-cb{padding-top:8px;} :is(#panel-gram,#panel-think) .shut .g-cb{display:none;}
   :is(#panel-gram,#panel-think) .g-pfoot{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;} :is(#panel-gram,#panel-think) .g-pfoot .btn{flex:1 1 auto;}
   :is(#panel-gram,#panel-think) .g-big{font-size:17px;margin-top:8px;} :is(#panel-gram,#panel-think) .g-big s{color:#9c5148;} :is(#panel-gram,#panel-think) .g-big b{color:#4e6350;}
   @media (min-width:720px){
     :is(#panel-gram,#panel-think) .g-view{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start;}
-    :is(#panel-gram,#panel-think) .g-panel{position:sticky;top:62px;max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px);display:flex;flex-direction:column;}
+    :is(#panel-gram,#panel-think) .g-panel{position:sticky;top:62px;max-height:calc(100vh - 78px);max-height:calc(min(100dvh,var(--vh,100dvh)) - 78px);display:flex;flex-direction:column;}
     :is(#panel-gram,#panel-think) .g-pbody{overflow-y:auto;min-height:0;overscroll-behavior:contain;} :is(#panel-gram,#panel-think) .g-x,:is(#panel-gram,#panel-think) .g-start{display:none;}
   }
   @media (max-width:719px){
     :is(#panel-gram,#panel-think) .g-panel{display:none;} 
-    :is(#panel-gram,#panel-think) .g-panel.open{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:60;margin:0;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:10px 14px calc(12px + env(safe-area-inset-bottom));max-height:calc(var(--vh,100vh) * .62);box-shadow:0 -6px 24px rgba(74,69,64,.18);}
+    :is(#panel-gram,#panel-think) .g-panel.open{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:var(--kb,0px);z-index:60;margin:0;border-radius:16px 16px 0 0;border-width:1px 0 0;padding:10px 14px calc(12px + env(safe-area-inset-bottom));max-height:calc(var(--vh,100vh) * .72);box-shadow:0 -6px 24px rgba(74,69,64,.18);}
     :is(#panel-gram,#panel-think) .g-panel.open .g-pbody{overflow-y:auto;min-height:0;overscroll-behavior:contain;}
-    :is(#panel-gram,#panel-think) .g-view:has(.g-panel.open){padding-bottom:62vh;}
+    :is(#panel-gram,#panel-think) .g-view:has(.g-panel.open){padding-bottom:72vh;}
+    :is(#panel-gram,#panel-think) .g-panel.kb{max-height:calc(var(--vh,100vh) * .8)!important;} :is(#panel-gram,#panel-think) .g-panel.kb .g-phead,:is(#panel-gram,#panel-think) .g-panel.kb .g-edit .g-elab{display:none;} :is(#panel-gram,#panel-think) .g-panel.kb #gSent{max-height:92px;min-height:60px;}
   }
   :is(#panel-gram,#panel-think) .g-done.wait{background:#e4e9ee;border-bottom:2px dashed #7d93a5;} :is(#panel-gram,#panel-think) .g-done.bad{background:#f2dfdb;border-bottom-color:#a35a50;}
   :is(#panel-gram,#panel-think) .g-done.wait.cur{background:#cfdae3;box-shadow:0 0 0 2px #7d93a5;} :is(#panel-gram,#panel-think) .g-done.bad.cur{background:#ebc9c3;box-shadow:0 0 0 2px #a35a50;}
@@ -3052,7 +3056,7 @@ function viewer(res, run, acts){
   const U = run.units, L = run.iss, orig = u => run.text.slice(u.a, u.b), edited = u => u.cur !== orig(u);
   U.forEach(u => { if(!u.pass){ if(u.st === 'ok') u.okText = u.cur; u.pass = []; u.errs = []; delete u.st; } u.busy = false; });
   const compose = () => { let out = '', p = 0; U.forEach(u => { out += run.text.slice(p, u.a) + u.cur; p = u.b; }); return out + run.text.slice(p); };
-  let k = Math.min(run.k || 0, Math.max(0, L.length - 1)), open = false, leaveCur = null, shown = null, redraw = () => {};
+  let k = Math.min(run.k || 0, Math.max(0, L.length - 1)), open = false, leaveCur = null, shown = null, redraw = () => {}; const openC = new Set(); let refit = () => {};   /* 展开着的卡，只有自己点才收起 */
   const unitOf = x => { const p = x.at > -1 ? x.at : (x.pos || 0) - 1; let i = U.findIndex(u => p >= u.a && p < u.b); return U[i < 0 ? Math.max(0, U.findIndex(u => p < u.b)) : i]; };
   const itemsOf = u => L.filter(x => unitOf(x) === u), groups = () => U.filter(u => L.some(x => unitOf(x) === u));
   /* 这一句的定稿，以及每个原句在定稿里的起点 */
@@ -3117,7 +3121,7 @@ function viewer(res, run, acts){
     foot.innerHTML = formatNote(compose()) + (L.length ? `<div class="row g-act"><button class="btn g-start" data-start>一句一句改</button><button class="btn small secondary" data-reveal>${run.all ? '先藏起答案' : '直接显示全部答案'}</button><button class="btn small secondary" data-copy>复制成语法清单的表格行</button></div>` : '');
     const q = s => foot.querySelector(s); if(!L.length) return;
     q('[data-start]').onclick = () => show(k, true);
-    q('[data-reveal]').onclick = () => { run.all = !run.all; save(); drawFrame(); shown = null; show(k); };
+    q('[data-reveal]').onclick = () => { run.all = !run.all; openC.clear(); if(run.all) L.forEach(x => openC.add(x)); save(); drawFrame(); shown = null; show(k); };
     q('[data-copy]').onclick = e => copy(L.map(x => [GRAM_TYPES.includes(x.type) ? (GRAM_TYPES.indexOf(x.type) + 1) + ' ' + x.type : x.type, '', x.quote, x.fix, x.where, x.why, x.how, okPairs(x.same).map(p => p.join(' → ')).join('；'), x.check].map(s => String(s||'').replace(/[\t\n]/g,' ')).join('\t')).join('\n'), e.currentTarget);
   }
   const refresh = u => { save(); drawText(); drawFrame(); if(shown === u) redraw(); };
@@ -3131,10 +3135,14 @@ function viewer(res, run, acts){
   }
   function show(i, tap){
     if(!L.length){ panel.classList.remove('open'); panel.innerHTML = '<div class="g-h">这一篇没有要改的</div><p class="muted">可以换一篇，或者去做今日练习。</p>'; return; }
-    k = Math.min(Math.max(i, 0), L.length - 1); if(tap) open = true; run.k = k; save();
+    k = Math.min(Math.max(i, 0), L.length - 1); if(tap) open = true; run.k = k; openC.add(L[k]); save();
     const u = unitOf(L[k]);
     if(shown !== u){ if(leaveCur){ const f = leaveCur; leaveCur = null; f(); } shown = u; build(u); }   /* 换句子时，先把手上这句存好并检查 */
-    panel.classList.toggle('open', open); paintCur(); focusCard(); if(open) requestAnimationFrame(reveal);
+    panel.classList.toggle('open', open); refit(); paintCur(); paintFold(); focusCard(); if(open) requestAnimationFrame(reveal);
+  }
+  function paintFold(){
+    const cs = [...panel.querySelectorAll('[data-card]')]; cs.forEach(c => { const on = openC.has(L[+c.dataset.card]); c.classList.toggle('shut', !on); c.querySelector('.g-ph').setAttribute('aria-expanded', on); });
+    const f = panel.querySelector('[data-fold]'); if(f) f.textContent = cs.some(c => !c.classList.contains('shut')) ? '全部收起' : '全部展开';
   }
   function focusCard(){
     panel.querySelectorAll('[data-card]').forEach(c => c.classList.toggle('on', +c.dataset.card === k));
@@ -3146,24 +3154,27 @@ function viewer(res, run, acts){
     const G = groups(), gi = G.indexOf(u), ui = U.indexOf(u), lastOne = gi === G.length - 1, its = itemsOf(u), openA = new Set(run.all ? its : []), openE = new Set();
     const first = g => L.findIndex(x => unitOf(x) === g);
     panel.innerHTML = `<div class="g-phead"><button data-prev aria-label="上一句" ${gi ? '' : 'disabled'}>‹</button><b>第 ${gi+1} / ${G.length} 句 · ${its.length} 处</b><button data-next aria-label="下一句" ${lastOne ? 'disabled' : ''}>›</button><button data-x class="g-x" aria-label="收起">收起</button></div>
-      <div class="g-pbody"><label class="g-lab" for="gSent" style="margin-top:0;">在这里改，${its.length > 1 ? `${its.length} 处可以一起改完` : '改完再检查'}</label><textarea id="gSent" spellcheck="false" autocorrect="off">${esc(u.cur)}</textarea>
-        <div class="g-links left"><button data-undo>恢复原句</button>${ui > 0 && its.some(x => ['一句一个谓语','句子写法'].includes(x.type)) ? '<button data-join>和上一句一起改</button>' : ''}</div>
+      <div class="g-edit"><div class="g-elab"><label class="g-lab" for="gSent">在这里改${its.length > 1 ? `，${its.length} 处可以一起改完` : ''}</label><div class="g-links">${ui > 0 && its.some(x => ['一句一个谓语','句子写法'].includes(x.type)) ? '<button data-join>和上一句一起改</button>' : ''}<button data-undo>恢复原句</button></div></div><textarea id="gSent" spellcheck="false" autocorrect="off">${esc(u.cur)}</textarea></div>
+      <div class="g-pbody">${its.length > 1 ? '<div class="g-elab"><span class="g-sm">点标题可以收起或展开</span><div class="g-links"><button data-fold>全部收起</button></div></div>' : ''}
         <div data-cards></div><div data-res></div><div data-whole></div></div>
       <div class="g-pfoot"><button class="btn small secondary" data-chk>检查这句</button><button class="btn small secondary" data-see>看整句答案</button><button class="btn small" data-go>${lastOne ? '完成' : '下一句'}</button></div>`;
     const P = q => panel.querySelector(q), st = P('#gSent'), un = P('[data-undo]'), jn = P('[data-join]'); let t, sig = '';
-    const fit = () => { st.style.height = 'auto'; st.style.height = Math.min(st.scrollHeight + 4, 220) + 'px'; };
+    const fit = () => { st.style.height = 'auto'; st.style.height = Math.min(st.scrollHeight + 4, wide() ? 200 : 130) + 'px'; };
+    if(P('[data-fold]')) P('[data-fold]').onclick = () => { const any = its.some(x => openC.has(x)); its.forEach(x => any ? openC.delete(x) : openC.add(x)); paintFold(); };
     const put = () => { clearTimeout(t); const v = tidy(st.value).replace(/\s*\n\s*/g, ' ').trim(); if(v === u.cur) return; u.cur = v; u.fail = false; run.fix = compose(); refresh(u); };
-    st.addEventListener('input', () => { fit(); clearTimeout(t); t = setTimeout(put, 400); }); st.addEventListener('blur', () => { clearTimeout(t); t = setTimeout(put, 300); }); fit();
+    st.addEventListener('input', () => { fit(); clearTimeout(t); t = setTimeout(put, 400); }); st.addEventListener('blur', () => { clearTimeout(t); t = setTimeout(put, 300); }); fit(); refit = fit;
     un.onclick = () => { st.value = orig(u); put(); fit(); };
     if(jn) jn.onclick = () => { put(); leaveCur = null; const p = U[ui-1]; U.splice(ui-1, 2, {a:p.a, b:u.b, cur:p.cur + run.text.slice(p.b, u.a) + u.cur, pass:p.pass.concat(u.pass), errs:p.errs.concat(u.errs)}); run.fix = compose(); shown = null; drawText(); drawFrame(); show(k); panel.querySelector('#gSent').focus(); };
 
     /* 每一处一张小卡：状态随着修改实时变，没改的不会消失 */
     const card = (x, s) => {
       const i = L.indexOf(x), T = s.st.get(x), e = T === 'bad' ? s.er.get(x) : null, has = !!(x.fix || x.why), eg = x.eg ? [x.eg] : okPairs(x.same), on = openA.has(x);
-      const d = h(`<div class="g-ph"><span class="g-stt ${T}">${T === 'ok' ? '✓' : i + 1}</span><div><span class="g-q">${esc(x.quote)}</span>${T === 'ok' && x.fix ? ` → <b>${esc(x.fix)}</b>` : ''}<small>${T === 'ok' ? '改对了' : T === 'wait' ? '改了，待检查' : T === 'bad' ? '还不对' : esc(x.type) + (x.opt ? '，建议，不算错' : '')}</small></div></div>
-        ${T === 'ok' || T === 'wait' ? '' : e ? `<div class="g-box bad"><s>${esc(e.quote)}</s>${esc(e.where || '')}${e.why ? `<br>${esc(e.why)}` : ''}</div>` : `<div class="g-hint">${esc(x.hint)}</div>`}
-        <div class="g-links left">${on ? '' : '<button data-a>看答案</button>'}${!on && !openE.has(x) && T === 'todo' && (x.rule || eg.length) ? '<button data-e>看例子</button>' : ''}</div><div data-eg></div><div data-ab></div>`);
+      const d = h(`<div class="g-ph" role="button" tabindex="0"><span class="g-stt ${T}">${T === 'ok' ? '✓' : i + 1}</span><div><span class="g-q">${esc(x.quote)}</span>${T === 'ok' && x.fix ? ` → <b>${esc(x.fix)}</b>` : ''}<small>${T === 'ok' ? '改对了' : T === 'wait' ? '改了，待检查' : T === 'bad' ? '还不对' : esc(x.type) + (x.opt ? '，建议，不算错' : '')}</small></div><i class="g-arr" aria-hidden="true"></i></div>
+        <div class="g-cb">${T === 'ok' || T === 'wait' ? '' : e ? `<div class="g-box bad"><s>${esc(e.quote)}</s>${esc(e.where || '')}${e.why ? `<br>${esc(e.why)}` : ''}</div>` : `<div class="g-hint">${esc(x.hint)}</div>`}
+        <div class="g-links left">${on ? '' : '<button data-a>看答案</button>'}${!on && !openE.has(x) && T === 'todo' && (x.rule || eg.length) ? '<button data-e>看例子</button>' : ''}</div><div data-eg></div><div data-ab></div></div>`);
       d.className = 'g-card ' + T; d.dataset.card = i;
+      const ph = d.querySelector('.g-ph'), flip = () => { openC.has(x) ? openC.delete(x) : openC.add(x); k = i; run.k = k; save(); paintCur(); panel.querySelectorAll('[data-card]').forEach(c => c.classList.toggle('on', +c.dataset.card === k)); paintFold(); };
+      ph.onclick = flip; ph.onkeydown = z => { if(z.key === 'Enter' || z.key === ' '){ z.preventDefault(); flip(); } };
       const D = q => d.querySelector(q);
       if(D('[data-a]')) D('[data-a]').onclick = () => { openA.add(x); sig = ''; redraw(); };
 const ctx = {prompt:'雅思作文或口语稿里的一句：' + orig(u), ruleName:x.type, tip:x.rule || x.check || ''}, qlog = x.qa || (x.qa = []);
@@ -3187,16 +3198,16 @@ const ctx = {prompt:'雅思作文或口语稿里的一句：' + orig(u), ruleNam
       const s = state(u), o = P('[data-res]'), must = s.its.filter(x => !x.opt && s.st.get(x) === 'todo').length, opt = s.its.filter(x => x.opt && s.st.get(x) === 'todo').length, bad = s.its.filter(x => s.st.get(x) === 'bad').length + s.extra.length;
       un.style.visibility = edited(u) ? 'visible' : 'hidden';
       const now = JSON.stringify([s.its.map(x => [s.st.get(x), openA.has(x), openE.has(x), s.er.has(x) && s.er.get(x).key]), s.done, s.extra.map(z => z.key), must, u.busy, u.fail, edited(u), s.pend.length > 0]); if(now === sig) return; sig = now;
-      P('[data-cards]').replaceChildren(...s.its.map(x => card(x, s)));
+      P('[data-cards]').replaceChildren(...s.its.map(x => card(x, s))); paintFold();
       o.innerHTML = s.extra.map(z => `<div class="g-card bad"><div class="g-ph"><span class="g-stt bad">!</span><div><span class="g-q">${esc(z.err.quote)}</span>${z.err.fix ? ` → <b>${esc(z.err.fix)}</b>` : ''}<small>这里也要改</small></div></div><div class="g-hint">${esc(z.err.where || '')} ${esc(z.err.why || '')}</div></div>`).join('') +
         (u.busy ? '<div class="g-box ref">正在检查，可以先看下一句。</div>' : u.fail ? '<div class="g-box tip">没连上，再点一次「检查这句」。</div>' : s.done ? `<div class="g-box ok"><h4>这句改对了</h4>${opt ? `还有 ${opt} 处建议没改，可改可不改。` : ''}</div>` : !edited(u) ? '' : must ? `<div class="g-box tip">还有 ${must} 处没改，接着改就行。</div>` : bad ? `<div class="g-box tip">还有 ${bad} 处不对，改完再检查。</div>` : '<div class="g-box tip">都改过了。点「检查这句」，或者直接去下一句，会自动检查。</div>');
       if(s.done){ const b = askBox({prompt:'雅思作文或口语稿里的一句，原句是：' + orig(u), ruleName:its[0].type, tip:its[0].check || ''}, u.cur, [], (s.F && s.F.text) || u.cur, {good:true, log:u.qa || (u.qa = [])}); if(b) o.appendChild(b); }
       panel.querySelectorAll('[data-card]').forEach(c => c.classList.toggle('on', +c.dataset.card === k));
     };
     redraw();
-    const whole = () => { const F = finalOf(u), z = its.find(x => x.zh); P('[data-see]').hidden = true; P('[data-whole]').innerHTML = F ? `<div class="g-box ref"><b>整句可以这样写</b><br>${esc(F.text)}${z ? `<br><span class="muted">${esc(z.zh)}</span>` : ''}</div>` : '<div class="g-box tip">这句没有整句答案，点「重新安检」会补上。</div>'; };
+    const whole = () => { const F = finalOf(u), z = its.find(x => x.zh); P('[data-see]').textContent = '收起整句答案'; P('[data-whole]').innerHTML = F ? `<div class="g-box ref"><b>整句可以这样写</b><br>${esc(F.text)}${z ? `<br><span class="muted">${esc(z.zh)}</span>` : ''}</div>` : '<div class="g-box tip">这句没有整句答案，点「重新安检」会补上。</div>'; };
     const wholeAsk = () => { const F = finalOf(u), b = F && askBox({prompt:'雅思作文或口语稿里的一句：' + orig(u), ruleName:'整句的写法', tip:'把整句改到语法正确、表达自然'}, u.cur, its.map(x => ({wrong:x.quote, right:x.fix, why:x.why})), F.text, {qid:'gQw', log:u.qw || (u.qw = [])}); if(b) P('[data-whole]').appendChild(b); };
-    P('[data-see]').onclick = () => { whole(); wholeAsk(); P('[data-whole]').scrollIntoView({block:'nearest', behavior:'smooth'}); }; if(run.all){ whole(); wholeAsk(); }
+    P('[data-see]').onclick = () => { if(P('[data-whole]').innerHTML){ P('[data-whole]').innerHTML = ''; P('[data-see]').textContent = '看整句答案'; return; } whole(); wholeAsk(); P('[data-whole]').scrollIntoView({block:'nearest', behavior:'smooth'}); }; if(run.all){ whole(); wholeAsk(); }
     const leave = () => { put(); check(u, false); }; leaveCur = leave;
     P('[data-chk]').onclick = () => { put(); if(!edited(u)){ P('[data-res]').innerHTML = '<div class="g-box tip">这句还没改动。先改一改，或者看答案。</div>'; sig = ''; } else check(u, true); const r = P('[data-res]'); requestAnimationFrame(() => r.scrollIntoView({block:'nearest', behavior:'smooth'})); };
     P('[data-prev]').onclick = () => show(first(G[gi-1])); P('[data-next]').onclick = () => show(first(G[gi+1]));
@@ -3205,7 +3216,7 @@ const ctx = {prompt:'雅思作文或口语稿里的一句：' + orig(u), ruleNam
     P('.g-pbody').scrollTop = 0;
   }
   /* 手机弹出键盘时，把底部卡片顶到键盘上面 */
-  const vv = window.visualViewport; if(vv){ const lift = () => { if(!panel.isConnected) return; const gap = wide() ? 0 : Math.max(0, window.innerHeight - vv.height - vv.offsetTop); panel.style.setProperty('--kb', gap + 'px'); panel.style.setProperty('--vh', vv.height + 'px'); }; vv.addEventListener('resize', lift); vv.addEventListener('scroll', lift); lift(); }
+  const vv = window.visualViewport; if(vv){ const lift = () => { if(!panel.isConnected) return; const gap = wide() ? 0 : Math.max(0, window.innerHeight - vv.height - vv.offsetTop); panel.style.setProperty('--kb', gap + 'px'); panel.style.setProperty('--vh', vv.height * vv.scale + 'px'); panel.classList.toggle('kb', gap > 80); }; vv.addEventListener('resize', lift); vv.addEventListener('scroll', lift); lift(); }
   drawFrame(); drawText(); show(k); save();
 }
 function addCustom(o){ S.custom.unshift(Object.assign({id:'M' + Date.now() + Math.floor(Math.random()*1000), k:'rule', t:'其他', name:'', mine:'', tip:''}, o)); save(); }
