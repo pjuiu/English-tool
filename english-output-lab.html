@@ -276,6 +276,8 @@
   @media (max-width:719px){:is(#panel-gram,#panel-think) .g-panel.tip.open{max-height:calc(var(--vh,100vh) * .5);} :is(#panel-gram,#panel-think) .g-view:has(.g-panel.tip.open){padding-bottom:50vh;} :is(#panel-gram,#panel-think) .g-panel.tip.kb .g-phead{display:flex;}}
   :is(#panel-gram,#panel-think) .g-essay.ai mark{background:#dfe9da;border-bottom:2px solid #6f856f;} :is(#panel-gram,#panel-think) .g-essay.ai mark sup{color:#4e6350;} :is(#panel-gram,#panel-think) .g-essay.ai mark.opt,:is(#panel-gram,#panel-think) .g-essay.ai mark.up{background:#ebe7f2;border-bottom-color:#8c7fb0;} :is(#panel-gram,#panel-think) .g-essay.ai mark.cur{background:#c4d8bb;box-shadow:0 0 0 2px #6f856f;}
   :is(#panel-gram,#panel-think) .g-pair{border-top:1px solid #e8e4de;padding:10px 0;line-height:1.7;} :is(#panel-gram,#panel-think) .g-pair s{color:#756e65;text-decoration:none;} :is(#panel-gram,#panel-think) .g-pair b{font-weight:600;color:#4e6350;} :is(#panel-gram,#panel-think) .g-row s{color:#9c5148;}
+  :is(#panel-gram,#panel-think) .g-fill{margin:14px 0 6px;padding-bottom:10px;font-size:17px;line-height:2.9;} :is(#panel-gram,#panel-think) .g-bl{position:relative;display:inline-block;max-width:100%;margin:0 2px;line-height:1.3;vertical-align:baseline;} :is(#panel-gram,#panel-think) .g-bl input{display:inline-block;max-width:100%;min-height:36px;margin:0;padding:3px 6px;font-size:16px;text-align:center;border:0;border-bottom:2px solid #b8b0a5;border-radius:6px 6px 0 0;background:#f6f4f0;} :is(#panel-gram,#panel-think) .g-bl input:focus{outline:2px solid #6f856f;} :is(#panel-gram,#panel-think) .g-bl small{position:absolute;left:0;right:0;top:100%;text-align:center;font-size:12.5px;line-height:1.2;color:#756e65;white-space:nowrap;}
+  :is(#panel-gram,#panel-think) .g-bl input.y{background:#ebefe8;border-color:#6f856f;color:#4e6350;} :is(#panel-gram,#panel-think) .g-bl input.n{background:#f2e7e5;border-color:#a35a50;color:#9c5148;} :is(#panel-gram,#panel-think) .g-ans1{margin-left:5px;color:#4e6350;}
 </style>
 </head>
 <body>
@@ -2029,22 +2031,30 @@ const GRAM_UP = [
 ];
 
 /* 听力填空预判：完全本地判对错 */
-const GRAM_POS = ['单数名词','复数名词','不可数名词','形容词','动词原形','数字/时间'];
+/* 填空词形：给一个词，自己写出能填进空里的形式 */
 const GRAM_LIS = [
- {s:'Members can hire a ____ from the front desk.',p:'单数名词',o:['towel','towels','a towel'],a:'towel',w:'前面有 a，所以是单数可数名词；a 已经印在题目里，不用再写一遍。'},
- {s:'Visitors should bring their own ____ for the walk.',p:'复数名词',o:['boot','boots','booting'],a:'boots',w:'own 后面是名词；靴子成双，前面又没有 a，用复数。'},
- {s:'The old theatre is being turned into a ____ centre.',p:'形容词',o:['medicine','medical','medically'],a:'medical',w:'空在 centre 前面，起修饰作用，用形容词 medical。'},
- {s:'The course includes three ____ in the second term.',p:'复数名词',o:['project','projects','projecting'],a:'projects',w:'three 后面一定是复数，别漏 s。'},
- {s:'There is not enough ____ in the main hall.',p:'不可数名词',o:['light','lights','lightly'],a:'light',w:'there is 加 enough，后面用不可数名词。看到 is 就知道不加 s。'},
- {s:'Applicants need to ____ a form online.',p:'动词原形',o:['complete','completes','completion'],a:'complete',w:'need to 后面接动词原形。'},
- {s:'The path can be ____ after heavy rain.',p:'形容词',o:['danger','dangerous','dangerously'],a:'dangerous',w:'be 后面说路“怎么样”，用形容词。'},
- {s:'She asked for two ____ from previous employers.',p:'复数名词',o:['reference','references','referring'],a:'references',w:'two 后面是复数。你以前把 references 写成过 reference。'},
- {s:'He is saving up for a ____.',p:'单数名词',o:['car','cars','a car'],a:'car',w:'空前已经有 a，只填 car。如果题目里没有 a，就要写 a car。先看清空格前面有什么。'},
- {s:'The museum offers free ____ to students.',p:'不可数名词',o:['enter','entry','entries'],a:'entry',w:'free 是形容词，后面要名词；“免费入场”是 free entry，不可数。'},
- {s:'The new suitcase does not have any ____.',p:'复数名词',o:['wheel','wheels','wheeled'],a:'wheels',w:'any 后面接可数名词时用复数。这个词你以前漏过 s。'},
- {s:'The workshop starts at ____ every Saturday.',p:'数字/时间',o:['9.30','Monday','the hall'],a:'9.30',w:'starts at 后面是钟点，听的时候专门抓数字；要小心说话人中途改口。'},
- {s:'You will learn some useful ____ language for work.',p:'形容词',o:['technique','technical','technically'],a:'technical',w:'空在 language 前面，要形容词。你以前填过 technique。'},
- {s:'Staff must ____ their badges at all times.',p:'动词原形',o:['wear','wears','wearing'],a:'wear',w:'must 后面接动词原形，不加 s，也不加 ing。'}
+ {s:'Members can hire a ____ from the front desk.',b:'towels',a:'towel',p:'单数名词',w:'前面有 a，所以是单数可数名词；a 已经印在题目里，不用再写一遍。'},
+ {s:'Visitors should bring their own ____ for the walk.',b:'boot',a:'boots',p:'复数名词',w:'own 后面是名词；靴子成双，前面又没有 a，用复数。'},
+ {s:'The old theatre is being turned into a ____ centre.',b:'medicine',a:'medical',p:'形容词',w:'空在 centre 前面，起修饰作用，用形容词 medical。'},
+ {s:'The course includes three ____ in the second term.',b:'project',a:'projects',p:'复数名词',w:'three 后面一定是复数，别漏 s。'},
+ {s:'There is not enough ____ in the main hall.',b:'lights',a:'light',p:'不可数名词',w:'there is 加 enough，后面用不可数名词。看到 is 就知道不加 s。'},
+ {s:'Applicants need to ____ a form online.',b:'completion',a:'complete',p:'动词原形',w:'need to 后面接动词原形。'},
+ {s:'The path can be ____ after heavy rain.',b:'danger',a:'dangerous',p:'形容词',w:'be 后面说路“怎么样”，用形容词。'},
+ {s:'She asked for two ____ from previous employers.',b:'reference',a:'references',p:'复数名词',w:'two 后面是复数。你以前把 references 写成过 reference。'},
+ {s:'He is saving up for a ____.',b:'cars',a:'car',p:'单数名词',w:'空前已经有 a，只填 car，不加 s，也不再写 a。'},
+ {s:'The museum offers free ____ to students.',b:'enter',a:'entry',a2:'entrance',p:'不可数名词',w:'free 是形容词，后面要名词；“免费入场”是 free entry，不可数。'},
+ {s:'The new suitcase does not have any ____.',b:'wheel',a:'wheels',p:'复数名词',w:'any 后面接可数名词时用复数。这个词你以前漏过 s。'},
+ {s:'You will learn some useful ____ language for work.',b:'technique',a:'technical',p:'形容词',w:'空在 language 前面，要形容词。你以前填过 technique。'},
+ {s:'Staff must ____ their badges at all times.',b:'wearing',a:'wear',p:'动词原形',w:'must 后面接动词原形，不加 s，也不加 ing。'},
+ {s:'The staff at the centre are very ____.',b:'help',a:'helpful',p:'形容词',w:'are very 后面说人“怎么样”，用形容词。'},
+ {s:'Always check the ____ of the equipment before use.',b:'safe',a:'safety',p:'不可数名词',w:'the 和 of 中间要名词。'},
+ {s:'The guide gives a short ____ to the history of the town.',b:'introduce',a:'introduction',p:'单数名词',w:'a short 后面要单数名词。'},
+ {s:'There has been a sharp ____ in ticket sales.',b:'grow',a:'growth',p:'单数名词',w:'a sharp 后面要名词，不用动词。'},
+ {s:'Children under five must be ____ by an adult.',b:'accompany',a:'accompanied',p:'过去分词',w:'must be 后面又有 by，说明是“被陪同”。'},
+ {s:'The hotel is close to several ____.',b:'beach',a:'beaches',p:'复数名词',w:'several 后面用复数；ch 结尾加 es。'},
+ {s:'The instructor speaks ____ and clearly.',b:'slow',a:'slowly',p:'副词',w:'修饰动词 speaks，又和 clearly 并列，用副词。'},
+ {s:'The main cause of the damage was ____.',b:'pollute',a:'pollution',p:'不可数名词',w:'原因是一件东西，was 后面用名词。'},
+ {s:'Volunteers are responsible for ____ the plants.',b:'water',a:'watering',p:'动词 ing',w:'for 是介词，后面的动词用 ing。'}
 ];
 
 /* 口语时态三连 */
@@ -2060,19 +2070,6 @@ const GRAM_TENSE = [
 ];
 const GRAM_TENSE_TAG = ['现在的习惯 → 一般现在时','过去的事 → 过去式，一串都要','大家 / 变化 / 将来 → 现在时、现在完成时或 will'];
 
-/* 找主干：*主语核心词*  _谓语动词_ */
-const GRAM_TRUNK = [
- {s:'The *number* of people who work from home _has risen_ sharply since 2020 .',zh:'在家工作的人数从 2020 年以来大幅上升。',w:'who work from home 修饰 people。主语核心词是 number，所以用 has。'},
- {s:'*Students* who live far from campus often _miss_ the first class of the day .',zh:'住得离校园远的学生常常赶不上当天第一节课。',w:'live 是 who 从句里的动词，不是全句的谓语。'},
- {s:'*Walking* to work every day _improves_ both physical and mental health .',zh:'每天走路上班对身心健康都有好处。',w:'Walking to work 是一件事，算单数，所以 improves 加 s。'},
- {s:'The *museum* , which was built in the 1890s , _attracts_ thousands of visitors each year .',zh:'这座建于 19 世纪 90 年代的博物馆每年吸引成千上万的游客。',w:'两个逗号中间的内容先拿掉，主干就出来了。'},
- {s:'One *reason* for the change _is_ the falling cost of solar panels .',zh:'这一变化的一个原因是太阳能板成本下降。',w:'for the change 是修饰，核心词是 reason，用 is。'},
- {s:'The *skills* that children learn through play _help_ them later in life .',zh:'孩子在玩耍中学到的技能，对他们以后的人生有帮助。',w:'that children learn through play 修饰 skills；skills 是复数，用 help。'},
- {s:'Despite the heavy rain , *thousands* of fans _waited_ outside the stadium for hours .',zh:'尽管下着大雨，成千上万的粉丝还是在体育场外等了好几个小时。',w:'Despite 后面只是名词短语，里面没有主语和谓语。'},
- {s:'The *results* of the study , published last month , _suggest_ that sleep affects memory .',zh:'上个月发表的研究结果表明，睡眠会影响记忆。',w:'published last month 是补充说明，不是谓语。真正的谓语是 suggest。'},
- {s:'In many countries , the *cost* of raising children _prevents_ couples from having larger families .',zh:'在很多国家，养育孩子的花费使夫妻不愿生更多孩子。',w:'raising children 跟在 of 后面，核心词还是 cost，所以 prevents 加 s。'}
-];
-
 /* 小作文语法 */
 const GRAM_T1 = [
  {id:'G1',d:[['年份','2000','2020'],['乘客（百万）','20','45']],zh:'写一句：乘客数量从多少升到多少。',ref:['The number of passengers rose from 20 million in 2000 to 45 million in 2020.','The number of passengers increased from 20 million in 2000 to 45 million in 2020.'],rule:'过去的数据用过去式；from … to …；million 前有数字时不加 s',tip:'主语是 the number of passengers，不是 passengers。'},
@@ -2085,6 +2082,52 @@ const GRAM_T1 = [
  {id:'G8',d:[['步骤','1','2'],['内容','收集玻璃瓶','清洗玻璃瓶']],zh:'流程图：写一句，瓶子先被收集，然后被清洗。',ref:['First, the glass bottles are collected, and then they are washed.','The glass bottles are first collected and then washed.','The glass bottles are collected and then cleaned.'],rule:'流程图用一般现在时的被动：are collected',tip:'瓶子自己不会收集，所以用被动。'},
  {id:'G9',d:[['地图','1990','现在'],['村子东边','农田','停车场']],zh:'地图题：写一句，农田被停车场取代了。',ref:['The farmland to the east of the village has been replaced by a car park.','The farmland in the east of the village has been replaced by a car park.','The farmland in the east of the village has been replaced with a car park.'],rule:'从过去变到现在：has been replaced by',tip:'farmland 不可数，用 has；a car park 别漏 a。'},
  {id:'G10',d:[['','整体趋势'],['A、B','上升'],['C','下降']],zh:'写一句 overview：总体来看，A 和 B 上升，C 下降。',ref:['Overall, the figures for A and B rose, while the figure for C fell.','Overall, the figures for A and B increased, while the figure for C decreased.'],rule:'Overall, + 句子；while 连接对比；过去式',tip:'overview 不写具体数字，只写大方向。'}
+];
+/* 时态填空：{动词原形|可接受的写法，用 / 分开|为什么} */
+const TN_SIT = {
+ d1:{n:'小作文：过去的数据', w:'in 2000，between 2010 and 2020', f:'过去式', e:'The figure rose to 50% in 2015.'},
+ d2:{n:'小作文：将来的预测', w:'by 2050，over the next ten years', f:'will do，is expected to do', e:'The figure is expected to reach 60% by 2050.'},
+ d3:{n:'小作文：没有年份、流程', w:'没有时间，或者 First, … After that, …', f:'一般现在时；流程用 is / are done', e:'The leaves are dried in the sun.'},
+ n1:{n:'从过去到现在', w:'since，for five years，in recent years，so far', f:'have / has done', e:'My hometown has changed a lot since I was a child.'},
+ n2:{n:'大作文：讲道理', w:'没有具体时间，说的是普遍情况', f:'一般现在时，单数主语加 s；if / when 后面也用现在时', e:'If prices rise, people will buy less.'},
+ p1:{n:'讲一件往事', w:'last year，one day，two years ago，when I was…', f:'一串动词都用过去式；当时正在做用 was doing；更早发生用 had done', e:'I was walking home when it started to rain.'},
+ h1:{n:'习惯和近况', w:'usually，these days，at the moment，used to', f:'习惯用一般现在时；正在做用 am / is / are doing', e:'I am looking for a new flat at the moment.'},
+ i1:{n:'假设和遗憾', w:'if I had…，I wish…（和事实相反）', f:'现在的假设：If I did, I would do；过去的遗憾：If I had done, I would have done', e:'If I had more time, I would learn Spanish.'}
+};
+const TN = [
+ {id:'n1a',g:'n1',s:'My hometown {change|has changed|since I was a child：从小时候一直变到现在} a lot since I was a child. Many new roads {build|have been built|over the past ten years 是从过去到现在；路是“被修”的} over the past ten years. When I was little, there {be|were|When I was little 是过去；后面 bus routes 是复数} only two bus routes.',zh:'从我小时候到现在，家乡变化很大。过去十年里修了很多新路。我小时候只有两条公交线路。'},
+ {id:'p1a',g:'p1',s:'Last summer, I {go|went|Last summer 是过去} to Yunnan with a friend. We {stay|stayed|还在讲去年夏天} in a small village and {eat|ate|和前面的动词并列，也是过去} local food every day. On the last evening, we {meet|met|那天晚上已经过去了} an old man who {tell|told|who 后面的动作也发生在那天晚上} us stories about the lake.',zh:'去年夏天，我和朋友去了云南。我们住在一个小村子里，每天吃当地的食物。最后一天晚上，我们遇到一位老人，他给我们讲了湖的故事。'},
+ {id:'d1a',g:'d1',s:'The bar chart {compare|compares|这句在介绍图表本身，图表现在就在眼前} visitor numbers at three parks between 2005 and 2015. In 2005, the river park {be|was|2005 是过去的年份} the most popular. Its figure {fall|fell|到 2015 年这段时间已经结束} steadily after that, while the other two parks {grow|grew|和 fell 说的是同一段时间} quickly.',zh:'柱状图比较了 2005 到 2015 年三个公园的游客人数。2005 年，河边公园最受欢迎。之后它的人数稳步下降，另外两个公园则增长很快。'},
+ {id:'i1a',g:'i1',s:'I do not have a car. If I {own|owned|前一句说没有车，所以这是和事实相反的假设} one, I {drive|would drive/could drive/might drive|假设的结果，用 would} to the coast every weekend. For now, I {take|take|For now 说的是现在真实的做法} the train.',zh:'我没有车。如果有的话，我每个周末都会开车去海边。现在我坐火车。'},
+ {id:'n2a',g:'n2',s:'When people {not get|do not get|说普遍情况，用一般现在时的否定} enough sleep, their work {suffer|suffers|主语 their work 是单数} . A short break {help|helps/can help|主语 A short break 是单数} them focus, so companies {benefit|benefit/can benefit/will benefit|主语 companies 是复数，不加 s} as well.',zh:'人们睡眠不足时，工作会受影响。短暂休息能帮他们集中注意力，所以公司也会受益。'},
+ {id:'m1',g:'mix',s:'Many people {believe|believe|普遍的看法} that experience matters more than money. My uncle {be|is|他现在就是一个例子} a good example. He {leave|left|in 2018 是过去的时间点} his office job in 2018 and {open|opened|和 left 并列} a small bakery. Since then, he {never regret|has never regretted|Since then：从那时一直到现在} his decision.',zh:'很多人认为经历比钱重要。我叔叔就是一个好例子。他 2018 年辞去办公室的工作，开了一家小面包店。从那以后，他从没后悔过。'},
+ {id:'h1a',g:'h1',s:'I usually {get|get|usually 说的是习惯，主语是 I} up at seven. My sister {work|works|长期的工作，主语是单数} in a hospital, so she {leave|leaves|每天如此，主语是单数} home much earlier. At the moment, we {look|are looking|At the moment：正在做} for a bigger flat.',zh:'我通常七点起床。我姐姐在医院工作，所以出门早得多。目前我们在找一套大一点的公寓。'},
+ {id:'d2a',g:'d2',s:'By 2050, the number of older people {expect|is expected|数字是“被预计”的；the number 是单数} to reach 20 million. The proportion of young people {fall|will fall/is going to fall/will have fallen|2050 年还没到} , and cities {need|will need/are going to need|说的也是将来} more hospitals.',zh:'到 2050 年，老年人的数量预计会达到 2000 万。年轻人的比例会下降，城市会需要更多医院。'},
+ {id:'p1b',g:'p1',s:'One day, I {walk|was walking|突然下雨的时候，走路这个动作正在进行} home when it suddenly {start|started|过去突然发生的事} to rain. I {not have|did not have|过去的否定：did not + 原形} an umbrella, so I {run|ran|接着发生的动作，还是过去} into a small café. That is where I {meet|met|认识她也是在那一天} my best friend.',zh:'有一天，我正走在回家的路上，突然下起雨来。我没带伞，所以跑进了一家小咖啡馆。我就是在那里认识了最好的朋友。'},
+ {id:'n1b',g:'n1',s:'I {quit|quit/quitted|over a year ago：ago 说的是过去的时间点} my job over a year ago. I {be|have been|since then：从辞职那时到现在} out of work since then, and I {travel|have travelled/have traveled|so far：到目前为止} to four countries so far.',zh:'我一年多以前辞了职。从那以后一直没有工作，到现在已经去过四个国家。'},
+ {id:'d3a',g:'d3',s:'First, the leaves {pick|are picked|叶子是“被采”的；流程用一般现在时} by hand. They {dry|are dried|叶子被晒干，主语是复数} in the sun for two days. After that, the tea {pack|is packed|茶是“被包装”的，主语是单数} into boxes and {send|sent/is sent|和 is packed 并列，is 可以省掉} to shops.',zh:'首先，人工采摘叶子。叶子在太阳下晒两天。之后，茶叶装进盒子，送到商店。'},
+ {id:'m2',g:'mix',s:'Online shopping {become|has become|in recent years：从过去到现在} very popular in recent years. It {save|saves/can save|说普遍的好处，主语是单数} people time, because they {not need|do not need|普遍情况的否定} to go to a shop. However, many small shops {close|closed|between 2015 and 2020 已经结束} between 2015 and 2020, and experts believe that more {close|will close/are going to close|in the future 是将来} in the future.',zh:'近几年，网上购物变得很流行。它能节省时间，因为人们不用去商店。不过，2015 到 2020 年间很多小店关门了，专家认为将来还会有更多店关门。'},
+ {id:'i1b',g:'i1',s:'I wish I {learn|had learned/had learnt|when I was a child 是过去，这是对过去的遗憾} to swim when I was a child. If my parents {take|had taken|then 是过去，事实上没有带我去} me to a pool then, I {not be|would not be/might not be|now：假设的结果落在现在} so afraid of water now.',zh:'真希望我小时候学过游泳。如果那时父母带我去过泳池，我现在就不会这么怕水。'},
+ {id:'d1b',g:'d1',s:'In 1990, only 10% of homes {have|had|1990 是过去的年份} a computer. By 2000, this figure {reach|had reached/reached|By + 过去的年份，常用 had done，用过去式也可以} 60%, and it {continue|continued|until 2010 这段时间已经结束} to rise until 2010.',zh:'1990 年，只有 10% 的家庭有电脑。到 2000 年，这个比例达到 60%，并且一直上升到 2010 年。'},
+ {id:'n2b',g:'n2',s:'Learning a language {take|takes|主语是 Learning a language 这件事，算单数} time. However, it {open|opens/can open|主语 it 是单数，说普遍情况} many doors, and it {give|gives/can give|和 opens 一样，主语是 it} people more confidence when they {travel|travel/are travelling/are traveling|when 后面说普遍情况，用现在时} abroad.',zh:'学一门语言需要时间。不过它能打开很多扇门，也让人们出国时更自信。'},
+ {id:'p1c',g:'p1',s:'When I {arrive|arrived|过去到站的那一刻} at the station, the train {already leave|had already left|车在我到之前就走了，比过去更早} . I {feel|felt|当时的感受} terrible, but a kind woman {offer|offered|当时接着发生的事} to drive me to the airport.',zh:'我到车站的时候，火车已经开走了。我难受极了，但有位好心的女士提出开车送我去机场。'},
+ {id:'n1c',g:'n1',s:'The number of people working from home {rise|has risen/has been rising|in recent years：到现在为止的变化；主语 The number 是单数} sharply in recent years. In 2019, most companies {not allow|did not allow|In 2019 是过去的年份} it. Since then, many of them {change|have changed|Since then：从那时到现在} their rules.',zh:'近几年，在家工作的人数大幅上升。2019 年，大多数公司还不允许。从那以后，很多公司改了规定。'},
+ {id:'h1b',g:'h1',s:'I used to {drink|drink|used to 后面接动词原形} coffee every morning, but now I {prefer|prefer|now 说的是现在的喜好} tea. My mother {not drink|does not drink|长期的习惯，主语是单数} coffee at all, because it {keep|keeps|一直如此，主语 it 是单数} her awake at night.',zh:'我以前每天早上喝咖啡，现在更喜欢茶。我妈妈完全不喝咖啡，因为喝了晚上睡不着。'},
+ {id:'d2b',g:'d2',s:'In 2020, solar power {produce|produced|2020 是过去的年份} 5% of the electricity. It is predicted that this figure {rise|will rise/is going to rise/will have risen|by 2040 是将来} to 25% by 2040, while the use of coal {decrease|will decrease/is going to decrease/will have decreased|和前面说的是同一段将来} .',zh:'2020 年，太阳能提供了 5% 的电。预计到 2040 年会升到 25%，煤的使用则会减少。'},
+ {id:'m3',g:'mix',s:'Twenty years ago, few families {have|had|Twenty years ago 是过去} a car. Today, almost every family {own|owns|Today；every family 按单数算} one. As a result, the air {become|has become/is becoming|从过去到现在慢慢变成这样} worse. If the government {not act|does not act|if 后面用现在时，不用 will} soon, the problem {grow|will grow/is going to grow|将来的结果} .',zh:'二十年前，很少有家庭有车。如今几乎每家都有一辆。结果空气变差了。如果政府不尽快行动，问题会越来越严重。'},
+ {id:'p1d',g:'p1',s:'I {choose|chose|上大学选专业是过去的事} to study design at university because I {love|loved|当时喜欢} drawing. Before that, I {never take|had never taken|Before that：比上大学更早} an art class, so the first year {be|was|大学第一年已经过去了} very hard.',zh:'我大学选了设计，因为我喜欢画画。在那之前，我从没上过美术课，所以第一年很难。'},
+ {id:'i1c',g:'i1',s:'If I {have|had|事实上没有时间，这是对现在的假设} more free time, I {learn|would learn/could learn/might learn|假设的结果，用 would} another language. I {choose|would choose/might choose|还在说假设的情况} Spanish, because many people {speak|speak|这是真实的情况，不是假设} it.',zh:'如果我有更多空闲时间，我会再学一门语言。我会选西班牙语，因为说的人很多。'},
+ {id:'d3b',g:'d3',s:'The table {give|gives|介绍图表，主语是单数} information about working hours in five countries. People in Country A {work|work|没有年份，用现在时；People 是复数} the longest hours, and each worker {get|gets|each worker 按单数算} only ten days of holiday. The average in Country B {be|is|主语 The average 是单数} much lower.',zh:'表格给出了五个国家的工作时长。A 国人工作时间最长，每个员工只有十天假。B 国的平均值低得多。'},
+ {id:'n1d',g:'n1',s:'I {live|have lived/have been living|for five years，现在还住在这里} in this city for five years. I {move|moved|in 2021 是过去的时间点} here in 2021 because I {find|found/had found|找到工作也是过去的事} a new job. I {make|have made|since then：从那时到现在} a lot of friends since then.',zh:'我在这座城市住了五年。我 2021 年搬来，因为找到了新工作。从那以后，我交了很多朋友。'},
+ {id:'n2c',g:'n2',s:'If museums {charge|charge|if 后面用现在时，不用 will} high prices, poor families {stay|will stay/may stay/might stay/stay|可能出现的结果} away. As a result, their children {miss|will miss/may miss/might miss/miss|接着说结果；children 是复数} the chance to learn about history.',zh:'如果博物馆收费很高，低收入家庭就不会去。结果，他们的孩子会失去了解历史的机会。'},
+ {id:'d1c',g:'d1',s:'About 30 tonnes of glass {recycle|were recycled/was recycled|玻璃是“被回收”的，2008 是过去} in 2008. The amount {rise|rose|2012 是过去} to 50 tonnes in 2012, but it then {drop|dropped|还在说那段时间} slightly. The figure for plastic {not change|did not change|过去的否定：did not + 原形} much.',zh:'2008 年回收了约 30 吨玻璃。2012 年升到 50 吨，之后略有下降。塑料的数字变化不大。'},
+ {id:'p1e',g:'p1',s:'In my last job, I {be|was|last job 已经结束了} responsible for planning events. I {have|had|还在说上一份工作} to attend meetings every week, and my manager often {give|gave|过去常发生的事，也用过去式} me new tasks. I {learn|learned/learnt|说的还是那段时间} a lot, but I {be|was|当时的状态} always tired.',zh:'在上一份工作里，我负责策划活动。我每周都要开会，经理经常给我新任务。我学到了很多，但总是很累。'},
+ {id:'h1c',g:'h1',s:'I {study|have studied/have been studying|for ten years，现在还在学} English for ten years, but I still {make|make|still 说的是现在的情况} mistakes. Right now, I {prepare|am preparing|Right now：正在做} for an exam, and it {take|takes/is taking|说现在的情况，主语 it 是单数} up most of my time.',zh:'我学英语十年了，但还是会犯错。现在我在准备一个考试，它占了我大部分时间。'},
+ {id:'m4',g:'mix',s:'The chart {show|shows|介绍图表本身} how much time teenagers spent online between 2010 and 2020. In 2010, the average {be|was|2010 是过去的年份} two hours a day. The figure {rise|rose|2020 也是过去的年份} to five hours in 2020, and it {expect|is expected|数字是“被预计”的，判断是现在做的} to increase further.',zh:'图表显示了 2010 到 2020 年青少年上网的时间。2010 年平均每天两小时。2020 年升到五小时，预计还会继续增加。'},
+ {id:'d2c',g:'d2',s:'The new airport {open|opened/was opened|2018 是过去的年份} in 2018. Passenger numbers {climb|climbed|2024 也已经过去} to 8 million in 2024, and they {project|are projected|数字是“被预计”的；they 是复数} to pass 12 million by 2035.',zh:'新机场 2018 年启用。2024 年旅客人数升到 800 万，预计到 2035 年会超过 1200 万。'},
+ {id:'n2d',g:'n2',s:'Each of these solutions {have|has|Each of 后面的动词按单数算} its own problems. Building roads {cost|costs|主语是 Building roads 这件事，算单数} a lot, while better buses {attract|attract/will attract/can attract|主语 buses 是复数} more passengers. People {leave|will leave/may leave/might leave|满足条件以后的结果} their cars at home if the bus {be|is|if 后面用现在时} cheap.',zh:'这些办法各有问题。修路花钱很多，更好的公交则能吸引更多乘客。如果公交便宜，人们就会把车留在家里。'},
+ {id:'i1d',g:'i1',s:'If I {not join|had not joined|last year 是过去，事实上我参加了} that club last year, I {never meet|would never have met/might never have met|对过去的假设：would have done} her. We {be|are|today 说的是现在真实的情况} still good friends today.',zh:'如果去年我没参加那个社团，就不会认识她。我们今天还是好朋友。'},
+ {id:'d3c',g:'d3',s:'The first map shows the village in 1980. At that time, there {be|were|At that time 是过去；two farms 是复数} two farms near the river. A new school {build|was built|学校是“被建”的，1995 是过去} in 1995, and the old shops {replace|were replaced|商店是“被取代”的，主语是复数} by flats a few years later.',zh:'第一张地图是 1980 年的村子。那时河边有两个农场。1995 年建了一所新学校，几年后旧商店被公寓取代。'}
 ];
 /* ================= 思路训练 · 数据 ================= */
 const TH_TYPES = {
@@ -2479,7 +2522,7 @@ const root = $('#panel-gram'), holder = $('#gBody');
 const within = el => q => el.querySelector(q);   /* 每个页面只在自己里面找元素，切走时也不会丢 */
 const dkey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
 const addDays = (k, n) => { const [y,m,d] = k.split('-').map(Number); return dkey(new Date(y, m-1, d+n, 12).getTime()); };
-const blank = () => ({it:{}, custom:[], extra:{}, days:{}, today:null, checks:[], runs:[], draft:'', sub:{}, did:{}, focus:null, sk:{}});
+const blank = () => ({it:{}, custom:[], extra:{}, days:{}, today:null, checks:[], runs:[], draft:'', sub:{}, did:{}, focus:null, mix:null, tn:{}, tng:{}, sk:{}});
 const load = () => Object.assign(blank(), LS.get(KEYS.gram, {}));
 let S = load();
 const save = () => { if(window.EOL_IMPORTED) return; S.ts = Date.now(); LS.set(KEYS.gram, S); };
@@ -2856,7 +2899,9 @@ function buildToday(){
     /* 自己加的新错句每天最多先进 2 条，免得把高频错误挤掉 */
     return due.concat(mineNew.slice(0, 2), fresh.filter(r => r.id[0] !== 'M'), mineNew.slice(2)).slice(0, n).map(r => r.id);
   };
-  const rules = allRules(), ids = pick(S.custom.concat(GRAM_RULES.filter(r => r.k === 'rule'), listItems()), 5).concat(pick(rules.filter(r => r.k === 'zh'), 3));
+  const rules = allRules(), gr = S.custom.concat(GRAM_RULES.filter(r => r.k === 'rule'), listItems());
+  /* 每天先排 3 题时态，再排 3 题别的语法、2 题中式思维 */
+  const a = pick(gr.filter(r => r.t === '主谓一致和时态'), 3), b = pick(gr.filter(r => !a.includes(r.id)), 6 - a.length), ids = a.concat(b, pick(rules.filter(r => r.k === 'zh' && !b.includes(r.id)), 2));
   S.today = {d:t, ids, i:0, ok:0}; save();
 }
 function weekDots(){
@@ -2900,8 +2945,8 @@ function viewToday(body){
   if(done){
     const passed = allRules().filter(r => prog(r.id).step >= 3).length;
     box.innerHTML = `<div class="g-h">${total ? '一次写对 ' + T.ok + ' / ' + total + ' 题' : '今天没有到期的题'}</div><p class="muted">写错的明天会换个场景再出现。已过关 ${passed} / ${allRules().length} 个。</p>
-      <div class="row g-act"><button class="btn" data-go="check">去做作文安检</button><button class="btn secondary" id="gMore">再练 5 题</button></div>`;
-    box.querySelector('[data-go]').onclick = () => go('check');
+      <div class="row g-act"><button class="btn" data-tn>去练时态填空</button><button class="btn secondary" data-go="check">去做作文安检</button><button class="btn secondary" id="gMore">再练 5 题</button></div>`;
+    box.querySelector('[data-go]').onclick = () => go('check'); box.querySelector('[data-tn]').onclick = () => { sub = S.at = 'tns'; if(pages.spec) showSub(pages.spec); go('spec'); };
     $('#gMore').onclick = () => {
       const more = allRules().filter(r => !T.ids.includes(r.id)).sort((a,b) => (prog(b.id).bad||0) - (prog(a.id).bad||0) || prog(a.id).step - prog(b.id).step).slice(0,5).map(r => r.id);
       T.ids = T.ids.concat(more.length ? more : T.ids.slice(0,5)); save(); viewToday(body);
@@ -3336,8 +3381,8 @@ async function copy(text, btn){
 }
 
 /* ---------- 专项 ---------- */
-const SUBS = [['up','句子升级'],['lis','听力填空预判'],['tense','时态三连'],['trunk','长难句找主干'],['t1','小作文句子']];
-let sub = 'up';
+const SUBS = [['tns','时态填空'],['cat','按类练语法'],['tense','口语时态三连'],['up','句子升级'],['t1','小作文句子'],['lis','听力填空词形']];
+let sub = 'tns';
 function nextIdx(key, len){ const i = (S.sub[key] || 0) % len; return i; }
 const bump = key => { S.sub[key] = (S.sub[key] || 0) + 1; delete S.sk[key]; save(); };
 const keepOf = (key, len) => { const i = nextIdx(key, len), z = S.sk[key]; return z && z.i === i ? z : (S.sk[key] = {i}); };
@@ -3349,14 +3394,15 @@ function drill(box, key, len, q, next){
 }
 const specPages = {};
 function viewSpec(body){
+  if(SUBS.some(z => z[0] === S.at)) sub = S.at;
   body.innerHTML = `<div class="card"><div class="g-nav sub" style="margin-top:0;">${SUBS.map(([k,n]) => `<button data-s="${k}">${n}</button>`).join('')}</div></div><div class="card" data-hold></div>`;
-  body.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sub = b.dataset.s; showSub(body); });
+  body.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sub = S.at = b.dataset.s; save(); showSub(body); });
   showSub(body);
 }
 function showSub(body, fresh){
-  if(fresh || !specPages[sub]){ const p = specPages[sub] = document.createElement('div'); ({up:specUp, lis:specLis, tense:specTense, trunk:specTrunk, t1:specT1})[sub](p, () => { bump(sub); showSub(body, true); }); }
+  if(fresh || !specPages[sub]){ const p = specPages[sub] = document.createElement('div'); ({up:specUp, lis:specLis, tense:specTense, t1:specT1, tns:specFill, cat:specCat})[sub](p, () => { bump(sub); showSub(body, true); }); }
   body.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === sub));
-  body.querySelector('[data-hold]').replaceChildren(specPages[sub]);
+  const hd = body.querySelector('[data-hold]'); hd.className = sub === 'cat' && S.mix ? '' : 'card'; hd.replaceChildren(specPages[sub]);
   requestAnimationFrame(() => { const on = body.querySelector('.on'); on.parentNode.scrollLeft = Math.max(0, on.offsetLeft - 60); });
 }
 const count = (key, len) => `<span class="g-tag">${nextIdx(key, len) + 1} / ${len}</span>`;
@@ -3373,34 +3419,11 @@ function specT1(box, next){
     free:true, ruleName:x.rule, tip:x.tip, refs:x.ref, prompt:`${x.zh} 数据：${x.d.map(r => r.join('，')).join('；')}`, ph:'用英文写一句'}, next);
 }
 function specLis(box, next){
-  const $ = within(box);
-  const x = GRAM_LIS[nextIdx('lis', GRAM_LIS.length)];
-  box.innerHTML = count('lis', GRAM_LIS.length) + `<div class="g-sent" style="margin:8px 0 4px;">${esc(x.s)}</div><div class="g-lab">第一步：听之前先判断，空里要填什么？</div><div class="g-opts" id="gA">${GRAM_POS.map(p => `<button>${p}</button>`).join('')}</div><div id="gOut"></div>`;
-  const pick = (wrap, right, then) => wrap.querySelectorAll('button').forEach(b => b.onclick = () => { wrap.querySelectorAll('button').forEach(z => { z.disabled = true; if(z.textContent === right) z.classList.add('right'); }); if(b.textContent !== right) b.classList.add('wrong'); then(b.textContent === right); });
-  pick($('#gA'), x.p, ok1 => {
-    $('#gOut').innerHTML = `<div class="g-lab">第二步：选出能填进去的写法</div><div class="g-opts" id="gB">${x.o.map(o => `<button>${esc(o)}</button>`).join('')}</div>`;
-    pick($('#gB'), x.a, ok2 => {
-      const d = h(`<div class="g-box ${ok1 && ok2 ? 'ok' : 'bad'}"><h4>${ok1 && ok2 ? '两步都对' : '看一下线索'}</h4>${esc(x.w)}</div><div class="row"><button class="btn">下一题</button></div>`);
-      d.querySelector('.btn').onclick = next; $('#gOut').appendChild(d);
-    });
-  });
-}
-function specTrunk(box, next){
-  const $ = within(box);
-  const x = GRAM_TRUNK[nextIdx('trunk', GRAM_TRUNK.length)], toks = [];
-  x.s.replace(/\*([^*]+)\*|_([^_]+)_|(\S+)/g, (m, s, v, w) => { toks.push({w:s || v || w, k:s ? 's' : v ? 'v' : ''}); });
-  box.innerHTML = count('trunk', GRAM_TRUNK.length) + `<div class="g-lab" id="gStep">先点主语的核心词</div><div class="g-words">${toks.map((t,i) => /^[,.]$/.test(t.w) ? `<span>${t.w}</span>` : `<button data-t="${i}">${esc(t.w)}</button>`).join('')}</div><div id="gOut"></div>`;
-  const got = {}; let step = 's';
-  const btns = box.querySelectorAll('[data-t]');
-  btns.forEach(b => b.onclick = () => {
-    const t = toks[+b.dataset.t]; b.classList.add(step); got[step] = t.k === step;
-    if(step === 's'){ step = 'v'; b.disabled = true; $('#gStep').textContent = '再点全句的谓语动词'; return; }
-    btns.forEach(z => { z.disabled = true; if(toks[+z.dataset.t].k) z.classList.add('miss'); });
-    const good = got.s && got.v, sv = k => toks.find(z => z.k === k).w;
-    $('#gStep').textContent = '绿色虚线是答案';
-    $('#gOut').innerHTML = `<div class="g-box ${good ? 'ok' : 'bad'}"><h4>${good ? '找对了' : '主干是：' + esc(sv('s')) + ' … ' + esc(sv('v'))}</h4>${esc(x.w)}<br>${esc(x.zh)}</div><div class="row"><button class="btn">下一题</button></div>`;
-    $('#gOut .btn').onclick = next;
-  });
+  const x = GRAM_LIS[nextIdx('lis', GRAM_LIS.length)], K = keepOf('lis', GRAM_LIS.length), ok = () => [x.a, x.a2].includes((K.v || '').trim().toLowerCase()), end = K.n > 0 && (K.n > 1 || ok()), [l, r] = x.s.split('____');
+  box.innerHTML = count('lis', GRAM_LIS.length) + `<div class="g-h" style="margin-top:8px;">把词改成能填进去的形式</div><p class="muted" style="margin:0;">看空前后的词，想清楚要不要加 s、要不要换词性。</p><div class="g-fill">${esc(l)}<span class="g-bl"><input type="text" id="gL" aria-label="填空，给出的词是 ${esc(x.b)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:15ch"><small>${esc(x.b)}</small></span>${esc(r)}</div><div data-o></div><div class="row g-act"><button class="btn" data-k>${end ? '下一题' : K.n ? '再检查一次' : '检查'}</button></div>`;
+  const e = box.querySelector('#gL'), o = box.querySelector('[data-o]'), b = box.querySelector('[data-k]'); e.value = K.v || ''; e.oninput = () => { K.v = e.value; e.classList.remove('n'); clearTimeout(e._t); e._t = setTimeout(save, 400); }; e.onblur = save; e.onkeydown = z => { if(z.key === 'Enter' && !z.isComposing) b.click(); };
+  if(K.n){ e.classList.add(ok() ? 'y' : 'n'); e.readOnly = end; o.innerHTML = end ? `<div class="g-box ${K.n === 1 ? 'ok' : 'bad'}"><h4>${K.n === 1 ? '写对了' : '答案：' + esc(x.a)}</h4>这里要填${esc(x.p)}。${esc(x.w)}</div>` : `<div class="g-box tip"><h4>还不对</h4>这里要填${esc(x.p)}，再写一次。拼写也看一下。</div>`; }
+  b.onclick = () => { if(end){ next(); return; } K.v = e.value.trim(); if(!K.v){ e.focus(); return; } if(!K.n) S.days[dkey()] = (S.days[dkey()] || 0) + 1; K.n = (K.n || 0) + 1; save(); specLis(box, next); };
 }
 const TENSE_SYS = `你是雅思口语老师，只检查三段口语回答里的时态和动词形式。
 ${STRICT}
@@ -3448,19 +3471,79 @@ function startFocus(body, r){
   const vs = variants(r), ex = new Set((S.extra[r.id] || []).map(v => v[0])), todo = vs.filter(v => did(r, v) !== 1).sort((a,b) => ex.has(b[0]) - ex.has(a[0]));
   S.focus = {id:r.id, list:(todo.length ? todo : vs).slice(0, 5), i:0, ok:0, cur:null}; save(); viewLib(body); window.scrollTo(0, 0);
 }
-function viewFocus(body){
-  const F = S.focus, r = rule(F.id), n = F.list.length, end = F.i >= n;
-  const quit = () => { const id = F.id; S.focus = null; save(); viewLib(body); const d = body.querySelector(`details[data-id="${id}"]`); if(d){ d.closest('.g-grp').open = true; d.open = true; d.scrollIntoView({block:'center'}); } };
-  body.innerHTML = `<div class="card"><div class="g-top"><b>${end ? '这个点练完了' : `单独练 · 第 ${F.i + 1} / ${n} 句`}</b><div class="g-links"><button data-quit>返回错句库</button></div></div><div class="muted">${esc(r.name)}</div><div class="g-bar"><i style="width:${Math.round(F.i / n * 100)}%"></i></div></div><div class="card" data-f></div>`;
+/* 按类练：同一类里错得最多、还没写对的先出 */
+const CATS = ['主谓一致和时态','单复数和冠词','一句一个谓语','动词搭配','词性','中式搭配'];
+const catRules = t => allRules().filter(r => r.t === t && variants(r)[0]), badOf = r => (prog(r.id).bad || 0) * 2 + (r.n || 1) - 1 + Object.values(S.did[r.id] || {}).filter(x => x === 0).length * 3;
+function startMix(t){
+  const last = new Set(S.mix ? S.mix.list.map(x => x.id) : []), l = catRules(t).map(r => ({r, k:badOf(r) - (last.has(r.id) && !Object.values(S.did[r.id] || {}).includes(0) ? 50 : 0) - (prog(r.id).step || 0) * 2 - Object.keys(S.did[r.id] || {}).length + Math.random()})).sort((a, b) => b.k - a.k).slice(0, 5).map(z => z.r);
+  S.mix = {t, i:0, ok:0, cur:null, list:l.map(r => { const vs = variants(r); return {id:r.id, v:vs.find(v => did(r, v) === 0) || vs.find(v => did(r, v) === undefined) || vs[Math.floor(Math.random() * vs.length)]}; })}; save();
+}
+function specCat(box){
+  const again = () => { delete specPages.cat; if(pages.spec) showSub(pages.spec); };
+  if(S.mix && S.mix.list.length){ viewFocus(box, again); return; }
+  box.innerHTML = `<div class="g-h">挑一类，连着练 5 句</div><p class="muted" style="margin:0 0 6px;">题目来自内置语法点和你的语法清单，常错的先出。</p>${CATS.map(t => { const l = catRules(t), w = l.reduce((a, r) => a + Object.values(S.did[r.id] || {}).filter(x => x === 0).length, 0); return l.length ? `<button class="g-old" data-t="${t}"><span>${t === '主谓一致和时态' ? '时态和主谓一致' : t}</span><small>${l.length} 个点${w ? ` · ${w} 句写错过` : ''}</small></button>` : ''; }).join('')}`;
+  box.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { startMix(b.dataset.t); again(); window.scrollTo(0, 0); });
+}
+/* ---------- 时态填空 ---------- */
+const tnParse = p => { const bl = [], seg = []; let n = 0; p.s.replace(/\{([^|}]+)\|([^|}]+)\|([^}]+)\}/g, (m, b, a, w, at) => { seg.push(p.s.slice(n, at)); bl.push({b, a:a.split('/'), w}); n = at + m.length; }); seg.push(p.s.slice(n).replace(/^ (?=[.,])/, '')); for(let i = 1; i < seg.length; i++) seg[i] = seg[i].replace(/^ (?=[.,])/, ''); return {bl, seg}; };
+const tnN = s => s.toLowerCase().replace(/[’‘`]/g, "'").replace(/won't/g, 'will not').replace(/can't|cannot/g, 'can not').replace(/n't\b/g, ' not').replace(/'ve\b/g, ' have').replace(/'re\b/g, ' are').replace(/'m\b/g, ' am').replace(/'ll\b/g, ' will').replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
+const tnOk = (v, x) => { const l = v.includes("'d") || v.includes('’d') ? [v.replace(/['’]d\b/, ' would'), v.replace(/['’]d\b/, ' had')] : [v]; return l.some(z => x.a.some(a => tnN(a) === tnN(z))); };
+/* 时态选对了，只是单复数或过去式的拼写不对：要单独说清楚 */
+const tnNear = (v, x) => { const u = tnN(v), one = s => tnN(s).replace(/\b(?:have|has)\b/, 'H').replace(/\b(?:am|is|are)\b/, 'B').replace(/\b(?:was|were)\b/, 'W').replace(/\b(?:do|does)\b/, 'D'); if(!u) return '';
+  if(x.a.some(a => one(a) === one(u) || (!/ /.test(tnN(a)) && !/ /.test(u) && (u + 's' === a || u + 'es' === a || a + 's' === u || a + 'es' === u || u.replace(/y$/, 'ies') === a) && !/(ed|ew|ose|ent)$/.test(a)))) return '时态对了，再看主语是单数还是复数。';
+  if(x.a.some(a => { const p = tnN(a).split(' '), q = u.split(' '); return p.length === q.length && p.slice(0, -1).join() === q.slice(0, -1).join() && /ed$/.test(q[q.length - 1]) && q[q.length - 1].startsWith(x.b.split(' ').pop().slice(0, 3)); })) return '时态对了，但这个动词的变化不规则，或者拼写不对。';
+  if(x.a.some(a => /^(?:is|are|was|were|have been|has been) /.test(a)) && !/^(?:is|are|was|were|have been|has been|am) /.test(u) && !/ing$/.test(tnN(x.a[0]))) return '这里要用被动。';
+  return ''; };
+const tnAll = p => { const {bl, seg} = tnParse(p); return seg.map((t, i) => esc(t) + (bl[i] ? `<b>${esc(bl[i].a[0])}</b>` : '')).join(''); };
+function tnPick(){
+  const f = S.sk.tnf, t = dkey(), l = TN.filter(p => !f || p.g === f), P = id => S.tn[id];
+  return l.filter(p => P(p.id) && P(p.id).due <= t && P(p.id).last !== t).sort((a, b) => P(a.id).ok - P(b.id).ok || (P(a.id).due < P(b.id).due ? -1 : 1))[0] || l.find(p => !P(p.id)) || l.slice().sort((a, b) => (P(a.id).at || 0) - (P(b.id).at || 0))[0];
+}
+function specFill(box){
+  if(!S.sk.tn || !TN.some(p => p.id === S.sk.tn.id)) { S.sk.tn = {id:tnPick().id, v:[], n:0, ok:[], qa:[]}; save(); }
+  const K = S.sk.tn, p = TN.find(z => z.id === K.id), {bl, seg} = tnParse(p), f = S.sk.tnf, right = i => tnOk(K.v[i] || '', bl[i]), end = K.n > 0 && (K.n > 1 || bl.every((x, i) => right(i)));
+  const redo = top => { specFill(box); if(top) window.scrollTo(0, 0); }, pct = g => { const z = S.tng[g]; return z ? `第一次就对 ${z[0]} / ${z[1]}` : '还没练'; };
+  box.innerHTML = `<div class="g-top"><div class="g-h" style="margin:0;">把动词填成对的时态</div></div><p class="muted" style="margin:4px 0 0;">先找时间词，再填。有的要加 have、will，有的要用被动。</p>
+    ${f ? `<div class="g-links left"><button data-f="">只练「${esc(TN_SIT[f].n)}」中，换回混合</button></div>` : ''}
+    <div class="g-fill">${seg.map((t, i) => esc(t) + (bl[i] ? `<span class="g-bl"><input type="text" data-i="${i}" aria-label="第 ${i + 1} 空，动词 ${esc(bl[i].b)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:${Math.max(7, Math.max(...bl[i].a.slice(0, 2).map(z => z.length)) + 2)}ch"><small>${i + 1} ${esc(bl[i].b)}</small></span>` : '')).join('')}</div>
+    ${end ? '' : `<div class="row g-act"><button class="btn" data-ok>${K.n ? '再检查一次' : '检查'}</button></div>`}<div data-o></div>
+    <details class="g-exp" data-sheet><summary>时间词和时态对照表</summary>${Object.entries(TN_SIT).map(([g, z]) => `<div class="g-li"><b>${esc(z.n)}</b> <span class="g-sm">${pct(g)}</span><br>时间词：${esc(z.w)}<br>用：${esc(z.f)}<br><span class="t-en">${esc(z.e)}</span><div class="g-links left"><button data-f="${g}">只练这一类</button></div></div>`).join('')}</details>`;
+  const ins = [...box.querySelectorAll('input[data-i]')], o = box.querySelector('[data-o]');
+  ins.forEach((e, i) => { e.value = K.v[i] || ''; if(K.n){ const y = right(i); e.classList.add(y ? 'y' : 'n'); if(y || end) e.readOnly = true; if(end && !y) e.closest('.g-bl').insertAdjacentHTML('beforeend', `<b class="g-ans1">${esc(bl[i].a[0])}</b>`); }
+    e.oninput = () => { K.v[i] = e.value; e.classList.remove('n'); clearTimeout(box._t); box._t = setTimeout(save, 400); }; e.onblur = save;
+    e.onkeydown = z => { if(z.key !== 'Enter' || z.isComposing) return; z.preventDefault(); const nx = ins.slice(i + 1).find(q => !q.readOnly); nx ? nx.focus() : box.querySelector('[data-ok]') && box.querySelector('[data-ok]').click(); }; });
+  box.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { S.sk.tnf = b.dataset.f || null; S.sk.tn = null; save(); redo(true); });
+  if(K.n && !end) o.innerHTML = `<div class="g-box tip"><h4>还有 ${bl.filter((x, i) => !right(i)).length} 个空要改</h4>${bl.map((x, i) => right(i) ? '' : `<div>${i + 1}. ${esc(tnNear(K.v[i] || '', x) || x.w)}</div>`).join('')}</div>`;
+  const chk = box.querySelector('[data-ok]'); if(chk) chk.onclick = () => {
+    ins.forEach((e, i) => { K.v[i] = e.value.trim(); }); const miss = ins.find((e, i) => !K.v[i]); if(miss){ miss.focus(); o.innerHTML = '<div class="g-box tip">还有空没填。拿不准也先填一个。</div>'; return; }
+    if(!K.n){ K.ok = bl.map((x, i) => right(i)); const g = p.g, z = S.tng[g] || [0, 0], all = K.ok.every(Boolean), was = S.tn[p.id] || {n:0, ok:0}; if(TN_SIT[g]) S.tng[g] = [z[0] + K.ok.filter(Boolean).length, z[1] + bl.length];
+      const ok = all ? was.ok + 1 : 0; S.tn[p.id] = {n:was.n + 1, ok, last:dkey(), at:Date.now(), due:addDays(dkey(), all ? [3, 7, 21][Math.min(ok - 1, 2)] : 1)}; S.days[dkey()] = (S.days[dkey()] || 0) + 1; }
+    K.n++; save(); redo(); };
+  if(!end) return;
+  const good = K.ok.filter(Boolean).length;
+  o.innerHTML = `<div class="g-box ${good === bl.length ? 'ok' : 'bad'}"><h4>第一次填对 ${good} / ${bl.length} 个${good === bl.length ? '' : '，这段明天再来一次'}</h4>${bl.map((x, i) => K.ok[i] ? '' : `<div>${i + 1}. <b>${esc(x.a.slice(0, 2).join(' / '))}</b>：${esc(x.w)}</div>`).join('')}</div>
+    <div class="row g-act"><button class="btn" data-nx>下一段</button></div>
+    ${good ? `<details class="g-exp"><summary>填对的空，为什么这样填</summary>${bl.map((x, i) => K.ok[i] ? `<div class="g-li">${i + 1}. <b>${esc(x.a.slice(0, 2).join(' / '))}</b>：${esc(x.w)}</div>` : '').join('')}</details>` : ''}
+    <details class="g-exp"${K.wb ? ' open' : ''}><summary>看中文，把整段写回英文</summary><p style="margin:0 0 8px;">${esc(p.zh)}</p><textarea id="gWb" spellcheck="false" autocorrect="off" style="min-height:120px;"></textarea><div class="row g-act"><button class="btn small secondary" data-wb>对答案</button></div><div data-wo></div></details><div data-q></div>`;
+  o.querySelector('[data-nx]').onclick = () => { S.sk.tn = null; save(); redo(true); };
+  const wb = o.querySelector('#gWb'); wb.value = K.wb || ''; wb.oninput = () => { K.wb = wb.value; clearTimeout(box._t); box._t = setTimeout(save, 400); }; wb.onblur = save;
+  const sw = () => { o.querySelector('[data-wo]').innerHTML = `<div class="g-box ref"><h4>对照原文，先看加粗的动词</h4><span class="t-en">${tnAll(p)}</span></div>`; }; o.querySelector('[data-wb]').onclick = () => { K.ws = true; save(); sw(); }; if(K.ws) sw();
+  const a = askBox({prompt:'时态填空：' + p.s.replace(/\{([^|}]+)\|[^}]+\}/g, '($1)'), ruleName:'根据时间选时态', tip:p.g in TN_SIT ? TN_SIT[p.g].f : '先找时间词，再选时态'}, bl.map((x, i) => `${i + 1}. ${K.v[i]}`).join('；'), bl.map((x, i) => ({wrong:K.v[i], right:x.a[0], why:x.w})).filter((x, i) => !K.ok[i]), bl.map((x, i) => `${i + 1}. ${x.a[0]}`).join('；'), {qid:'gTn', good:good === bl.length, log:K.qa || (K.qa = [])}); if(a) o.querySelector('[data-q]').appendChild(a);
+}
+function viewFocus(body, mix){
+  const F = mix ? S.mix : S.focus, n = F.list.length, end = F.i >= n, it = F.list[Math.min(F.i, n - 1)], r = rule(mix ? it.id : F.id) || GRAM_RULES[0];
+  const quit = mix ? () => { S.mix = null; save(); mix(); } : () => { const id = F.id; S.focus = null; save(); viewLib(body); const d = body.querySelector(`details[data-id="${id}"]`); if(d){ d.closest('.g-grp').open = true; d.open = true; d.scrollIntoView({block:'center'}); } };
+  body.innerHTML = `<div class="card"><div class="g-top"><b>${end ? '这个点练完了' : `单独练 · 第 ${F.i + 1} / ${n} 句`}</b><div class="g-links"><button data-quit>${mix ? '换一类' : '返回错句库'}</button></div></div><div class="muted">${esc(mix ? F.t : r.name)}</div><div class="g-bar"><i style="width:${Math.round(F.i / n * 100)}%"></i></div></div><div class="card" data-f></div>`;
   body.querySelector('[data-quit]').onclick = quit; const box = body.querySelector('[data-f]');
   if(end){
     box.innerHTML = `<div class="g-h">一次写对 ${F.ok} / ${n} 句</div><p class="muted">这里是加练，不算进“三个不同的日子写对”。它还会按时在今日练习里出现。</p><div class="row g-act"><button class="btn" data-q2>返回错句库</button><button class="btn secondary" data-m>AI 再出 3 句接着练</button></div>`;
+    if(mix){ box.innerHTML = `<div class="g-h">一次写对 ${F.ok} / ${n} 句</div><p class="muted">写错的点会先出现在下一组里。</p><div class="row g-act"><button class="btn" data-m>再练 5 句</button><button class="btn secondary" data-q2>换一类</button></div>`; box.querySelector('[data-m]').onclick = () => { startMix(F.t); viewFocus(body, mix); window.scrollTo(0, 0); }; box.querySelector('[data-q2]').onclick = quit; return; }
     box.querySelector('[data-q2]').onclick = quit;
     box.querySelector('[data-m]').onclick = async e => { const b = e.currentTarget; if(!hasKey()){ alert('要先在右上角填 DeepSeek API Key'); return; } b.disabled = true; b.textContent = '出题中…'; try{ await genMore(r); if(S.focus === F) startFocus(body, r); }catch(err){ b.disabled = false; b.textContent = '没成功，再试一次'; } };
     return;
   }
-  const kept = F.cur && F.cur.i === F.i ? F.cur : null, q = kept ? kept.q : qOf(r, F.list[F.i]);
-  practice(box, q, (ok, info) => { if(info.g) F.cur = {i:F.i, ans:info.ans, hint:info.hint, g:info.g, q}; mark(r, q, ok); if(ok) F.ok++; S.days[dkey()] = (S.days[dkey()] || 0) + 1; save(); }, () => { F.i++; F.cur = null; F.typed = ''; save(); viewFocus(body); window.scrollTo(0, 0); }, F.i + 1 >= n ? '完成' : '下一句', kept);
+  const kept = F.cur && F.cur.i === F.i ? F.cur : null, q = kept ? kept.q : qOf(r, mix ? it.v : it);
+  practice(box, q, (ok, info) => { if(info.g) F.cur = {i:F.i, ans:info.ans, hint:info.hint, g:info.g, q}; mark(r, q, ok); if(ok) F.ok++; S.days[dkey()] = (S.days[dkey()] || 0) + 1; save(); }, () => { F.i++; F.cur = null; F.typed = ''; save(); viewFocus(body, mix); window.scrollTo(0, 0); }, F.i + 1 >= n ? '完成' : '下一句', kept);
   const an = box.querySelector('#gAns'); if(!kept){ an.value = F.typed || ''; an.addEventListener('input', () => { F.typed = an.value; clearTimeout(an._t); an._t = setTimeout(save, 400); }); an.addEventListener('blur', save); }
 }
 function viewLib(body){
@@ -3500,6 +3583,7 @@ function merge(o){
   Object.entries(o.sub || {}).forEach(([k,n]) => S.sub[k] = Math.max(S.sub[k] || 0, n));
   const cs = new Set(S.checks.map(c => c.ts)); S.checks = S.checks.concat((o.checks || []).filter(c => !cs.has(c.ts))).sort((a,b) => a.ts - b.ts).slice(-40);
   Object.entries(o.did || {}).forEach(([k,v]) => { S.did[k] = Object.assign({}, v, S.did[k]); });
+  Object.entries(o.tn || {}).forEach(([k, v]) => { if(!S.tn[k] || (v.at || 0) > (S.tn[k].at || 0)) S.tn[k] = v; }); Object.entries(o.tng || {}).forEach(([k, v]) => { if(!S.tng[k] || v[1] > S.tng[k][1]) S.tng[k] = v; });
   if(!S.draft && o.draft) S.draft = o.draft;
   if(o.today && S.today && o.today.d === S.today.d && o.today.i > S.today.i) S.today = o.today; else if(o.today && !S.today) S.today = o.today;
 }
