@@ -224,6 +224,8 @@
   #panel-gram .g-essay mark.opt{background:#ebe7f2;border-bottom-color:#8c7fb0;} #panel-gram .g-essay mark.opt.cur{background:#d3cbe4;box-shadow:0 0 0 2px #8c7fb0;} #panel-gram .g-essay mark.opt sup{color:#5b4f78;}
   #panel-gram .g-key .o{background:#c3b8da;}
   #panel-gram .g-say{font-size:14px;color:#756e65;margin:-4px 0 4px;} #panel-gram .g-say.on{display:inline-block;background:#e4e9ee;color:#3f5568;font-weight:600;border-radius:6px;padding:6px 12px;}
+  #panel-gram .g-sents{margin-top:12px;} #panel-gram .g-si{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #eeeae3;padding:8px 0;font-size:15px;line-height:1.6;}
+  #panel-gram .g-si small{flex:0 0 auto;font-size:12.5px;color:#756e65;line-height:1.9;} #panel-gram .g-si small.y{color:#4e6350;} #panel-gram .g-si small.n{color:#9c5148;}
 </style>
 </head>
 <body>
@@ -2084,7 +2086,7 @@ const root = $('#panel-gram'), holder = $('#gBody');
 const within = el => q => el.querySelector(q);   /* 每个页面只在自己里面找元素，切走时也不会丢 */
 const dkey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
 const addDays = (k, n) => { const [y,m,d] = k.split('-').map(Number); return dkey(new Date(y, m-1, d+n, 12).getTime()); };
-const blank = () => ({it:{}, custom:[], extra:{}, days:{}, today:null, checks:[], runs:[], draft:'', sub:{}});
+const blank = () => ({it:{}, custom:[], extra:{}, days:{}, today:null, checks:[], runs:[], draft:'', sub:{}, did:{}, focus:null});
 const load = () => Object.assign(blank(), LS.get(KEYS.gram, {}));
 let S = load();
 const save = () => { S.ts = Date.now(); LS.set(KEYS.gram, S); };
@@ -2478,9 +2480,12 @@ const itemTop = (r, v) => {
   const fixMode = !v[0];
   return `<span class="g-tag">${r.k === 'zh' ? '中式思维' : esc(r.t)}</span>` + (fixMode ? `<div class="g-zh">改正这句：<br>${esc(r.mine)}</div>` : `<div class="g-zh">${esc(v[0])}</div><div class="g-say${sayOf(r) ? ' on' : ''}">${esc(sayOf(r) || '没有指定写法，意思对、没有错误就行')}</div>`);
 };
-function qOf(r){
-  const vs = variants(r), v = vs[prog(r.id).n % vs.length], zh = r.k === 'zh' && v.length > 2;
-  return {top:itemTop(r, v), say:v[0] ? sayOf(r) : '', free:!v[0] || freeOf(r), ruleName:r.name, tip:r.tip, why:GRAM_WHY[r.id], plain: zh ? v[1] : '', refs: zh ? v.slice(2) : v.slice(1), prompt: v[0] ? '把中文写成英文：' + v[0] : '改正这句英文：' + r.mine, ph: v[0] ? '写成英文' : '写出改正后的句子'};
+/* 每句练过没有：1 写对过，0 写错过，没有就是还没练 */
+const did = (r, v) => (S.did[r.id] || {})[v[0]];
+const mark = (r, q, ok) => { if(!q.zh) return; (S.did[r.id] = S.did[r.id] || {})[q.zh] = ok ? 1 : 0; };
+function qOf(r, pick){
+  const vs = variants(r), v = pick || vs.find(x => x[0] && did(r, x) !== 1) || vs[prog(r.id).n % vs.length], zh = r.k === 'zh' && v.length > 2;
+  return {top:itemTop(r, v), zh:v[0], say:v[0] ? sayOf(r) : '', free:!v[0] || freeOf(r), ruleName:r.name, tip:r.tip, why:GRAM_WHY[r.id], plain: zh ? v[1] : '', refs: zh ? v.slice(2) : v.slice(1), prompt: v[0] ? '把中文写成英文：' + v[0] : '改正这句英文：' + r.mine, ph: v[0] ? '写成英文' : '写出改正后的句子'};
 }
 function viewToday(body){
   const $ = within(body);
@@ -2508,7 +2513,7 @@ function viewToday(body){
   if(!r){ T.i++; T.cur = null; save(); viewToday(body); return; }
   const kept = T.cur && T.cur.i === T.i ? T.cur : null;   /* 批改过还没点下一题：恢复当时的题目和讲解 */
   const q = kept ? kept.q : qOf(r);
-  practice(box, q, (ok, info) => { if(info.g) T.cur = {i:T.i, ans:info.ans, hint:info.hint, g:info.g, q}; record(r.id, ok, info); if(ok) T.ok++; S.days[dkey()] = (S.days[dkey()] || 0) + 1; save(); topUp(r); }, step, T.i + 1 >= total ? '完成' : '下一题', kept);
+  practice(box, q, (ok, info) => { if(info.g) T.cur = {i:T.i, ans:info.ans, hint:info.hint, g:info.g, q}; record(r.id, ok, info); mark(r, q, ok); if(ok) T.ok++; S.days[dkey()] = (S.days[dkey()] || 0) + 1; save(); topUp(r); }, step, T.i + 1 >= total ? '完成' : '下一题', kept);
   const an = $('#gAns');       /* 还没提交的内容也留着 */
   if(!kept){ if(T.typed && T.typed.i === T.i) an.value = T.typed.v; an.addEventListener('input', () => { T.typed = {i:T.i, v:an.value}; clearTimeout(an._t); an._t = setTimeout(save, 400); }); an.addEventListener('blur', save); }
 }
@@ -2852,23 +2857,51 @@ function specTense(box, next){
 
 /* ---------- 错句库 ---------- */
 const stText = p => !p.n ? '没开始' : p.step >= 3 ? '已过关' : '写对 ' + p.step + ' / 3 次';
+/* 一个点下面的全部句子，AI 新出的排在前面 */
+function sentList(r, fresh){
+  const ex = new Set((S.extra[r.id] || []).map(v => v[0])), vs = variants(r).filter(v => v[0]).sort((a,b) => (did(r,a) === undefined ? 0 : 1) - (did(r,b) === undefined ? 0 : 1) || ex.has(b[0]) - ex.has(a[0]));
+  if(!vs.length) return '<div data-sents></div>';
+  return `<div data-sents class="g-sents">${fresh ? '<div class="g-box ok" style="margin:0 0 8px;"><h4>出好了，在下面</h4>点「现在练这个点」马上练，或者等它在今日练习里出现。</div>' : ''}<div class="g-sm">这个点的句子（${vs.length}）</div>${vs.map(v => { const d = did(r, v); return `<div class="g-si"><span>${esc(v[0])}</span><small class="${d === 1 ? 'y' : d === 0 ? 'n' : ''}">${ex.has(v[0]) ? 'AI 出的 · ' : ''}${d === 1 ? '写对过' : d === 0 ? '写错过' : '还没练'}</small></div>`; }).join('')}</div>`;
+}
+/* 单独练一个点：先练还没写对过的，最多 5 句 */
+function startFocus(body, r){
+  const vs = variants(r), ex = new Set((S.extra[r.id] || []).map(v => v[0])), todo = vs.filter(v => did(r, v) !== 1).sort((a,b) => ex.has(b[0]) - ex.has(a[0]));
+  S.focus = {id:r.id, list:(todo.length ? todo : vs).slice(0, 5), i:0, ok:0, cur:null}; save(); viewLib(body); window.scrollTo(0, 0);
+}
+function viewFocus(body){
+  const F = S.focus, r = rule(F.id), n = F.list.length, end = F.i >= n;
+  const quit = () => { const id = F.id; S.focus = null; save(); viewLib(body); const d = body.querySelector(`details[data-id="${id}"]`); if(d){ d.open = true; d.scrollIntoView({block:'center'}); } };
+  body.innerHTML = `<div class="card"><div class="g-top"><b>${end ? '这个点练完了' : `单独练 · 第 ${F.i + 1} / ${n} 句`}</b><div class="g-links"><button data-quit>返回错句库</button></div></div><div class="muted">${esc(r.name)}</div><div class="g-bar"><i style="width:${Math.round(F.i / n * 100)}%"></i></div></div><div class="card" data-f></div>`;
+  body.querySelector('[data-quit]').onclick = quit; const box = body.querySelector('[data-f]');
+  if(end){
+    box.innerHTML = `<div class="g-h">一次写对 ${F.ok} / ${n} 句</div><p class="muted">这里是加练，不算进“三个不同的日子写对”。它还会按时在今日练习里出现。</p><div class="row g-act"><button class="btn" data-q2>返回错句库</button><button class="btn secondary" data-m>AI 再出 3 句接着练</button></div>`;
+    box.querySelector('[data-q2]').onclick = quit;
+    box.querySelector('[data-m]').onclick = async e => { const b = e.currentTarget; if(!hasKey()){ alert('要先在右上角填 DeepSeek API Key'); return; } b.disabled = true; b.textContent = '出题中…'; try{ await genMore(r); if(S.focus === F) startFocus(body, r); }catch(err){ b.disabled = false; b.textContent = '没成功，再试一次'; } };
+    return;
+  }
+  const kept = F.cur && F.cur.i === F.i ? F.cur : null, q = kept ? kept.q : qOf(r, F.list[F.i]);
+  practice(box, q, (ok, info) => { if(info.g) F.cur = {i:F.i, ans:info.ans, hint:info.hint, g:info.g, q}; mark(r, q, ok); if(ok) F.ok++; S.days[dkey()] = (S.days[dkey()] || 0) + 1; save(); }, () => { F.i++; F.cur = null; F.typed = ''; save(); viewFocus(body); window.scrollTo(0, 0); }, F.i + 1 >= n ? '完成' : '下一句', kept);
+  const an = box.querySelector('#gAns'); if(!kept){ an.value = F.typed || ''; an.addEventListener('input', () => { F.typed = an.value; clearTimeout(an._t); an._t = setTimeout(save, 400); }); an.addEventListener('blur', save); }
+}
 function viewLib(body){
+  if(S.focus && rule(S.focus.id)){ viewFocus(body); return; }
   const $ = within(body);
   const rs = allRules().slice().sort((a,b) => (prog(b.id).bad||0) - (prog(a.id).bad||0));
   const grp = [['练习中', r => prog(r.id).n && prog(r.id).step < 3],['还没开始', r => !prog(r.id).n],['已过关', r => prog(r.id).step >= 3]];
   body.innerHTML = `<div class="card"><div class="g-h">怎样算过关</div><p class="muted" style="margin:0;">同一个点，在三个不同的日子都一次写对，内置的点每次还会换句子。过关后两周左右会再抽查一次。</p><p class="muted" style="margin:8px 0 0;">${listItems().length ? '语法清单已同步到 ' + esc(window.GRAM_LIST.updated) + '，共 ' + listItems().length + ' 条。' : '还没读到语法清单，联网后重新打开试试。'}</p></div>` +
-    grp.map(([n,f]) => { const l = rs.filter(f); return l.length ? `<div class="card"><div class="g-h">${n}（${l.length}）</div>${l.map(r => { const p = prog(r.id); return `<details class="g-rule" data-id="${r.id}"><summary><span class="nm">${esc(r.name || r.mine)}</span><span class="st">${stText(p)}${p.bad ? ' · 错 ' + p.bad : ''}</span></summary><div class="in"><span class="g-tag">${r.k === 'zh' ? '中式思维' : esc(r.t)}</span>${r.mine ? `<div>你以前写的：<s style="color:#9c5148;">${esc(r.mine)}</s></div>` : ''}<div>${esc(r.tip)}</div>${p.n ? `<div class="muted">下次出现：${esc(p.due)}</div>` : ''}<div class="row"><button class="btn small secondary" data-ai>AI 出 3 句新的</button>${r.id[0] === 'M' ? '<button class="btn small danger" data-del>删除</button>' : ''}</div></div></details>`; }).join('')}</div>` : ''; }).join('') +
+    grp.map(([n,f]) => { const l = rs.filter(f); return l.length ? `<div class="card"><div class="g-h">${n}（${l.length}）</div>${l.map(r => { const p = prog(r.id); return `<details class="g-rule" data-id="${r.id}"><summary><span class="nm">${esc(r.name || r.mine)}</span><span class="st">${stText(p)}${p.bad ? ' · 错 ' + p.bad : ''}</span></summary><div class="in"><span class="g-tag">${r.k === 'zh' ? '中式思维' : esc(r.t)}</span>${r.mine ? `<div>你以前写的：<s style="color:#9c5148;">${esc(r.mine)}</s></div>` : ''}<div>${esc(r.tip)}</div>${p.n ? `<div class="muted">下次出现：${esc(p.due)}</div>` : ''}${sentList(r)}<div class="row"><button class="btn small" data-now>现在练这个点</button><button class="btn small secondary" data-ai>AI 出 3 句新的</button>${r.id[0] === 'M' ? '<button class="btn small danger" data-del>删除</button>' : ''}</div></div></details>`; }).join('')}</div>` : ''; }).join('') +
     `<div class="card"><div class="g-h">加自己的错句</div><label class="g-lab" for="gW">你写错的</label><input type="text" id="gW" autocorrect="off" autocapitalize="off"><label class="g-lab" for="gR">正确的</label><input type="text" id="gR" autocorrect="off"><label class="g-lab" for="gZ">中文（可不填，不填就出成改错题）</label><input type="text" id="gZ"><div class="row"><button class="btn" id="gAdd">加入</button></div>
       <details class="g-rule" style="margin-top:14px;"><summary><span class="nm">从「语法清单」批量导入</span></summary><div class="in"><p class="muted" style="margin:0 0 8px;">在表格里选中「你的原句」和「正确写法」两列，复制，贴到这里。建议一次不超过 10 条。</p><textarea id="gBulk" style="min-height:110px;"></textarea><div class="row"><button class="btn small" id="gImp">导入</button><span class="muted" id="gImpO"></span></div></div></details></div>
     <div class="card"><div class="g-h">换设备时带走进度</div><p class="muted" style="margin:0 0 10px;">进度存在当前浏览器里，手机、平板、电脑不会自动同步。在旧设备复制，发给自己，在新设备贴进来。</p><div class="row g-act"><button class="btn secondary" id="gOutB">复制进度</button></div><label class="g-lab" for="gIn">贴入另一台设备的进度</label><textarea id="gIn" style="min-height:76px;"></textarea><div class="row"><button class="btn" id="gInB">合并进来</button><span class="muted" id="gInO"></span></div></div>`;
-  body.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const id = b.closest('details').dataset.id; if(confirm('删除这条错句？')){ S.custom = S.custom.filter(r => r.id !== id); delete S.it[id]; delete S.extra[id]; save(); viewLib(body); } });
+  body.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const id = b.closest('details').dataset.id; if(confirm('删除这条错句？')){ S.custom = S.custom.filter(r => r.id !== id); delete S.it[id]; delete S.extra[id]; delete S.did[id]; save(); viewLib(body); } });
   body.querySelectorAll('[data-ai]').forEach(b => b.onclick = async () => {
     const r = rule(b.closest('details').dataset.id); if(!hasKey()){ alert('要先在右上角填 DeepSeek API Key'); return; }
     b.disabled = true; b.textContent = '出题中…';
     try{
-      const n = await genMore(r); b.textContent = '已加入 ' + n + ' 句';
+await genMore(r); const box = b.closest('.in').querySelector('[data-sents]'); if(box) box.outerHTML = sentList(r, true); b.disabled = false; b.textContent = '再出 3 句';
     }catch(e){ b.disabled = false; b.textContent = '没成功，再试一次'; }
   });
+  body.querySelectorAll('[data-now]').forEach(b => b.onclick = () => startFocus(body, rule(b.closest('details').dataset.id)));
   $('#gAdd').onclick = () => { const w = $('#gW').value.trim(), r = $('#gR').value.trim(), z = $('#gZ').value.trim(); if(!r || (!w && !z)){ (r ? $('#gW') : $('#gR')).focus(); return; } addCustom({t:'自己加的', name:r, mine:w, tip:w ? '你以前写成：' + w : '自己加的句子', v:[[z, r]]}); viewLib(body); };
   $('#gImp').onclick = () => {
     const have = new Set(S.custom.map(r => r.mine)); let n = 0;
@@ -2885,6 +2918,7 @@ function merge(o){
   Object.entries(o.days || {}).forEach(([k,n]) => S.days[k] = Math.max(S.days[k] || 0, n));
   Object.entries(o.sub || {}).forEach(([k,n]) => S.sub[k] = Math.max(S.sub[k] || 0, n));
   const cs = new Set(S.checks.map(c => c.ts)); S.checks = S.checks.concat((o.checks || []).filter(c => !cs.has(c.ts))).sort((a,b) => a.ts - b.ts).slice(-40);
+  Object.entries(o.did || {}).forEach(([k,v]) => { S.did[k] = Object.assign({}, v, S.did[k]); });
   if(!S.draft && o.draft) S.draft = o.draft;
   if(o.today && S.today && o.today.d === S.today.d && o.today.i > S.today.i) S.today = o.today; else if(o.today && !S.today) S.today = o.today;
 }
@@ -2897,7 +2931,7 @@ const navBtn = v => root.querySelector(`[data-v="${v}"]`);
 const ready = v => { if(at !== v || !root.classList.contains('active')) navBtn(v).classList.add('dot'); };
 function go(v){
   if(at) scrolls[at] = window.scrollY;
-  const stale = !pages[v] || v === 'lib' || (v === 'today' && S.today && S.today.d !== dkey());
+  const stale = !pages[v] || (v === 'lib' && !(S.focus && pages[v].querySelector('[data-f]'))) || (v === 'today' && S.today && S.today.d !== dkey());
   if(!pages[v]) pages[v] = document.createElement('div');
   root.querySelectorAll('[data-v]').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   navBtn(v).classList.remove('dot');
