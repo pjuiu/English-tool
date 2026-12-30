@@ -251,6 +251,16 @@
   :is(#panel-gram,#panel-think) #tOwn{min-height:76px;}
   :is(#panel-gram,#panel-think) .t-en{color:#4e6350;font-weight:600;}
   :is(#panel-gram,#panel-think) .t-th button{padding:8px 12px;}
+  :is(#panel-gram,#panel-think) .t-big{min-height:230px;line-height:1.8;resize:vertical;}
+  :is(#panel-gram,#panel-think) .t-th{margin-top:10px;}
+  :is(#panel-gram,#panel-think) .t-res{margin-top:12px;font-size:14px;line-height:1.7;} :is(#panel-gram,#panel-think) .t-res>div{padding:6px 0;border-top:1px solid #e8e4de;} :is(#panel-gram,#panel-think) .t-res b{display:block;} :is(#panel-gram,#panel-think) .t-res span{display:inline-block;margin-right:14px;} :is(#panel-gram,#panel-think) .t-res i{font-style:normal;margin-right:5px;}
+  :is(#panel-gram,#panel-think) .t-ol{border-top:1px solid #e8e4de;padding:12px 0;font-size:15px;line-height:1.75;} :is(#panel-gram,#panel-think) .t-ol ol{margin:6px 0;padding-left:1.4em;} :is(#panel-gram,#panel-think) .t-ol li{padding:1px 0;} :is(#panel-gram,#panel-think) .t-eg{color:#5a544d;}
+  :is(#panel-gram,#panel-think) .t-mine{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;color:#4e6350;background:#ebefe8;border-radius:4px;padding:1px 7px;}
+  :is(#panel-gram,#panel-think) .t-k{display:inline-block;font-size:12.5px;font-weight:700;border-radius:4px;padding:1px 8px;margin-right:8px;} :is(#panel-gram,#panel-think) .t-k.ok{color:#4e6350;background:#ebefe8;} :is(#panel-gram,#panel-think) .t-k.bad{color:#9c5148;background:#f2e7e5;}
+  :is(#panel-gram,#panel-think) .t-cap{display:none;font-weight:700;font-size:16px;}
+  @media (max-width:899px){:is(#panel-gram,#panel-think) .t-two .off{display:none;}}
+  @media (min-width:900px){:is(#panel-gram,#panel-think) .t-two{display:grid;grid-template-columns:1fr 1fr;gap:28px;}:is(#panel-gram,#panel-think) .t-sw{display:none;}:is(#panel-gram,#panel-think) .t-cap{display:block;margin-bottom:4px;}}
+  @media (min-width:640px){:is(#panel-gram,#panel-think) .t-res>div{display:grid;grid-template-columns:9em 1fr 1fr;gap:8px;}:is(#panel-gram,#panel-think) .t-res span{margin:0;}}
 </style>
 </head>
 <body>
@@ -423,9 +433,6 @@
 </div>
 <!-- ================= 思路训练 ================= -->
 <div class="panel" id="panel-think">
-  <div class="card"><div class="g-nav">
-    <button data-p="plan">列提纲</button><button data-p="sift">选理由</button><button data-p="brk">找断点</button><button data-p="want">方法速查</button>
-  </div></div>
   <div id="tBody"></div>
 </div>
 </main>
@@ -2326,6 +2333,82 @@ const TH_INFO = {edu:['约 25%','学校、孩子、大学'],tech:['约 15%','手
 Object.keys(TH_ZH).forEach(k => TH_THEMES[k].r.forEach((x, i) => { x[4] = TH_ZH[k][i][0]; x[5] = TH_ZH[k][i][1]; }));
 /* 课上补充的方向，归到七大主题里 */
 const TH_POOL_AT = {edu:['教育'],tech:['科技和信息','老年人'],soc:['政府政策和社会现象','城市化','犯罪和法律'],env:['环境和动物'],life:['社交和人际','消费和时尚'],work:['工作'],cul:[]};
+/* ================= 7 分、9 分示范提纲（每个主题一道，手写） =================
+   p：[观点, [为什么，一步一步], 例子, 英文主题句, [短语]] ；con：[反方, 回应] */
+const TH_MODEL = {
+ museum:{
+  o7:{pos:'应该免费。',p:[
+   ['免费以后，钱不多的家庭也能去',['一家四口的门票加上交通，要花不少钱','父母会觉得不如去公园','免费以后，周末想去就去'],'比如，父母只有一个人上班的家庭，可以每个月带孩子去一次。','If museums are free, families with low incomes can visit them too.',['cannot afford the tickets','at the weekend']],
+   ['免费以后，大家会常去，更了解自己的城市',['买了票的人总想一次看完，走得很快','不要钱，可以每次只看一个展厅','看的次数多了，才记得住'],'比如，住在附近的老人可以每周带孙子去看半小时。','People will visit more often and learn more about their own city.',['one room at a time','local history']]],
+   con:['没有门票收入，博物馆没钱维护','可以靠政府拨款、捐款和纪念品店']},
+  o9:{pos:'平时的展览应该免费，特别的展览可以收费。',p:[
+   ['门票挡住的，主要是本来就不去的人',['喜欢看展的人，花钱也会去','从来没去过的人会想：万一不好看，钱就浪费了','免费去掉了这个担心，他们才愿意走进去第一次'],'比如，带孩子路过的父母可以进去看十分钟，孩子不喜欢就走，没有损失。','Ticket prices mainly keep out people who have never been to a museum.',['a waste of money','lose nothing by walking in']],
+   ['很多博物馆本来就是用大家交的税建的',['房子、修复和员工工资，很多来自税收','没去过的人也交了税','再收门票，付不起的人等于出了钱却用不上'],'就像公共图书馆，没有人会在门口收费。','Many museums are already paid for by taxpayers.',['be funded by taxes','pay twice for the same thing']]],
+   con:['免费会太挤，收入也变少','太挤可以提前预约；特别的展览和商店照样收费，维护的钱不会断']},
+  diff:'7 分说清了免费的好处。9 分多想了两步：门票到底挡住了谁，这些钱本来是谁出的；还给立场加了条件。'},
+ 'v-gap':{
+  o7:{pos:'对学习的好处更多。',p:[
+   ['先工作一段时间，更清楚自己想学什么',['很多高中生选专业，只看名字好不好听','真正做过相关的工作，才知道每天在做什么','选对了，上课更有动力'],'比如，想学酒店管理的人，先在前台做三个月，就知道自己喜不喜欢和客人打交道。','Working first helps students choose the right subject.',['find out what a job is really like','feel more motivated in class']],
+   ['旅行或工作能练习沟通，大学里用得上',['高中生平时只和同学、老师说话','工作时要听别人的意见，也要说清自己的想法','上大学后做小组作业，不怕开口'],'比如，在咖啡店打过工的学生，更敢在课堂上提问。','Travel and work improve the communication skills students need at university.',['express their ideas clearly','group projects']]],
+   con:['停下来太久，会忘记怎么学习','时间不用长，一个暑假就够；休息好了，反而更想学']},
+  o9:{pos:'有利于学习，前提是时间不长，而且和以后要学的有关。',p:[
+   ['有了实际经验，课本里的内容才听得懂',['大学的理论很抽象，没见过的人只能背','见过真实的问题，就知道这个理论在解决什么','所以同样一节课，他学到的更多'],'比如，在商店做过收银的学生，学到「库存」这一课，马上想起过年前货架空了的那几天。','Students with real experience understand theories more easily.',['too abstract to understand','connect what they learn with real life']],
+   ['自己赚过钱的人，更珍惜上学的时间',['一直上学的人，觉得上课是应该的','站过一天、赚过一点钱，就知道没有技能的工作有多累','回到学校，他是自己想学，不是父母让他学'],'比如，在工厂做过一个夏天的人，很少会随便逃课。','Those who have earned their own money value their studies more.',['take something for granted','study for themselves, not for their parents']]],
+   con:['有的人赚到钱，就不想回来上学了','所以应该先申请好大学、留好位置，再去工作几个月']},
+  diff:'7 分写的是「更有动力」「更会沟通」。9 分说清了为什么同一节课他能学到更多，还说明了什么情况下才有利。'},
+ 'v-net':{
+  o7:{pos:'总体是好事。',p:[
+   ['网上办事省时间',['下班以后很多店已经关门了','手机上几分钟就能买好、付完钱','周末不用排队，可以休息'],'比如，上班的妈妈在地铁上就能买好一周的菜。','Doing things online saves people a lot of time.',['place an order in a few minutes','queue in shops']],
+   ['住得远的人也能找到更多工作',['小城市的好工作少','线上工作不用搬家','收入高了，也能留在父母身边'],'比如，在老家的设计师可以给大城市的公司做图。','Online work gives people outside big cities more job choices.',['work from their hometown','without moving to a big city']]],
+   con:['大家见面少，感情会变淡','省下的时间可以用来见真正想见的人']},
+  o9:{pos:'对大多数人是好事，但是不会用网络的人需要帮助。',p:[
+   ['省下来的是办事的时间，不是和人相处的时间',['以前出门见的很多是收银员、柜台的人，不是朋友','这些事搬到网上，没有失去什么关系','空出来的时间才留给家人'],'比如，以前交水电费要排半小时，现在这半小时可以陪孩子吃饭。','What people lose is errands, not real relationships.',['pay bills online','spend the time they save with family']],
+   ['小生意不再受地点限制',['开在小路里的店，以前只有附近的人知道','放到网上，全国的人都能搜到','房租便宜，也能活下去'],'比如，做手工包的人在家就能卖，不用在商场租一个柜台。','Small businesses no longer depend on a good location.',['pay high rent','reach customers across the country']]],
+   con:['老人不会用，反而更不方便','所以医院、银行要留人工窗口，不能全部改成线上']},
+  diff:'7 分说「省时间」。9 分问了一句「省的是哪一种时间」，直接回答了题目里「不再面对面」这个担心。'},
+ plastic:{
+  o7:{pos:'应该禁止。',p:[
+   ['塑料袋用一次就扔，垃圾太多',['买一次菜会拿三四个袋子','到家就扔了，用了不到半小时','埋在地里很多年都不会消失'],'比如，很多海滩上最常见的垃圾里就有塑料袋。','Plastic bags are thrown away after being used once.',['last for many years in the ground','end up on beaches']],
+   ['不提供塑料袋，大家很快会习惯自己带',['现在不带袋子，是因为店里有','店里没有了，忘带一次就会记住','布袋可以用上百次'],'比如，很多人现在出门会带一个折叠袋放在包里。','People will soon get used to bringing their own bags.',['a reusable bag','get into the habit of']]],
+   con:['有些东西一定要用塑料袋装，比如生肉','这类可以例外，只禁止结账时拿的袋子']},
+  o9:{pos:'应该禁止结账用的塑料袋，生鲜用的先不禁。',p:[
+   ['光靠收费不够，几毛钱没有人在意',['一个袋子的价格，和一车菜比太小了','收费几个月以后，大家又习惯付钱','只有拿不到，才会真的改变'],'比如，超市早就收费了，结账时买袋子的人还是很多。','A small charge is not enough to change people’s habits.',['too cheap to matter','go back to their old habits']],
+   ['在源头禁止，比以后清理便宜得多',['袋子很轻，风一吹就进了河里','流到海里以后，几乎没有办法捡回来','少生产一个，就不用花钱去找它'],'比如，沿海城市每年都要请人清理沙滩，第二天又冲上来一批。','Stopping plastic bags at the source is cheaper than cleaning them up later.',['be carried into rivers','almost impossible to collect']]],
+   con:['布袋更贵，对钱不多的人不公平','一个布袋能用几年；商店也可以在开始时免费送一个']},
+  diff:'7 分说「塑料袋不好」。9 分回答了「为什么要禁止，而不是收费」，这才是题目真正在问的。'},
+ 'v-gift':{
+  o7:{pos:'原因是忙，也怕送错；总体不太好。',p:[
+   ['为什么：没时间挑，也怕对方不喜欢',['挑礼物要逛很久，还要想对方缺什么','买错了，对方也不好意思说','送钱最简单，对方想买什么都行'],'比如，参加同事的婚礼，不熟，就直接给红包。','People are too busy to choose a gift and afraid of choosing the wrong one.',['spend hours shopping','let them buy what they need']],
+   ['不好的地方：看不出心意',['礼物说明你花时间想过这个人','钱谁送都一样，过几天就忘了','慢慢变成比谁给得多'],'比如，奶奶织的围巾会留很多年，她给的两百块第二天就花掉了。','Money does not show that you have thought about the person.',['a personal gift','compare how much people give']]],
+   con:null},
+  o9:{pos:'原因是关系变了；朋友之间送钱不好，帮忙性质的送钱没有问题。',p:[
+   ['为什么：现在要送礼的人变多了，却没有以前熟',['以前送礼的都是邻居和亲戚，知道对方家里缺什么','现在同事、客户结婚也要送，根本不了解','不了解又不能不送，钱最安全'],'比如，一年收到七八张请帖，有一半是不常说话的同事。','People now give gifts to many others they hardly know.',['know what the family needs','the safest choice']],
+   ['好还是坏：看这份礼是为了什么',['新婚要买家具，钱确实能帮上忙','但是朋友过生日，要的是「你记得我喜欢什么」','用钱代替，等于省掉了了解对方这一步'],'比如，朋友记得你在学画画，送一盒颜料，比同样价格的红包更让人开心。','Whether it is good depends on what the gift is for.',['help a young couple set up home','remember what a friend likes']]],
+   con:null},
+  diff:'7 分的原因是「忙」。9 分多问了一句：以前的人也忙，为什么以前不送钱？这样才找到真正的原因。'},
+ remote:{
+  o7:{pos:'利大于弊。',p:[
+   ['好处：每天省下通勤时间',['大城市里来回要一两个小时','到家已经很累，没力气做别的','在家工作，这段时间可以陪家人、运动'],'比如，有孩子的员工可以早上送孩子上学，再开始工作。','Working from home saves employees hours of travelling every day.',['get home exhausted','take their children to school']],
+   ['坏处：新员工学得慢',['新人遇到小问题，要发消息等回复','不好意思一直问，就自己猜','容易做错，也很难认识同事'],'比如，刚毕业的人在办公室，转头就能问旁边的人。','New employees learn more slowly at home.',['wait for a reply','ask the person next to them']]],
+   con:null},
+  o9:{pos:'利大于弊，但是新人应该先在办公室待一段时间。',p:[
+   ['好处：公司能留住原本会辞职的人',['有些人辞职，不是不想做，是家里走不开','能在家工作，就不用二选一','公司不用重新招人、重新教'],'比如，要照顾生病父母的老员工，每周在家三天，就能继续做下去。','Remote work helps companies keep staff who would otherwise have to leave.',['look after sick parents','train a new person from the beginning']],
+   ['坏处：看不见的学习没有了',['很多本事不是别人教的，是坐在旁边听来的','同事怎么打电话、怎么拒绝客户，在家都听不到','会做的人不受影响，不会的人差距越来越大'],'比如，新来的销售听老同事打三天电话，比看一周资料学得多。','New staff lose the chance to learn by watching others.',['pick up skills by listening','fall further behind']]],
+   con:null},
+  diff:'7 分的好处是「省时间」，谁都会写。9 分写了公司为什么也愿意，坏处还说清了是哪一种学习没有了。'},
+ oldbuild:{
+  o7:{pos:'应该保护，尤其是有历史的。',p:[
+   ['支持保护：老房子让人看到以前的生活',['书上的历史很远，记不住','走进老房子，能看到以前的厨房和床','孩子会问问题，也就记住了'],'比如，很多城市的老街，游客和本地人都愿意去走一走。','Old buildings show people how others lived in the past.',['see history with their own eyes','walk along the old streets']],
+   ['支持拆掉：住的人不方便，也不安全',['老房子没有电梯，水管常坏','老人上下楼很难','同一块地盖新楼，能住更多人'],'比如，住在六楼没有电梯的老人，一周只下楼一次。','Some old buildings are inconvenient and unsafe to live in.',['without a lift','house more families']]],
+   con:null},
+  o9:{pos:'该不该拆，看它还有没有人用；能改的先改，不能只看年龄。',p:[
+   ['支持保护：拆掉以后没有办法重来',['新楼不好看，十年以后可以再盖','老房子拆了，照着图纸重建也只是假的','不能反悔的事，应该更小心'],'比如，有些城市拆了老街又重新盖「仿古街」，里面卖的东西和别处一模一样，本地人很少去。','Once an old building is gone, it cannot be brought back.',['a decision that cannot be undone','a copy of the original']],
+   ['支持拆掉：没有人用的老房子，保护了也会坏',['关着门的老房子没人修，几年就漏水','一直花钱，却没有人进去过','这笔钱可以先给还住着人的楼装电梯'],'所以更好的办法是改成咖啡馆、图书馆，有人用，才有钱修。','Buildings that nobody uses will fall apart even if they are protected.',['stand empty for years','be turned into a library or a café']]],
+   con:null},
+  diff:'7 分是一边说好、一边说不好。9 分找到了判断的标准：能不能反悔、有没有人用，所以立场更清楚。'}
+};
+/* 空话：出现就要求重写 */
+const TH_EMPTY = /促进社会(的)?(发展|进步|和谐)|具有(重要|深远|重大)|至关重要|综合素质|全面发展|可持续发展|美好(的)?(未来|明天)|提升(生活|幸福)(质量|感)|身心健康发展|正能量|多元化发展|社会各界|共同努力|不可或缺|推动.{0,6}(进步|发展)|丰富(了)?.{0,4}精神(世界|生活)|开阔(了)?(视野|眼界)|增强.{0,6}(意识|凝聚力)|有利于.{0,8}(发展|成长)/;
 /* 内置 24 个点的讲解：why=为什么会错，same=[错, 对]，check=下次自查 */
 const GRAM_WHY = {
 R11:{why:'中文动词不变形，“去年去、住、交”长得和现在一样，时间全靠“去年”两个字。英语每个动词都要自己标出是过去，第一个改了，后面的也都要改。',same:[['I got up and go to work.','I got up and went to work.'],['We talked and have fun.','We talked and had fun.']],check:'从头到尾只看动词，一个一个问：这是过去的事吗？'},
@@ -3338,120 +3421,137 @@ holder.innerHTML = '<div class="card loading-box"><div class="spinner"></div>正
 document.addEventListener('visibilitychange', () => { if(!document.hidden && opened && at === 'today' && S.today && S.today.d !== dkey() && !S.today.cur) viewToday(pages.today); });
 window.addEventListener('pagehide', () => { if(opened) document.activeElement && document.activeElement.blur && document.activeElement.blur(); });
 
-/* ================= 思路训练 ================= */
+/* ================= 思路训练：看主题 → 一个框写提纲 → 7 分 / 9 分提纲 → 换一道相近的 ================= */
 KEYS.think = 'eol_think';
 const thRoot = document.querySelector('#panel-think'), thHold = document.querySelector('#tBody');
-const thLoad = () => Object.assign({cur:'', runs:{}, own:[], dr:{}, page:'plan', done:[]}, LS.get(KEYS.think, {}));
-let T = thLoad(), thTm;
+const thLoad = () => Object.assign({cur:'museum', w:{}, own:[], theme:'', tab:'o7', view:'', done:[]}, LS.get(KEYS.think, {}));
+let T = thLoad(), thTm = 0;
 const thSave = () => { clearTimeout(thTm); thTm = 0; if(window.EOL_IMPORTED) return; T.ts = Date.now(); LS.set(KEYS.think, T); };
 const thLater = () => { clearTimeout(thTm); thTm = setTimeout(thSave, 400); };
-const thQ = id => T.own.concat(TH_V, TH_Q).find(q => q.id === id);
+const thBank = () => T.own.concat(TH_Q.slice(0, 1), TH_V, TH_Q.slice(1));
+const thQ = id => thBank().find(q => q.id === id);
 const fam = q => q.t === 'a' ? 'a' : /f/.test(q.t) ? 'f' : 'e';
-/* 比较类：两个理由一正一反就是平衡，不用再让步；同一边才需要 */
-const sameSide = r => !!r && r.pick.length === 2 && r.pick[0].d === r.pick[1].d;
-const STEPS = (q, r) => [['type','审题'],['idea','找观点'],['sift','过筛'],['chain','推理链'],['ex','例子']].concat(q.t === 'a' || (q.c && !sameSide(r)) ? [] : [['con','让步拉回']], [['plan','提纲']]);
-const newRun = q => ({id:q.id, step:'type', type:'', pick:[], v:{}, J:{}, log:{}, ms:0, seen:{}});
-/* 只算真正在做题的时间：停下超过 1 分钟不计 */
-let thTick = 0; const active = r => { const n = Date.now(); if(thTick && n - thTick < 60000) r.ms += n - thTick; thTick = n; };
+const LAST = q => q.t === 'a' ? {k:q.part === '好坏' ? '好坏' : '办法'} : {k:'E'};
+const W = id => T.w[id] = T.w[id] || {mine:'', out:null, fb:null, log:[]};
+const head = (t, s) => `<div class="g-h">${t}</div><div class="muted">${s}</div>`;
+/* 框里先放好格式，照着填就行 */
+const FORM = q => q.t === 'a' ? `原因1：\n具体说：\n原因2：\n具体说：\n${LAST(q).k}：\n具体说：\n例子：\n` : '立场：\n观点1：\n为什么：\n例子：\n观点2：\n为什么：\n例子：\n反方会说：\n';
+const bare = t => String(t || '').replace(/^\s*(立场|观点\s*\d?|为什么|例子|反方会说|原因\s*\d?|具体说|办法|好坏)\s*[：:]/gm, '').replace(/\s+/g, '');
+const rich = t => esc(t).replace(/\*([^*]+)\*/g, '<b class="t-en">$1</b>').split('|').join('<br>');
+const pairRows = l => l.map(x => `<div class="t-line"><b>${esc(x[0])}</b><br>${rich(x[1])}</div>`).join('');
+const libRows = l => l.map(x => `<div class="t-line"><b>${esc(x[0])}</b><br>正：${rich(x[1])}<br>反：${rich(x[2])}</div>`).join('');
+const resRows = t => { return t.r.map(x => `<div class="t-line"><b>${esc(x[0])}</b> <span class="t-en">${esc(x[3])}</span><br><span class="t-ok">更近</span>${esc(x[4])} <span class="t-en">${esc(x[1])}</span><br><span class="t-no">更远</span>${esc(x[5])} <span class="t-en">${esc(x[2])}</span></div>`).join(''); };
 
-/* ---------- 检查：一次看完这一步的所有格子，通过的不再翻案 ---------- */
-const DEPS = k => { const m = k.match(/^(r\d)\.(\w+)$/); if(!m) return k === 'cb' ? ['stance','ca'] : k === 'ca' ? ['stance'] : []; const p = m[1] + '.'; return ({txt:['stance'], C:[p+'txt'], A:[p+'txt',p+'C'], E:[p+'txt',p+'C',p+'A'], ex:[p+'txt']})[m[2]] || []; };
-const sig = (r, k) => [k].concat(DEPS(k)).map(x => (r.v[x] || '').trim()).join('¦');
-const verdict = (r, k) => { const j = r.J[k]; return j && (r.v[k] || '').trim() ? Object.assign({fresh:j.sig === sig(r, k)}, j) : null; };
-const COACH = `你是雅思大作文的思路教练，学习者在列提纲。他可以写中文、英文或中英混合。
-- 只看思路，不评论语法、用词和拼写。
-- 判断要宽松：意思到了就算通过，简短也可以。和参考想法不同，只要合理，也算通过。不能因为“可以更好”就不通过。
-- 不通过时，say 先用一句话说清楚缺了什么，再问一个问题，引导他自己想出来。40 到 70 字，说大白话，不能直接给出答案。
-- fix 是给他对照的一种写法：在他的想法上改，用一句简单的中文，要和其他格子接得上，也必须符合下面的标准。
-- 标了“之前已通过”的格子保持通过，除非别处改了以后明显接不上。
-- 只输出 JSON：{"r":[{"k":"格子代号","ok":true,"say":"","fix":""}]}，每个格子都要有。通过的 say 写一句具体说明好在哪里，20 字以内，fix 写空字符串。`;
-async function thJudge(q, r, keys, names, rules){
-  const g = await ask(COACH + '\n通过的标准：\n' + rules, `${thCtx(q, r)}\n要检查的格子：\n${keys.map(k => { const j = verdict(r, k); return `${k}（${names[k]}）${j && j.ok ? '【之前已通过】' : ''}：${r.v[k].trim()}`; }).join('\n')}`, 2500);
-  const L = Array.isArray(g.r) ? g.r : []; let n = 0;
-  keys.forEach(k => { const x = L.find(z => z && z.k === k); if(!x) return; n++; r.J[k] = {sig:sig(r, k), ok:x.ok === true || x.ok === 'true', say:String(x.say || ''), fix:String(x.fix || '')}; });
-  if(!n) throw new Error('AI 返回的内容读不出来');
-}
-const dirName = (q, d) => fam(q) === 'a' ? '' : q.t[0] === 'd' ? (d ? '支持第二种' : '支持第一种') : fam(q) === 'f' ? (d ? '反对这个说法' : '支持这个说法') : (d ? '更远（坏处）' : '更近（好处）');
-function thCtx(q, r){
-  const p = r.pick.map((x, i) => { const v = k => (r.v[`r${i}.${k}`] || '').trim(); return `理由${i+1}【${x.n}${dirName(q, x.d) ? '，' + dirName(q, x.d) : ''}】${v('txt') || '（没写）'}${v('C') || v('A') || v('E') ? `\n  C：${v('C')}\n  A：${v('A')}\n  ${LAST(q).k}：${v('E')}` : ''}${v('ex') ? '\n  例子：' + v('ex') : ''}`; }).join('\n');
-  return `题目：${q.en}\n中文：${q.zh}\n类型：${TH_TYPES[q.t].n}类${q.c ? '，需要两面都谈' : ''}\n做法或说法：${q.at}\n影响谁：${q.tg}\n限定：${q.sc}\n他的立场：${r.v.stance || '（没写）'}\n${p}${r.v.ca ? '\n反方：' + r.v.ca : ''}${r.v.cb ? '\n反驳：' + r.v.cb : ''}`;
-}
-const LAST = q => fam(q) === 'f' ? {k:'F', n:'这说明什么', p:'换个说法回到观点，不加新内容'} : fam(q) === 'a' ? (q.part === '好坏' ? {k:'好坏', n:'这样是好还是坏', p:'对谁好，或者对谁坏？为什么？'} : {k:'办法', n:'怎么解决', p:'政府、学校或公司、个人，谁来做？做什么？'}) : {k:'E', n:'最后怎样', p:'C 里的问题解决了吗？'};
-const LINKS = (q, x) => { const f = fam(q), L = LAST(q), a = q.at.length > 12 ? '这个做法' : `「${q.at}」`;
-  if(f === 'f') return [['C','C 什么人、什么处境','说法里这群人有什么特点？'],['A','A 他们因此做了什么','具体的事，不要讲大道理'],['E','F ' + L.n, L.p]];
-  if(f === 'a') return [['C','C 现在的情况','这群人现在是什么情况？'],['A','A 他们因此怎么做','为什么会变成题目里的现象？'],['E', L.k + '　' + L.n, L.p]];
-  return x.d && q.t === 'e' ? [['C','C 容易受什么影响','这群人原来是什么情况？'],['A','A 问题怎么变大',`${a}让什么变了？`],['E','E 不想要的结果','最后变成什么样？']]
-    : [['C','C 原来卡在哪','这群人想要什么？现在为什么得不到？'],['A','A 这个做法改变了什么',q.t === 'de' ? '用这种做法以后，具体有什么不同？' : `${a}以后，具体有什么不同？`],['E','E 最后怎样', L.p]]; };
-
-/* ---------- 小部件 ---------- */
-function thAsk(q, r, step, about){
-  if(!hasKey()) return null;
-  const log = r.log[step] = r.log[step] || [], id = 'tQs-' + step;
-  const d = h(`<label class="g-lab" for="${id}">这一步不明白，或者想不出来？直接问</label><input type="text" id="${id}" autocomplete="off" placeholder="比如：我这个想法可以吗？"><div class="row g-act"><button class="btn small secondary" data-q>问一下</button><button class="btn small secondary" data-r>给我一个方向</button></div><div data-o></div>`);
-  d.className = 'g-ans'; const inp = d.querySelector('input'), o = d.querySelector('[data-o]');
-  const draw = x => o.insertAdjacentHTML('beforeend', `<div class="g-box ref"><div class="g-sm">问：${esc(x.q)}</div>${esc(x.a)}</div>`); log.forEach(draw);
-  const run = async (b, text, name) => { const t = b.textContent; b.disabled = true; b.textContent = '想一下…'; o.querySelectorAll('.tip').forEach(z => z.remove());
-    try{ const g = await ask(`你是雅思大作文的思路教练，用中文大白话回答，120 字以内。
-- 他问“可不可以”，先明确说可以或不可以，再说原因。
-- 他想不出来时，给一个思考方向或者一个生活里的场景，让他自己接着想，不要替他写完整的理由。
-- 不要重复已经答过的话，不评论语法。
-- 只输出 JSON：{"answer":"回答"}`, `${thCtx(q, r)}${q.th ? `\n给方向时，优先从这些「大家想要的结果」里找：${(r.th || q.th).map(k => TH_THEMES[k].n + '（' + TH_THEMES[k].r.map(x => x[0]).join('、') + '）').join('；')}` : ''}\n他现在在做：${about}\n${log.slice(-4).map(x => `问：${x.q}\n答：${x.a}`).join('\n')}\n他的问题：${text}`, 900);
-      const x = {q:name || text, a:String(g.answer || '')}; if(!x.a) throw new Error('空'); log.push(x); thSave(); draw(x); inp.value = '';
-    }catch(e){ o.insertAdjacentHTML('beforeend', `<div class="g-box tip">${esc(why(String(e.message || e)))}，再试一次。</div>`); }
-    b.disabled = false; b.textContent = t; };
-  d.querySelector('[data-q]').onclick = e => { const v = inp.value.trim(); v ? run(e.currentTarget, v) : inp.focus(); };
-  d.querySelector('[data-r]').onclick = e => run(e.currentTarget, '我这一步想不出来，给我一个和之前不同的思考方向。', '给我一个方向');
-  inp.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.isComposing) d.querySelector('[data-q]').click(); });
-  return d;
-}
-function thField(r, k, label, ph, change = () => {}){
-  const d = h(`<label class="g-lab t-l" for="t-${k}"><b>${esc(label)}</b><i data-m></i></label><textarea id="t-${k}" rows="2" placeholder="${esc(ph)}"></textarea><div data-f></div>`), ta = d.querySelector('textarea'), f = d.querySelector('[data-f]'), m = d.querySelector('[data-m]');
-  d.className = 't-field'; ta.value = r.v[k] || '';
-  const paintF = () => { const j = verdict(r, k); m.textContent = !j ? '' : j.fresh ? (j.ok ? '✓ 通过' : '再想想') : '改过了，可以再检查'; m.className = !j || !j.fresh ? '' : j.ok ? 'ok' : 'bad';
-    f.innerHTML = !j || (!j.say && !j.fix) || (!j.fresh && j.ok) ? '' : `<div class="g-box ${j.ok ? 'ok' : 'bad'}${j.fresh ? '' : ' t-old'}">${esc(j.say)}${!j.ok && j.fix ? `<details class="t-fix"${r.seen[k] === j.fix ? ' open' : ''}><summary>想不出来，看一种写法</summary>${esc(j.fix)}</details>` : ''}</div>`;
-    const x = f.querySelector('details'); if(x) x.ontoggle = () => { r.seen[k] = x.open ? j.fix : ''; thLater(); }; };
-  ta.addEventListener('input', () => { r.v[k] = ta.value; active(r); thLater(); paintAll(); change(); }); ta.addEventListener('blur', thSave);
-  const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.max(64, ta.scrollHeight + 2) + 'px'; }; ta.addEventListener('input', fit); requestAnimationFrame(fit);
-  const paintAll = () => { const p = d.closest('[data-step]'); if(p) p.querySelectorAll('.t-field').forEach(z => z._p && z._p()); else paintF(); };
-  d._p = paintF; paintF(); return d;
-}
-/* 检查按钮：没填的先提醒，填了的交给 AI；没有 Key 时给自查问题 */
-function thCheck(q, r, keys, names, rules, self){
-  const d = h('<div class="row g-act"><button class="btn secondary" data-c>检查这一步</button></div><div data-o></div>'), b = d.querySelector('button'), o = d.querySelector('[data-o]');
-  b.onclick = async () => {
-    const all = keys(), have = all.filter(k => (r.v[k] || '').trim()), none = all.filter(k => !have.includes(k)); o.innerHTML = ''; active(r);
-    if(!have.length){ const t = d.parentNode.querySelector('textarea'); if(t) t.focus(); o.innerHTML = '<div class="g-box tip">先写一点，再检查。</div>'; return; }
-    if(!hasKey()){ o.innerHTML = `<div class="g-box tip"><h4>没有填 API Key，先自己对照</h4>${self.map(x => '· ' + esc(x)).join('<br>')}</div>`; return; }
-    if(have.every(k => (verdict(r, k) || {}).fresh)){ o.innerHTML = `<div class="g-box tip">${have.every(k => r.J[k].ok) ? '写了的都通过了，可以往下走。' : '内容还没有改动。改一改再检查，或者先往下走。'}</div>`; return; }
-    b.disabled = true; b.textContent = '正在看…';
-    try{ await thJudge(q, r, have, names, rules); thSave(); d.closest('[data-step]').querySelectorAll('.t-field').forEach(z => z._p()); const bad = have.filter(k => !r.J[k].ok).length;
-      o.innerHTML = `<div class="g-box ${bad || none.length ? 'tip' : 'ok'}">${bad ? `有 ${bad} 处再想想，看格子下面的问题。` : '写了的都通过了。'}${none.length ? `还有 ${none.length} 格没写。` : ''}</div>`;
-    }catch(e){ o.innerHTML = `<div class="g-box tip">${esc(why(String(e.message || e)))}，再点一次。</div>`; }
-    b.disabled = false; b.textContent = '检查这一步';
-  };
-  return d;
+const QUAL = `提纲的标准（最重要）：
+- 每一句都要让人看得见画面：是谁，在什么场合，具体发生了什么。
+- 不能写空话。例如“促进社会发展”“具有重要意义”“提高综合素质”“丰富精神生活”“开阔视野”“需要社会各界共同努力”，都不能出现。写不具体的观点，就换一个。
+- why 是一步接一步的推理，第二句要从第一句推出来，不能三句各说各的，也不能把观点换个说法再说一遍。
+- 例子要普通，很多人都见过。不编数据、不编研究、不编机构名字。
+- 必须回答题目问的那件事，照顾到题目里的每个限定词。
+- 7 分：立场清楚，两个观点都具体，推理能接上，例子对得上。用普通人都能想到的理由，不用很特别。
+- 9 分：不是词更难，是想得更准。做到下面两到三点：追问“为什么是这样，不是那样”；说清楚对谁成立、什么情况下不成立；找到判断的标准；反方的话正面回应。仍然用大白话。
+- 中文用短句，每句 30 字以内。英文主题句用简单、准确的句子，15 个词左右。`;
+const SHAPE = `{"pos":"立场，一句话","p":[{"idea":"观点，一句话","why":["","",""],"eg":"例子","ts":"英文主题句","en":["英文短语","英文短语"],"own":"来自他提纲里的哪句话，照抄；不是就写空字符串"},{…第二个}],"con":["反方","回应"]}`;
+const asShape = m => JSON.stringify({pos:m.pos, p:m.p.map(x => ({idea:x[0], why:x[1], eg:x[2], ts:x[3], en:x[4], own:''})), con:m.con || ['','']});
+const about = q => `题目：${q.en}\n中文：${q.zh}\n要点：${q.at}；对象：${q.tg}；限定：${q.sc}${q.t === 'a' ? `\n这是分析类：p 的第一项写原因（why 里讲清两个原因怎么来的），第二项写${LAST(q).k}，要对上原因。con 写两个空字符串。` : q.c ? '\n题目要求两面都谈：p 可以一项写一面；也可以两项支持自己，再写 con。' : ''}`;
+const OUT_SYS = q => `你是雅思写作老师，学生的弱点是想不出具体的论点，逻辑也不够清楚。他用中文写了提纲，你要做三件事。
+第一，fb：看他的提纲，最多 4 条，只说最重要的。k 只能是“留下”“改一改”“缺”。q 照抄他的原话，不超过 20 个字，“缺”可以为空。say 用一两句话说清楚为什么，再说怎么改，要具体到这道题，不能只说“不够具体”。先找能留下的。
+第二，o7 和 o9：给出 7 分和 9 分的提纲。他能用的想法要尽量留下来，改到够具体；不够的再补。两份提纲可以用同样的观点，9 分想得更深，也可以换掉其中一个。
+第三，diff：两三句话说清楚 9 分比 7 分多想了哪一步，点名是哪个观点。
+第四，next：从候选题里选一道最像的，让他把这次的思路搬过去。id 是题目编号；why 一句话说哪里像；use 写一到两个可以搬过去的想法；fix 写他下一题最该注意的一件事，要具体。
+${QUAL}
+示范（题目：博物馆该不该免费。这是质量的标准，不能照抄内容）：
+o7：${asShape(TH_MODEL.museum.o7)}
+o9：${asShape(TH_MODEL.museum.o9)}
+diff：${TH_MODEL.museum.diff}
+只输出 JSON：{"fb":[{"k":"留下","q":"","say":""}],"o7":${SHAPE},"o9":${SHAPE},"diff":"","next":{"id":"","why":"","use":[""],"fix":""}}`;
+const FB_SYS = `你是雅思写作老师。学生看过 7 分和 9 分的提纲以后，改了自己的提纲。请看他现在写的，最多 4 条。
+- k 只能是“留下”“改一改”“缺”。已经改好的，明确说“留下”。
+- 按他自己的思路判断，和参考提纲不同也可以，只要具体、接得上、回答了题目。
+- q 照抄他的原话，不超过 20 个字。say 一两句话，先说为什么，再说怎么改，要具体到这道题。
+- 写得已经够好，就直接说可以写作文了，不要硬找问题。
+只输出 JSON：{"fb":[{"k":"留下","q":"","say":""}]}`;
+const str = (v, n = 400) => typeof v === 'string' ? v.trim().slice(0, n) : '';
+const cleanO = o => { if(!o || !Array.isArray(o.p)) return null; const p = o.p.slice(0, 3).map(x => ({idea:str(x && x.idea), why:(Array.isArray(x && x.why) ? x.why : []).map(z => str(z)).filter(Boolean).slice(0, 4), eg:str(x && x.eg), ts:str(x && x.ts), en:(Array.isArray(x && x.en) ? x.en : []).map(z => str(z, 80)).filter(Boolean).slice(0, 3), own:str(x && x.own, 80)})).filter(x => x.idea && x.why.length); return p.length >= 2 && str(o.pos) ? {pos:str(o.pos), p, con:Array.isArray(o.con) && str(o.con[0]) && str(o.con[1]) ? [str(o.con[0]), str(o.con[1])] : null} : null; };
+const cleanFb = (l, mine) => (Array.isArray(l) ? l : []).filter(x => x && str(x.say)).slice(0, 4).map(x => ({k:/留/.test(x.k) ? '留下' : /缺/.test(x.k) ? '缺' : '改一改', q:bare(mine).includes(bare(x.q)) ? str(x.q, 60) : '', say:str(x.say)}));
+const fromModel = (o) => ({pos:o.pos, p:o.p.map(x => ({idea:x[0], why:x[1], eg:x[2], ts:x[3], en:x[4], own:''})), con:o.con});
+/* 相近的题：同主题、同题型优先，没做过的优先 */
+const nearQ = q => thBank().filter(x => x.id !== q.id).map(x => ({x, s:(x.th[0] === q.th[0] ? 4 : x.th.some(t => q.th.includes(t)) ? 2 : 0) + (x.t === q.t ? 2 : fam(x) === fam(q) ? 1 : 0) + (T.done.includes(x.id) ? -5 : 0)})).sort((a, b) => b.s - a.s).slice(0, 8).map(z => z.x);
+async function thMake(q, w, say){
+  const cand = nearQ(q), user = `${about(q)}\n${w.carry ? `上一题提醒他注意：${w.carry.fix}。fb 的第一条先说这次做到了没有。\n` : ''}他的提纲：\n${w.mine.trim()}\n\n候选题：\n${cand.map(x => x.id + '｜' + x.zh).join('\n')}`;
+  let g, bad = '';
+  for(let i = 0; i < 2; i++){
+    g = await ask(OUT_SYS(q), user + (bad ? `\n\n上次的提纲里有空话：“${bad}”。这次把它换成具体的人和事，别的地方也检查一遍。` : ''), 6000);
+    g.o7 = cleanO(g.o7); g.o9 = cleanO(g.o9); if(!g.o7 || !g.o9) throw new Error('AI 返回的内容读不出来');
+    const m = JSON.stringify([g.o7, g.o9]).match(TH_EMPTY); if(!m) break; bad = m[0]; if(!i) say('有一句太空了，正在换成具体的…');
+  }
+  const n = g.next || {}, nx = cand.find(x => x.id === n.id) || cand[0];
+  w.fb = cleanFb(g.fb, w.mine); w.out = {o7:g.o7, o9:g.o9, diff:str(g.diff), next:{id:nx.id, why:nx.id === n.id ? str(n.why) : '同一个主题', use:(Array.isArray(n.use) ? n.use : []).map(z => str(z)).filter(Boolean).slice(0, 2), fix:str(n.fix)}}; w.seen = w.mine;
 }
 
-/* ---------- 选题 ---------- */
-function thPick(box){
-  const row = q => { const r = T.runs[q.id], d = T.done.includes(q.id); return `<button class="g-old" data-id="${esc(q.id)}"><span style="white-space:normal;">${esc(q.zh)}</span><small>${TH_TYPES[q.t].n} · ${d ? '✓ 做完过' : r ? '做到「' + ((STEPS(q, r).find(s => s[0] === r.step) || [])[1] || '审题') + '」' : '还没做'}</small></button>`; };
-  const by = T.by || 'th', bank = TH_Q.slice(0, 1).concat(TH_V, TH_Q.slice(1)), first = by === 'ty' ? 'e' : 'edu';
-  const grp = (k, n, l) => l.length ? `<details class="g-grp"${k === (T.grp || first) ? ' open' : ''} data-grp="${k}"><summary>${n}　${l.length} 题</summary>${l.map(row).join('')}</details>` : '';
-  box.innerHTML = `<div class="card"><div class="g-h">选一道题，列一份提纲</div><div class="muted">一步一步来：审题 → 找观点 → 过筛 → 推理链 → 例子 → 让步 → 提纲。中文、英文都可以写，只练思路，不查语法。</div>
-    <label class="g-lab" for="tOwn">用自己的题目</label><textarea id="tOwn" rows="2" placeholder="把英文题目粘贴到这里"></textarea><div class="row g-act"><button class="btn small" id="tOwnGo">用这道题</button></div><div id="tOwnO"></div></div>
-    <div class="card"><div class="g-top"><div class="g-h" style="margin:0;">选题</div><div class="g-seg">${[['th','按七大主题'],['ty','按题型']].map(([k, n]) => `<button data-by="${k}" class="${by === k ? 'on' : ''}">${n}</button>`).join('')}</div></div>${T.own.length ? grp('own', '我加的题目', T.own) : ''}${by === 'th' ? Object.keys(TH_THEMES).map(k => { const l = bank.filter(q => q.th[0] === k), n = l.filter(q => T.done.includes(q.id)).length; return grp(k, TH_THEMES[k].n + (n ? `　做完 ${n} /` : ''), l); }).join('') : [['e','好坏类',q => q.t === 'e'],['de','双边好坏',q => q.t === 'de'],['f','对错类',q => /f/.test(q.t)],['a','分析类',q => q.t === 'a']].map(([k, n, f]) => grp(k, n, bank.filter(f))).join('')}</div>`;
-  const $ = within(box), ta = $('#tOwn'); ta.value = T.typed || ''; ta.addEventListener('input', () => { T.typed = ta.value; thLater(); });
-  box.querySelectorAll('[data-by]').forEach(b => b.onclick = () => { T.by = b.dataset.by; T.grp = ''; T.typed = ta.value; thSave(); thPick(box); });
-  box.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { T.grp = b.closest('[data-grp]').dataset.grp; T.cur = b.dataset.id; thSave(); thGo('plan', true); });
-  $('#tOwnGo').onclick = async e => {
-    const en = ta.value.replace(/\s+/g, ' ').trim(), o = $('#tOwnO'), b = e.currentTarget; if(wc(en) < 6){ ta.focus(); return; }
-    const had = T.own.concat(TH_V, TH_Q).find(q => norm(q.en) === norm(en)); if(had){ T.cur = had.id; T.typed = ''; thSave(); thGo('plan', true); return; }
-    if(!hasKey()){ o.innerHTML = '<div class="g-box tip">自己的题目要用 AI 分析题型，先在右上角填 API Key。</div>'; return; }
-    b.disabled = true; b.textContent = '正在分析题目…'; o.innerHTML = '';
-    try{ const q = thOwn(await ask(OWN_SYS, '题目：' + en, 2500), en); T.own.unshift(q); T.own = T.own.slice(0, 30); T.cur = q.id; T.typed = ''; thSave(); thGo('plan', true); return; }
-    catch(x){ o.innerHTML = `<div class="g-box tip">${esc(why(String(x.message || x)))}，再点一次。</div>`; }
-    b.disabled = false; b.textContent = '用这道题';
-  };
+/* ---------- 画面 ---------- */
+const oHtml = (o, q) => `<div class="t-line"><span class="g-tag">立场</span><b>${esc(o.pos)}</b></div>${o.p.map((x, i) => `<div class="t-ol"><div class="t-idea"><span class="g-tag">${q.t === 'a' ? (i ? LAST(q).k : '原因') : '观点 ' + (i + 1)}</span><b>${esc(x.idea)}</b>${x.own ? '<span class="t-mine">你的想法</span>' : ''}</div><ol>${x.why.map(z => `<li>${esc(z)}</li>`).join('')}</ol><div class="t-eg">例：${esc(x.eg.replace(/^(比如|例如|例)[，,：:]?\s*/, ''))}</div>${x.ts ? `<details class="t-fix"><summary>英文怎么说</summary><div class="t-en">${esc(x.ts)}</div>${x.en.map(z => `<div>· <span class="t-en">${esc(z)}</span></div>`).join('')}</details>` : ''}</div>`).join('')}${o.con ? `<div class="t-ol"><div><span class="g-tag">反方</span>${esc(o.con[0])}</div><div style="margin-top:6px;"><span class="g-tag">回应</span>${esc(o.con[1])}</div></div>` : ''}`;
+const oText = (o, q) => ['立场：' + o.pos].concat(o.p.flatMap((x, i) => ['', (q.t === 'a' ? (i ? LAST(q).k : '原因') : '观点' + (i + 1)) + '：' + x.idea].concat(x.why.map(z => '- ' + z), '例：' + x.eg, x.ts ? [x.ts].concat(x.en.map(z => '· ' + z)) : []))).concat(o.con ? ['', '反方：' + o.con[0], '回应：' + o.con[1]] : []).join('\n');
+function thOpenQ(id, carry){ const w = W(id); if(carry) w.carry = carry; T.cur = id; T.theme = ''; T.view = ''; T.list = false; thSave(); thDraw(); const m = thHold.querySelector('[data-main]'); window.scrollTo(0, m.getBoundingClientRect().top + window.scrollY - (document.querySelector('header') ? 110 : 60)); }
+function thDraw(top){
+  const d = document.createElement('div'); thHold.replaceChildren(d); if(top) window.scrollTo(0, 0);
+  if(T.view === 'want'){ thWant(d); return; }
+  const q = thQ(T.cur) || thQ('museum'), w = W(q.id), th = T.theme || q.th[0];
+  d.innerHTML = `<div class="card"><div class="g-top"><div class="g-h" style="margin:0;">七大主题：大家想要什么结果？</div><div class="g-links"><button data-want>方法速查</button></div></div><div class="g-opts t-th">${Object.entries(TH_THEMES).map(([k, t]) => `<button data-th="${k}">${t.n}</button>`).join('')}</div><div data-res></div></div>
+    <div class="card" data-main><div class="g-top"><div class="g-sm">题目 · ${TH_TYPES[q.t].n}${T.done.includes(q.id) ? ' · ✓ 做过' : ''}</div><div class="g-links"><button data-list>换一道</button></div></div><div data-pick></div>
+      <div class="g-sent">${esc(q.en)}</div><div class="muted">${esc(q.zh)}</div>
+      ${w.carry ? `<div class="g-box ref"><b>接着上一题</b>${w.carry.use.length ? `<br>可以搬过来：${w.carry.use.map(esc).join('；')}` : ''}${w.carry.fix ? `<br>这次注意：${esc(w.carry.fix)}` : ''}</div>` : ''}
+      <label class="g-lab" for="tMine">用中文列提纲：观点、为什么、例子。想到哪写到哪，只写一个观点也行</label><textarea id="tMine" class="t-big"></textarea>
+      <div class="row g-act"><button class="btn" data-go>${w.out ? '改好了，再看一次' : '看 7 分和 9 分提纲'}</button><button class="btn secondary" data-stuck>想不出来</button></div><div data-hint></div><div data-msg></div></div><div data-out></div>`;
+  const $ = within(d), ta = $('#tMine'), msg = $('[data-msg]');
+  const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.max(230, ta.scrollHeight + 4) + 'px'; };
+  ta.value = w.mine || FORM(q); requestAnimationFrame(fit); ta.addEventListener('input', () => { w.mine = ta.value; fit(); thLater(); }); ta.addEventListener('blur', () => { if(thTm) thSave(); });
+  /* 七大主题：点哪个看哪个 */
+  let at = th; const paintTh = () => { d.querySelectorAll('[data-th]').forEach(b => { const on = b.dataset.th === at; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); const t = TH_THEMES[at];
+    $('[data-res]').innerHTML = `<div class="t-res">${t.r.map(x => `<div><b>${esc(x[0])}</b><span><i class="t-ok">好</i>${esc(x[4])}</span><span><i class="t-no">坏</i>${esc(x[5])}</span></div>`).join('')}</div>`; if(T.list) paintList(); };
+  const paintList = () => { const l = thBank().filter(x => x.th[0] === at && !/^own/.test(x.id)), p = $('[data-pick]'); p.innerHTML = `<div class="t-card"><div class="g-sm">「${TH_THEMES[at].n}」的题。点上面的主题可以换一类</div>${T.own.length ? T.own.map(row).join('') : ''}${l.map(row).join('')}<label class="g-lab" for="tOwn">用自己的题目</label><input type="text" id="tOwn" autocomplete="off" placeholder="粘贴英文题目"><div class="row g-act"><button class="btn small secondary" id="tOwnGo">用这道题</button></div><div id="tOwnO"></div></div>`;
+    p.querySelectorAll('[data-id]').forEach(b => b.onclick = () => thOpenQ(b.dataset.id)); p.querySelector('#tOwnGo').onclick = ownGo; };
+  const row = x => `<button class="g-old" data-id="${esc(x.id)}"><span style="white-space:normal;">${esc(x.zh)}</span><small>${TH_TYPES[x.t].n}${T.done.includes(x.id) ? ' · ✓ 做过' : ''}</small></button>`;
+  const ownGo = async e => { const i = $('#tOwn'), o = $('#tOwnO'), en = i.value.replace(/\s+/g, ' ').trim(), b = e.currentTarget; if(wc(en) < 6){ i.focus(); return; } const had = thBank().find(x => norm(x.en) === norm(en)); if(had){ thOpenQ(had.id); return; }
+    if(!hasKey()){ o.innerHTML = '<div class="g-box tip">自己的题目要用 AI 分析，先在右上角填 API Key。</div>'; return; } b.disabled = true; b.textContent = '正在看题目…';
+    try{ const x = thOwn(await ask(OWN_SYS, '题目：' + en, 2500), en); T.own.unshift(x); T.own = T.own.slice(0, 30); thOpenQ(x.id); return; }catch(z){ o.innerHTML = `<div class="g-box tip">${esc(why(String(z.message || z)))}，再点一次。</div>`; } b.disabled = false; b.textContent = '用这道题'; };
+  d.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { at = T.theme = b.dataset.th; thSave(); paintTh(); });
+  $('[data-want]').onclick = () => { T.view = 'want'; thSave(); thDraw(true); };
+  $('[data-list]').onclick = e => { T.list = !T.list; e.currentTarget.textContent = T.list ? '收起' : '换一道'; T.list ? paintList() : ($('[data-pick]').innerHTML = ''); };
+  T.list = false; paintTh();
+  /* 想不出来：先给具体的人和场景，再给同主题的示范 */
+  $('[data-stuck]').onclick = () => { const k = Object.keys(TH_MODEL).find(z => z !== q.id && thQ(z).th[0] === q.th[0]) || Object.keys(TH_MODEL).find(z => z !== q.id && q.th.includes(thQ(z).th[0])) || (q.id === 'museum' ? 'plastic' : 'museum'), M = TH_MODEL[k], S0 = q.r.map(x => x[2]).concat(q.x ? ['反方会想：' + q.x[0]] : []);
+    $('[data-hint]').innerHTML = `<div class="g-box tip"><h4>先别想观点，想这些人</h4>${S0.map(x => '· ' + esc(x)).join('<br>')}<br><span class="g-sm">他们接下来会怎样？把你想到的写进框里，就是观点。</span></div><details class="g-exp ref"><summary>看一道示范：${esc(thQ(k).zh)}</summary><div style="padding-bottom:10px;"><b>7 分提纲</b>${oHtml(fromModel(M.o7), thQ(k))}<div style="margin-top:14px;"><b>9 分提纲</b></div>${oHtml(fromModel(M.o9), thQ(k))}</div></details>`; };
+  const paintOut = () => { const o = $('[data-out]'), O = w.out; o.innerHTML = ''; $('[data-go]').textContent = O ? '改好了，再看一次' : '看 7 分和 9 分提纲'; if(!O) return; const nx = O.next && thQ(O.next.id);
+    o.innerHTML = `${w.fb && w.fb.length ? `<div class="card"><div class="g-h">你的提纲</div>${w.fb.map(x => `<div class="t-line"><span class="t-k ${x.k === '留下' ? 'ok' : 'bad'}">${x.k}</span>${x.q ? `<b>“${esc(x.q)}”</b><br>` : ''}${esc(x.say)}</div>`).join('')}</div>` : ''}
+      <div class="card"><div class="g-seg t-sw"><button data-o="o7">7 分提纲</button><button data-o="o9">9 分提纲</button></div><div class="t-two"><div data-c="o7"><div class="t-cap">7 分提纲</div>${oHtml(O.o7, q)}</div><div data-c="o9"><div class="t-cap">9 分提纲</div>${oHtml(O.o9, q)}</div></div>${O.diff ? `<div class="g-box tip"><h4>9 分多在哪</h4>${esc(O.diff)}</div>` : ''}<div class="row g-act"><button class="btn small secondary" data-cp>复制提纲</button><button class="btn small secondary" data-re>重写两份提纲</button></div><div data-ask></div></div>
+      ${nx ? `<div class="card"><div class="g-h">换一道差不多的</div><div class="g-zh" style="font-size:17px;margin:2px 0 6px;">${esc(nx.zh)}</div><div class="muted">${esc(O.next.why)}</div>${O.next.use.length ? `<div class="t-line"><b>可以搬过去</b><br>${O.next.use.map(esc).join('<br>')}</div>` : ''}${O.next.fix ? `<div class="t-line"><b>这次注意</b><br>${esc(O.next.fix)}</div>` : ''}<div class="row g-act"><button class="btn" data-next>练这一道</button></div></div>` : ''}`;
+    const sw = k => { T.tab = k; o.querySelectorAll('[data-o]').forEach(b => b.classList.toggle('on', b.dataset.o === k)); o.querySelectorAll('[data-c]').forEach(c => c.classList.toggle('off', c.dataset.c !== k)); }; sw(T.tab === 'o9' ? 'o9' : 'o7'); o.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { sw(b.dataset.o); thSave(); });
+    o.querySelector('[data-cp]').onclick = e => copy(q.en + '\n\n' + (window.matchMedia('(min-width:900px)').matches ? '7 分提纲\n' + oText(O.o7, q) + '\n\n9 分提纲\n' + oText(O.o9, q) : oText(O[T.tab === 'o9' ? 'o9' : 'o7'], q)), e.currentTarget);
+    o.querySelector('[data-re]').onclick = () => { if(hasKey()) $('[data-main]').scrollIntoView({block:'end'}); run($('[data-go]'), true); };
+    if(nx) o.querySelector('[data-next]').onclick = () => thOpenQ(nx.id, {use:O.next.use, fix:O.next.fix});
+    const a = thAsk(q, w); if(a) o.querySelector('[data-ask]').appendChild(a); };
+  paintOut();
+  $('[data-go]').onclick = e => run(e.currentTarget);
+  const run = async (b, again) => { if(b.disabled) return; const say = t => { msg.innerHTML = `<div class="g-box ref">${t}</div>`; }; msg.innerHTML = '';
+    if(bare(ta.value).length < 6){ msg.innerHTML = '<div class="g-box tip">先写一点，哪怕只有一个观点。想不出来，就点旁边的「想不出来」。</div>'; ta.focus(); return; }
+    w.mine = ta.value; thSave();
+    if(!hasKey()){ if(TH_MODEL[q.id]){ const M = TH_MODEL[q.id], nx = nearQ(q)[0]; w.out = {o7:fromModel(M.o7), o9:fromModel(M.o9), diff:M.diff, next:{id:nx.id, why:'同一个主题', use:[], fix:''}}; w.fb = null; done(); thSave(); paintOut(); msg.innerHTML = '<div class="g-box tip">没有填 API Key，这是写好的示范提纲。填了 Key，才能看你写的那份。</div>'; } else msg.innerHTML = '<div class="g-box tip">这道题要用 AI，先在右上角填 API Key。</div>'; return; }
+    if(w.out && !again && w.seen === w.mine){ msg.innerHTML = '<div class="g-box tip">提纲还没有改动。改一改再看，或者直接练下一道。</div>'; return; }
+    b.disabled = true; b.textContent = '正在写提纲…'; say(w.out && !again ? '正在看你改的地方…' : '正在看你的想法，再写两份提纲，大约要一分钟…');
+    try{ if(w.out && !again){ const g = await ask(FB_SYS, `${about(q)}\n参考提纲：\n7 分：${oText(w.out.o7, q)}\n9 分：${oText(w.out.o9, q)}\n\n他现在的提纲：\n${w.mine.trim()}`, 1500), l = cleanFb(g.fb, w.mine); if(!l.length) throw new Error('AI 返回的内容读不出来'); w.fb = l; w.seen = w.mine; } else await thMake(q, w, say);
+      done(); thSave(); msg.innerHTML = ''; if(d.isConnected){ paintOut(); $('[data-out]').scrollIntoView({block:'start', behavior:'smooth'}); }
+    }catch(x){ msg.innerHTML = `<div class="g-box tip">${esc(why(String(x.message || x)))}，再点一次。你写的还在。</div>`; }
+    b.disabled = false; b.textContent = w.out ? '改好了，再看一次' : '看 7 分和 9 分提纲'; };
+  const done = () => { if(!T.done.includes(q.id)) T.done.push(q.id); };
+}
+function thAsk(q, w){
+  if(!hasKey()) return null; const a = h(`<label class="g-lab" for="tQs">哪里不明白？直接问</label><input type="text" id="tQs" autocomplete="off" placeholder="比如：为什么我的第二个观点不行？"><div class="row g-act"><button class="btn small secondary" data-q>问一下</button></div><div data-a></div>`); a.className = 'g-ans';
+  const i = a.querySelector('input'), o = a.querySelector('[data-a]'), b = a.querySelector('button'), draw = x => o.insertAdjacentHTML('beforeend', `<div class="g-box ref"><div class="g-sm">问：${esc(x.q)}</div>${esc(x.a)}</div>`); w.log.forEach(draw);
+  b.onclick = async () => { const v = i.value.trim(); if(!v){ i.focus(); return; } b.disabled = true; b.textContent = '想一下…'; o.querySelectorAll('.tip').forEach(z => z.remove());
+    try{ const g = await ask(`你是雅思写作老师，用中文大白话回答学生关于提纲的问题，150 字以内。先直接回答，再用具体的人和事解释，不说空话，不重复答过的内容。只输出 JSON：{"answer":""}`, `${about(q)}\n他的提纲：\n${w.mine}\n7 分提纲：\n${oText(w.out.o7, q)}\n9 分提纲：\n${oText(w.out.o9, q)}\n${w.log.slice(-4).map(x => `问：${x.q}\n答：${x.a}`).join('\n')}\n他的问题：${v}`, 900), x = {q:v, a:str(g.answer, 600)}; if(!x.a) throw new Error('AI 返回了空内容'); w.log.push(x); thSave(); draw(x); i.value = ''; }
+    catch(e){ o.insertAdjacentHTML('beforeend', `<div class="g-box tip">${esc(why(String(e.message || e)))}，再试一次。</div>`); } b.disabled = false; b.textContent = '问一下'; };
+  i.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.isComposing) b.click(); }); return a;
 }
 const OWN_SYS = `你给雅思大作文题目做审题。只输出 JSON：
 {"zh":"题目的中文，一句话","t":"e","c":false,"th":["edu"],"at":"","tg":"","sc":"","flip":"","part":"","r":[["","","","",""],["","","","",""]],"x":["",""]}
@@ -3470,177 +3570,27 @@ function thOwn(g, en){
   return {id:'own' + Date.now(), t, c:(g.c === true || t[0] === 'd') && t !== 'a' ? 1 : 0, th:th.length ? th : ['soc'], en, zh:S0(g.zh), at:S0(g.at), tg:S0(g.tg), sc:S0(g.sc), flip:/e/.test(t) ? S0(g.flip) : '', part:t === 'a' ? (S0(g.part) === '好坏' ? '好坏' : '办法') : '', r, x};
 }
 
-/* ---------- 一道题，一步一屏 ---------- */
-function thPlan(box){
-  const q = thQ(T.cur); if(!q){ thPick(box); return; }
-  const r = T.runs[q.id] = T.runs[q.id] || newRun(q), st = STEPS(q, r); let i = Math.max(0, st.findIndex(s => s[0] === r.step)); thTick = Date.now();
-  box.innerHTML = `<div class="card"><div class="g-top"><div class="g-links left"><button data-list>‹ 换一道题</button></div><div class="g-links"><button data-again>重新做</button></div></div>
-    <div class="g-sent">${esc(q.en)}</div><div class="muted" style="margin-top:4px;">${esc(q.zh)}</div>
-    <div class="g-nav sub t-steps">${st.map((s, n) => `<button data-st="${s[0]}" class="${n === i ? 'on' : ''}">${n + 1} ${s[1]}</button>`).join('')}</div></div><div class="card" data-step="${st[i][0]}"></div>`;
-  const c = box.querySelector('[data-step]'), go = k => { r.step = k; active(r); thSave(); thPlan(box); box.scrollIntoView({block:'start'}); };
-  box.querySelector('[data-list]').onclick = () => { T.cur = ''; thSave(); thGo('plan', true); };
-  box.querySelector('[data-again]').onclick = () => { if(confirm('清空这道题写过的内容，重新做一遍？')){ T.runs[q.id] = newRun(q); thSave(); thPlan(box); } };
-  box.querySelectorAll('[data-st]').forEach(b => b.onclick = () => go(b.dataset.st));
-  requestAnimationFrame(() => { const n = box.querySelector('.t-steps'), on = n && n.querySelector('.on'); if(on) n.scrollLeft = Math.max(0, on.offsetLeft - 80); });
-  const about = TH_STEP[st[i][0]](c, q, r, () => thPlan(box));
-  if(st[i][0] !== 'plan'){ const n = h(`<button class="btn" data-next>下一步：${st[i+1][1]}</button>`); n.className = 'row g-act t-next'; n.firstChild.onclick = () => go(st[i+1][0]); c.appendChild(n); }
-  const a = thAsk(q, r, st[i][0], about); if(a) c.appendChild(a);
-}
-const head = (t, s) => `<div class="g-h">${t}</div><div class="muted">${s}</div>`;
-const refFold2 = (t, html) => `<details class="g-exp ref"><summary>${t}</summary><div style="padding-bottom:8px;">${html}</div></details>`;
-const noPick = (c, r) => { c.innerHTML = head('先选观点', '这一步要用到你选的两个理由。回到「找观点」选好，再来这里。'); return '还没有选观点'; };
-const refLine = (q, x) => { const L = LAST(q); return `<b>${esc(x[1])}</b><br>C ${esc(x[2])}<br>A ${esc(x[3])}<br>${L.k} ${esc(x[4])}`; };
-const reason = (q, r, i) => { const x = r.pick[i]; return `<div class="t-re"><span class="g-tag">理由 ${i+1}</span><span class="g-tag">${esc(x.n)}</span>${esc((r.v[`r${i}.txt`] || '').trim() || '还没写')}</div>`; };
-const TH_STEP = {
-  type(c, q, r, redraw){
-    c.innerHTML = head('1 这道题在问什么？', '先分题型。看有没有 only、best、impossible 这种下结论的词；再看题目里是一个做法，还是两个做法在比：把其中一方删掉，意思没变就是一件事。有 should、positive or negative、advantages 的，都是好坏类。') +
-      `<div class="t-types">${Object.entries(TH_TYPES).map(([k, x]) => `<button data-k="${k}" class="${r.type ? (k === q.t ? 'right' : k === r.type ? 'wrong' : '') : ''}"><b>${x.n}</b><small>${x.d}</small></button>`).join('')}</div><div data-o></div>`;
-    c.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { r.type = b.dataset.k; active(r); thSave(); redraw(); });
-    if(r.type){ const f = fam(q), ok = r.type === q.t, o = c.querySelector('[data-o]');
-      o.innerHTML = `<div class="g-box ${ok ? 'ok' : 'bad'}"><h4>${ok ? '对' : '是「' + TH_TYPES[q.t].n + '」'}</h4>${esc(TH_TYPES[q.t].d)}。${q.t === 'a' ? '题目问了两项，两段各答一项。' : q.c ? '题目要求两面都谈。可以一段写一面；也可以两段都支持你，再加一处让步。开头都要选一边。' : '可以两段都支持自己的立场，再加一处让步拉回。'}</div><div class="g-lab" style="margin-top:16px;">把题目拆开。写几个字就行，写完点对照</div>`;
-      [['at', f === 'f' ? '说法是什么' : f === 'a' ? '现象是什么' : '做法是什么', '几个字'], ['tg', f === 'f' ? '说的是谁' : '影响谁', '哪些人？题目没写，多半是社会'], ['sc', '题目限定了什么', '每个修饰词都算：哪些人、多少、为什么、only / best']].forEach(x => o.appendChild(thField(r, ...x)));
-      const b = h('<button class="btn secondary">对照一下</button>'); b.className = 'row g-act'; o.appendChild(b); const ref = h(''); o.appendChild(ref);
-      const show = () => { ref.innerHTML = `<div class="g-box ref">${f === 'f' ? '说法' : f === 'a' ? '现象' : '做法'}：${esc(q.at)}<br>谁：${esc(q.tg)}<br>限定：<b>${esc(q.sc)}</b><br><span class="g-sm">每个理由都要落在限定里面。意思差不多就算对。</span></div>`; };
-      b.firstChild.onclick = () => { r.seen.ref = 1; thSave(); show(); }; if(r.seen.ref) show(); }
-    return '审题：判断题型，找出做法、影响谁、限定';
-  },
-  idea(c, q, r){
-    const f = fam(q); r.th = r.th || q.th.slice(); let T1; const names = f === 'f' ? (q.t === 'df' ? ['支持第一个说法的事实','支持第二个说法的事实'] : ['支持它的普遍事实','反例','另一个反例']) : f === 'a' ? TH_CAUSES.map(x => x[0]) : [];
-    const intro = f === 'f' ? '先想支持它的普遍事实，再找反例。说法越绝对，一个反例越有用。遇到 only、best，反对时只要挑出缺点，或者给出更好的办法。' : f === 'a' ? '原因先看自身，再看外部的经济、科技、文化和生活方式。选两个最好写的。' : q.t === 'de' ? '先问：这个领域里，大家想要什么结果？选两个：两种做法各写一个，或者都支持同一种，后面再加让步。' : `先问：这个领域里，大家想要什么结果？再看「${esc(q.at)}」让它更近还是更远。${q.c ? '可以一个写好处、一个写坏处，也可以选同一边，后面再加让步。' : '选两个最好写的。'}`;
-    const need = f !== 'a' || LAST(q).k === '好坏', draw = () => {
-      T1 = r.th.map(k => TH_THEMES[k]); const groups = names.length ? [['', names]] : T1.map(x => [x.n + '：' + x.core, x.r.map(z => z[0])]); groups.push(['', ['别的方向']]);
-      c.querySelector('[data-t]').innerHTML = need ? `<div class="g-lab">这道题属于哪个主题？七大主题都可以打开看</div><div class="g-opts t-th">${Object.entries(TH_THEMES).map(([k, t]) => `<button data-th="${k}" aria-pressed="${r.th.includes(k)}" class="${r.th.includes(k) ? 'on' : ''}">${t.n}${q.th.includes(k) ? ' ★' : ''}</button>`).join('')}</div><div class="g-sm" style="margin-top:6px;">★ 是最贴近这道题的主题</div>` : '';
-      c.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { const k = b.dataset.th; r.th = r.th.includes(k) ? r.th.filter(z => z !== k) : r.th.concat(k); if(!r.th.length) r.th = [k]; active(r); thSave(); draw(); });
-      const fx = c.querySelector('[data-fx]'); if(fx) fx.innerHTML = f === 'f' ? `<div class="g-lab">这些主题里的普遍事实，看哪条用得上</div>${T1.flatMap(t => t.f).map(x => `<div class="t-line">${esc(x[0])}<br><span class="t-en">${esc(x[2])}</span><br><span class="g-sm">反例：${esc(x[1])}</span></div>`).join('')}<div class="g-sm">写的时候别太绝对，多用 often、many、can。</div>` : `<div class="g-lab">最后一格要写好坏，从这些结果里找</div>${T1.map(resRows).join('')}`;
-      c.querySelector('[data-g]').innerHTML = groups.map(([n, l]) => `${n ? `<div class="g-lab">${esc(n)}</div>` : ''}<div class="g-opts"${n ? '' : ' style="margin-top:8px;"'}>${[...new Set(l)].map(x => `<button data-n="${esc(x)}" aria-pressed="${r.pick.some(p => p.n === x)}" class="${r.pick.some(p => p.n === x) ? 'right' : ''}">${esc(x)}</button>`).join('')}</div>`).join('');
-      c.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { const n = b.dataset.n, k = r.pick.findIndex(p => p.n === n), o = c.querySelector('[data-w]'); o.innerHTML = ''; active(r);
-        if(k > -1){ if((r.v[`r${k}.txt`] || '').trim() && !confirm('去掉这个方向？写过的理由也会删掉。')) return; r.pick.splice(k, 1); drop(r, k); }
-        else if(r.pick.length > 1){ o.innerHTML = '<div class="g-box tip">已经选了两个。想换的话，先点掉一个。</div>'; return; } else r.pick.push({n, d:q.c && r.pick.length ? 1 - r.pick[0].d : f === 'f' && /反例/.test(n) ? 1 : /第二/.test(n) ? 1 : 0});
-        thSave(); draw(); });
-      const w = c.querySelector('[data-r]'); w.innerHTML = '';
-      r.pick.forEach((x, i) => { const d = h(`<div class="g-top"><span><span class="g-tag">理由 ${i+1}</span><b>${esc(x.n)}</b></span>${f === 'a' || q.t === 'df' ? '' : `<div class="g-seg">${[0,1].map(z => `<button data-d="${z}" class="${x.d === z ? 'on' : ''}">${f === 'f' ? ['支持说法','反对说法'][z] : q.t === 'de' ? ['第一种','第二种'][z] : ['更近','更远'][z]}</button>`).join('')}</div>`}</div>`); d.className = 't-card';
-        d.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { x.d = +b.dataset.d; delete r.J[`r${i}.txt`]; thSave(); draw(); });
-        const z = f === 'e' && T1.concat(Object.values(TH_THEMES)).flatMap(t => t.r).find(t => t[0] === x.n), cs = f === 'a' && TH_CAUSES.find(t => t[0] === x.n);
-        d.appendChild(thField(r, `r${i}.txt`, '一句话写出理由', f === 'a' ? (cs ? cs[1] : '为什么会这样？') : f === 'f' ? '很多人都见过的事实' : q.t === 'de' ? '这种做法为什么能带来这个结果？' : `${q.at}以后，为什么会${x.d ? '更远' : '更近'}？`));
-        if(z && q.t === 'e') d.insertAdjacentHTML('beforeend', `<div class="g-sm" style="margin-top:6px;">${x.d ? '更远' : '更近'}的例子：${esc(z[x.d ? 5 : 4])} <b class="t-en">${esc(z[x.d ? 2 : 1])}</b></div>`); w.appendChild(d); });
-      const both = q.c && q.t !== 'df' && r.pick.length === 2; c.querySelector('[data-w]').innerHTML = both ? `<div class="g-box ref">${sameSide(r) ? '两个理由在同一边。题目要两面都谈，所以后面会多一步「让步拉回」。' : '两个理由各写一面，这是平衡结构，不用再加让步。'}</div>` : '';
-      if(q.t !== 'a' && r.pick.length) w.appendChild(thField(r, 'stance', '我的立场，一句话（先有理由，再定立场）', q.c ? '开头要选一边，比如：总体来说好处更多' : f === 'f' ? '同意还是不同意？' : '应该，还是不应该？'));
-    };
-    c.innerHTML = head('2 找两个观点', intro) + '<div data-t></div><div data-g></div>' + (f === 'f' || (f === 'a' && need) ? `<details class="g-exp ref"${f === 'f' ? ' open' : ''}><summary>${f === 'f' ? '从主题里找事实' : '好还是坏？从主题里找结果'}</summary><div data-fx style="padding-bottom:8px;"></div></details>` : '') + '<div data-w></div><div data-r></div>' + refFold2(TH_NEAR[q.id] ? '卡住了？看论点库里的同类题' : '卡住了？看论点库里同主题的论点', libRows(nearLib(q))) + (f === 'e' ? refFold2('还是想不出？换个角度', pairRows([['从个人推到社会','对一个人好，对家庭、公司、社会呢？'],['反着想','不这样做，会有什么危害？'],['把人分开想','孩子、年轻人、老人各会怎样？'],['想不出另一边','先把一边写好，不要硬凑一个离谱的理由']])) : ''); draw();
-    return '找两个观点';
-  },
-  sift(c, q, r){
-    if(!r.pick.length) return noPick(c, r);
-    const f = fam(q), test = q.flip ? `把「${q.at.length > 12 ? '题目里的做法' : q.at}」换成「${q.flip}」，这个理由还成立吗？` : f === 'a' ? '它说的是原因吗？还是只把现象换个说法重复了一遍？' : `它落到限定上了吗？限定：${q.sc}`;
-    c.innerHTML = head('3 这个理由回答题目了吗？', q.flip ? '换成相反的情况，理由就不成立了，说明它真的回答了题目。换了还成立，说明太笼统，要改。' : '理由没错，不等于回答了题目。') + (f === 'e' ? '<div class="t-card"><b>特点不等于好处。</b>「老员工经验丰富」是特点，「公司业绩更好」才是好处。写出特点以后，再问一句：所以呢？</div>' : '') + (f === 'e' ? '<div class="g-sm" style="margin-top:6px;">题目只说「有一些坏处」时，不同意不能只列好处，要写坏处不严重，或者可以克服。</div>' : '') + '<div data-r></div>';
-    const w = c.querySelector('[data-r]'), keys = r.pick.map((x, i) => `r${i}.txt`);
-    r.pick.forEach((x, i) => { const d = h(''); d.className = 't-card'; d.appendChild(thField(r, keys[i], `理由 ${i+1}　${x.n}`, '一句话写出理由')); const t = h(`<div class="g-lab">${esc(test)}</div><div class="g-opts">${(q.flip ? ['还成立','不成立了'] : f === 'a' ? ['只是重复','是原因'] : ['没有','落到了']).map((n, z) => `<button data-z="${z}">${n}</button>`).join('')}</div><div data-o></div>`); d.appendChild(t);
-      const paintZ = () => { t.querySelectorAll('[data-z]').forEach(b => b.classList.toggle('on', x.z === +b.dataset.z)); t.querySelector('[data-o]').innerHTML = x.z === 0 ? `<div class="g-box tip">${q.flip ? `那它还没回答题目。想一想：「${esc(q.at)}」和「${esc(q.flip)}」，对这群人来说差在哪里？在上面改一改。` : f === 'a' ? '再往前问一步：是什么让他们变成这样的？在上面改一改。' : '把限定里的那个词写进理由，或者直接反驳它。在上面改一改。'}</div>` : ''; };
-      t.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { x.z = +b.dataset.z; active(r); thSave(); paintZ(); }); paintZ(); w.appendChild(d); });
-    c.appendChild(thCheck(q, r, () => keys, Object.fromEntries(keys.map((k, i) => [k, `理由${i+1}：${r.pick[i].n}，${dirName(q, r.pick[i].d)}`])), `- 理由直接回答题目，不只是说这个话题重要${q.flip ? `。把做法换成「${q.flip}」以后，理由就不成立了` : ''}。\n- 在限定里面，对象没有换。${f === 'e' ? '\n- 说出了结果。只写做法或对象自带的特点（例如「老员工经验丰富」「电子书很快」），没有说对这群人有什么好处或坏处，不通过。' : ''}${f === 'f' ? '\n- 说法里有 only、best 这类绝对的词时，给出一个反例、一个缺点或者一个更好的办法，就算反驳成功。' : ''}\n- 和标出的方向一致。\n- 两个理由讲的是两件不同的事；如果其实是同一件事，第二个不通过，并说清楚怎么重复了。\n- 这一步不要求写出推理过程和例子。`, ['只适用于题目里的做法，换成相反的情况就不成立', '没有超出限定', '两个理由讲的是两件不同的事']));
-    return '过筛：检查两个理由有没有真的回答题目';
-  },
-  chain(c, q, r, redraw){
-    if(!r.pick.length) return noPick(c, r);
-    const f = fam(q), L = LAST(q), keys = r.pick.flatMap((x, i) => ['C','A','E'].map(k => `r${i}.${k}`)), names = {};
-    c.innerHTML = head('4 把理由讲通', f === 'f' ? '三句话各有任务：什么人 → 做了什么 → 说明什么。最后一句回到观点。' : f === 'a' ? `C 和 A 讲清楚原因，不用写 E，因为 E 就是题目里的现象。最后一格写${L.k === '办法' ? '办法，要对上这个原因' : '好坏'}。` : '三句话各有任务：原来卡在哪 → 改变了什么 → 最后怎样。最后一句要回应第一句的问题。') + '<div data-r></div>';
-    const w = c.querySelector('[data-r]');
-    r.pick.forEach((x, i) => { const d = h(reason(q, r, i)); d.className = 't-card'; LINKS(q, x).forEach(([k, n, p]) => { names[`r${i}.${k}`] = `理由${i+1} ${n}`; if(k === 'C' && x.ae) return; d.appendChild(thField(r, `r${i}.${k}`, n, p)); });
-      if(f === 'e'){ const z = h(`<button>${x.ae ? '写上 C' : 'C 大家都知道？可以省掉'}</button>`); z.className = 'g-links left'; z.firstChild.onclick = () => { x.ae = x.ae ? 0 : 1; if(x.ae) delete r.J[`r${i}.C`]; thSave(); redraw(); }; d.appendChild(z); } w.appendChild(d); });
-    const rule = f === 'f' ? '- C 写一群人的特点或处境，不是介绍概念。\n- A 写他们具体做了什么。\n- 代号以 .E 结尾的格子是 F：换个说法回到这个理由，或者升华一层，不能加新观点。' : f === 'a' ? `- C 和 A 连起来，能解释题目里的现象为什么发生。\n- 代号以 .E 结尾的格子写${L.k === '办法' ? '谁来做、做什么，而且能解决这一条原因' : '对谁好或者对谁坏，并说出原因。不能和原因写同一件事，比如原因是想省时间，好处又写省了时间'}。` : '- C 写这群人现在的问题或特点，不是介绍背景。\n- A 写题目里的做法带来的具体变化。\n- E 必须回应 C 提到的同一个问题，写出具体结果；不能换话题，也不能只把观点再说一遍。\n- E 也可以写反面对比：没有这个做法会怎样。只要仍然支持这个理由，就通过。\n- 没有列出 C 格子时，说明他省掉了大家都知道的 C，只看 A 和 E 接不接得上。\n- 写坏处时，C 是容易受影响的特点，A 是问题怎么变大，E 是不想要的结果。';
-    c.appendChild(thCheck(q, r, () => keys.filter(k => !(/C$/.test(k) && r.pick[+k[1]].ae)), names, rule, ['C 写了具体的人和问题', 'A 写了具体的变化', f === 'e' ? 'E 回应了 C 里的问题' : '最后一句对得上前面']));
-    if(f === 'e') c.insertAdjacentHTML('beforeend', refFold2('写不长，或者想换种收尾', pairRows([['反面收尾','最后一句写「没有这个做法会怎样」。它还在支持你，不是让步'],['写长一点','C 说清是什么样的人，A 用 such as 加具体例子，E 后半句用 doing 收尾'], TH_METHOD[3][1][4]])));
-    c.insertAdjacentHTML('beforeend', refFold2('写完再看：参考的两条推理链', q.r.map(x => refLine(q, x)).join('<br><br>') + '<br><span class="g-sm">这只是其中两种，和你的不同也没关系。</span>'));
-    return '推理链：' + (f === 'f' ? 'C 处境，A 做了什么，F 说明什么' : 'C 原来的问题，A 改变，' + L.k + ' ' + L.n);
-  },
-  ex(c, q, r){
-    if(!r.pick.length) return noPick(c, r);
-    c.innerHTML = head('5 给理由配一个例子', '要让很多人都有同感。写清楚三样：谁、遇到什么、结果怎样。至少给一个理由配例子。') + `<div class="t-card"><b>故事</b>：讲一个人。<span class="g-sm">一个父亲下班后还做兼职，供孩子上了大学。换成供孩子读昂贵的国际学校就不行，只有少数家庭这样。</span><br><b>分类</b>：把关键词拆成两类，各说一个。<span class="g-sm">选择多：工作上有很多公司，生活上有很多餐馆和公园。</span></div><div data-r></div>`;
-    const w = c.querySelector('[data-r]'), names = {}, keys = r.pick.map((x, i) => { names[`r${i}.ex`] = `理由${i+1}的例子`; return `r${i}.ex`; });
-    r.pick.forEach((x, i) => { const d = h(reason(q, r, i)); d.className = 't-card'; d.appendChild(thField(r, keys[i], '例子', '自己或身边人的经历也可以')); w.appendChild(d); });
-    c.appendChild(thCheck(q, r, () => keys, names, '- 有具体的人或具体的情况，不是把理由再说一遍。\n- 能看出结果，而且结果支持这个理由。\n- 普遍：很多人有类似经历，不是只有少数家庭才会遇到。\n- 故事和分类举例都可以，自己的经历也可以。', ['有具体的人或情况', '看得出结果', '很多人都有类似经历']));
-    return '例子：谁、遇到什么、结果怎样，要普遍';
-  },
-  con(c, q, r, redraw){
-    const only = r.con === 1;
-    c.innerHTML = head('6 让步，要不要拉回？', only ? '只让步：真的承认对方有一点道理，立场变成「总体支持，但是……」。' : '让步拉回：先承认，再反驳，立场更坚定。反驳要打在同一点上，对方谈钱，你就谈钱。') + `<div class="g-seg" style="margin-top:12px;"><button data-m="0" class="${only ? '' : 'on'}">让步拉回</button><button data-m="1" class="${only ? 'on' : ''}">只让步</button></div><div class="t-card">${only ? 'However 转到反方，写一个坏处，写完就停。' : '四步：承认反方 → 转折 → 反驳 → 收回立场<br><span class="g-sm">Still, some people argue that… → However, this is not always the case. → 你的反驳 → Thus, …</span>'}<br><span class="g-sm">「不这样做会怎样」还是在支持自己，不算反方。</span></div><div data-r></div>`;
-    c.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { r.con = +b.dataset.m; active(r); thSave(); redraw(); });
-    const w = c.querySelector('[data-r]'); w.appendChild(thField(r, 'ca', '反方最可能说什么？', '用对方的口气写一个理由')); if(!only) w.appendChild(thField(r, 'cb', '我怎么在同一点上反驳？', '不过……因为……'));
-    c.appendChild(thCheck(q, r, () => only ? ['ca'] : ['ca','cb'], {ca:'反方的理由', cb:'我的反驳'}, '- ca 是真的反对他立场的理由，不是换个角度支持自己。\n- cb 和 ca 谈的是同一件事，没有换话题，并且说得通。', ['第一句真的站在对方那边', '反驳谈的是同一件事']));
-    if(q.x) c.insertAdjacentHTML('beforeend', refFold2('写完再看：参考', `反方：${esc(q.x[0])}${only ? '' : `<br>反驳：${esc(q.x[1])}`}`)); return only ? '让步：承认反方的一个理由，不反驳' : '让步拉回：反方理由，以及在同一点上的反驳';
-  },
-  plan(c, q, r){
-    const v = k => (r.v[k] || '').trim(), L = LAST(q), a = q.t === 'a', todo = [], stru = a ? '分析：一段答一问' : q.c && !sameSide(r) ? '平衡：一段写一面，开头选一边' : v('ca') && r.con === 1 ? '让步：两段支持，最后承认一点反方' : v('ca') && v('cb') ? '让步拉回：两段支持，最后承认反方再反驳' : '单边：两段都支持你', need = (k, n) => { const j = verdict(r, k); if(!v(k)) todo.push(n + '没写'); else if(j && j.fresh && !j.ok) todo.push(n + '还没讲通'); };
-    if(r.pick.length < 2) todo.push('只选了 ' + r.pick.length + ' 个理由');
-    r.pick.forEach((x, i) => { [['txt','观点'],['C','C'],['A','A'],['E',L.k]].filter(z => !(z[0] === 'C' && x.ae)).forEach(([k, n]) => need(`r${i}.${k}`, `理由 ${i+1} 的 ${n} `)); });
-    if(!a) need('stance', '立场'); const hasCon = STEPS(q, r).some(z => z[0] === 'con'), only = r.con === 1; if(hasCon){ need('ca', '反方'); if(!only) need('cb', '反驳'); } if(r.pick.length && !r.pick.some((x, i) => v(`r${i}.ex`))) todo.push('还没有例子');
-    /* 分析类：原因一段，办法一段 */
-    const P = a ? [['主体段 1：原因', r.pick.map((x, i) => [v(`r${i}.txt`), v(`r${i}.C`), v(`r${i}.A`), v(`r${i}.ex`)].filter(Boolean).join('。'))], ['主体段 2：' + (L.k === '办法' ? '办法' : '好还是坏'), (L.k === '办法' && r.pick.length ? ['过渡：如果不解决，会怎样'] : []).concat(r.pick.map((x, i) => v(`r${i}.E`)))]]
-      : r.pick.map((x, i) => ['主体段 ' + (i + 1), [v(`r${i}.txt`), v(`r${i}.C`) && 'C ' + v(`r${i}.C`), v(`r${i}.A`) && 'A ' + v(`r${i}.A`), v(`r${i}.E`) && L.k + ' ' + v(`r${i}.E`), v(`r${i}.ex`) && '例子 ' + v(`r${i}.ex`)].concat(i === r.pick.length - 1 && hasCon && only && v('ca') ? ['让步 However, ' + v('ca')] : i === r.pick.length - 1 && hasCon && !only && v('ca') && v('cb') ? ['承认反方 ' + v('ca'), '转折 However, …', '反驳 ' + v('cb'), '收回立场 Thus, …'] : [])]);
-    const paras = [['开头', [a ? '第一句：现象是什么，主要由哪类原因造成' : '第一句：大家在争论什么。' + q.zh, a ? (L.k === '办法' ? '第二句：需要采取措施' : '第二句：总体来看是好还是坏') : v('stance') && '第二句：我的立场。' + v('stance')]], ...P, ['结尾', [a ? '总结原因，点出最重要的' + (L.k === '办法' ? '办法' : '判断') : '换个说法重复立场，不加新观点。没有新说法时，一句就够']]].map(([n, l]) => [n, l.filter(Boolean)]);
-    const min = Math.max(1, Math.round(r.ms / 60000));
-    c.innerHTML = head(`${STEPS(q, r).length} 你的提纲`, `大约用了 ${min} 分钟。${min > 10 ? '先求讲通，熟了再求快。' : '考试时留 5 分钟左右列提纲。'}<br>结构：${stru}`) + (todo.length ? `<div class="g-box tip"><h4>还可以补</h4>${todo.map(x => '· ' + esc(x)).join('<br>')}</div>` : '<div class="g-box ok"><h4>每一步都写了</h4>可以照着它写作文了。</div>') +
-      paras.map(([n, l]) => `<div class="t-card"><b>${n}</b>${l.map(x => `<div class="t-line">${esc(x)}</div>`).join('') || '<div class="g-sm">还没写</div>'}</div>`).join('') +
-      `<div class="row g-act"><button class="btn" data-copy>复制提纲</button><button class="btn secondary" data-en>给我关键英文</button></div><div data-o></div>` +
-      refFold2('对照参考提纲', q.r.map((x, i) => `理由 ${i+1}（${esc(x[0])}）<br>${refLine(q, x)}`).join('<br><br>') + (q.x ? `<br><br>让步：${esc(q.x[0])}<br>拉回：${esc(q.x[1])}` : '') + '<br><span class="g-sm">和你的不同也没关系，看它每一句是怎么接上的。</span>');
-    if(!todo.length && !T.done.includes(q.id)){ T.done.push(q.id); thSave(); }
-    const o = c.querySelector('[data-o]'), key = JSON.stringify([r.v, r.pick.length]), text = paras.map(([n, l]) => n + '\n' + l.map(x => '- ' + x).join('\n')).join('\n\n');
-    const show = () => { const p = r.phr; o.innerHTML = p ? `<div class="g-box ref"><b>写这篇会用到的英文</b>${p.l.map(x => `<div class="t-line">${esc(x[0])}<br><b>${esc(x[1])}</b></div>`).join('')}${p.key !== key ? '<div class="g-sm">提纲后来改过，可以再点一次更新。</div>' : ''}</div>` : ''; }; show();
-    c.querySelector('[data-copy]').onclick = e => copy(q.en + '\n\n' + text + (r.phr ? '\n\n关键英文\n' + r.phr.l.map(x => '- ' + x[0] + '：' + x[1]).join('\n') : ''), e.currentTarget);
-    c.querySelector('[data-en]').onclick = async e => { const b = e.currentTarget; if(!hasKey()){ o.innerHTML = '<div class="g-box tip">这里要用 AI，先在右上角填 API Key。</div>'; return; } if(!r.pick.length) return; b.disabled = true; b.textContent = '正在找…';
-      try{ const g = await ask(`你是雅思写作老师。根据学习者的提纲，给他写作时需要的关键英文搭配。只给短语，不写完整句子，每个 2 到 7 个词，完全正确，雅思 6.5 到 7 分的考生写得出来，不用生僻词。对应他提纲里的意思，按段落顺序，6 到 9 个。只输出 JSON：{"p":[["中文意思","英文短语"]]}`, `题目：${q.en}\n提纲：\n${text}`, 1200);
-        const l = okPairs(g.p).map(x => [String(x[0]), String(x[1])]).slice(0, 9); if(!l.length) throw new Error('AI 返回的内容读不出来'); r.phr = {key, l}; thSave(); show(); }
-      catch(x){ o.innerHTML = `<div class="g-box tip">${esc(why(String(x.message || x)))}，再点一次。</div>`; } b.disabled = false; b.textContent = '给我关键英文'; };
-    return '看完整提纲';
-  }
-};
-/* 方法、论点的显示：| 分行，*…* 是英文 */
-const rich = t => esc(t).replace(/\*([^*]+)\*/g, '<b class="t-en">$1</b>').split('|').join('<br>');
-const pairRows = l => l.map(x => `<div class="t-line"><b>${esc(x[0])}</b><br>${rich(x[1])}</div>`).join('');
-const libRows = l => l.map(x => `<div class="t-line"><b>${esc(x[0])}</b><br>正：${rich(x[1])}<br>反：${rich(x[2])}</div>`).join('');
-const usedRes = () => { const u = {}; Object.values(T.runs).forEach(r => (r.pick || []).forEach((p, i) => { if((r.v[`r${i}.txt`] || '').trim()) u[p.n] = (u[p.n] || 0) + 1; })); return u; };
-const resRows = t => { const u = usedRes(); return t.r.map(x => `<div class="t-line"><b>${esc(x[0])}</b> <span class="t-en">${esc(x[3])}</span>${u[x[0]] ? `<span class="g-tag" style="margin:0 0 0 6px;">用过 ${u[x[0]]} 次</span>` : ''}<br><span class="t-ok">更近</span>${esc(x[4])} <span class="t-en">${esc(x[1])}</span><br><span class="t-no">更远</span>${esc(x[5])} <span class="t-en">${esc(x[2])}</span></div>`).join(''); };
-/* 有对应的就给对应的，没有就给同主题的 */
-const nearLib = q => { const n = TH_NEAR[q.id], all = TH_LIB.flatMap(t => t[3]); return n ? all.filter(x => n.includes(x[0])) : TH_LIB.filter(t => t[1][0] === q.th[0]).flatMap(t => t[3]).slice(0, 5); };
-/* 去掉第 k 个理由，后面的往前移 */
-function drop(r, k){ [r.v, r.J, r.seen].forEach(o => { Object.keys(o).filter(z => z.startsWith(`r${k}.`)).forEach(z => delete o[z]); if(k === 0) Object.keys(o).filter(z => z.startsWith('r1.')).forEach(z => { o['r0.' + z.slice(3)] = o[z]; delete o[z]; }); }); }
 
-/* ---------- 两个小练习 ---------- */
-function thDrill(box, key, list, view){
-  const D = T.dr[key] = T.dr[key] || {i:0, pick:-1, ok:0, log:[]}, end = D.i >= list.length;
-  if(end){ box.innerHTML = `<div class="card">${head('这一组做完了', `${list.length} 题里第一次就选对 ${D.ok} 题。`)}<div class="row g-act"><button class="btn" data-a>再做一遍</button><button class="btn secondary" data-b>去列提纲</button></div></div>`; box.querySelector('[data-a]').onclick = () => { T.dr[key] = null; thSave(); thDrill(box, key, list, view); }; box.querySelector('[data-b]').onclick = () => thGo('plan'); return; }
-  const x = list[D.i], V = view(x); box.innerHTML = `<div class="card"><span class="g-tag">${D.i + 1} / ${list.length}</span>${V.top}<div class="${V.wide ? 't-types' : 'g-opts'}" style="margin-top:12px;">${V.opts.map((o, i) => `<button data-i="${i}" class="${D.pick < 0 ? '' : i === V.ans ? 'right' : i === D.pick ? 'wrong' : ''}"${D.pick < 0 ? '' : ' disabled'}>${esc(o)}</button>`).join('')}</div><div data-o></div></div>`;
-  const o = box.querySelector('[data-o]');
-  if(D.pick < 0) box.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { D.pick = +b.dataset.i; if(D.pick === V.ans) D.ok++; D.log = []; thSave(); thDrill(box, key, list, view); });
-  else { o.innerHTML = `<div class="g-box ${D.pick === V.ans ? 'ok' : 'bad'}"><h4>${D.pick === V.ans ? '对' : '再看一下'}</h4>${V.why}</div><div class="row g-act"><button class="btn" data-nx>下一题</button></div>`; o.querySelector('[data-nx]').onclick = () => { D.i++; D.pick = -1; D.log = []; thSave(); thDrill(box, key, list, view); };
-    if(hasKey()){ const fake = {en:V.q, zh:V.q, t:'e', at:'', tg:'', sc:''}, a = thAsk(fake, {pick:[], v:{}, log:{[key]:D.log}}, key, `小练习。${V.about} 他选了：${V.opts[D.pick]}。正确答案：${V.opts[V.ans]}。讲解：${V.why.replace(/<[^>]+>/g, ' ')}`); a.querySelector('[data-r]').remove(); o.appendChild(a); } }
-}
-const thPages = {
-  plan:thPlan,
-  sift:b => thDrill(b, 'sift', TH_SIFT, x => ({q:x.q, wide:1, top:`<div class="g-zh">${esc(x.q)}</div><div class="muted">三个理由都没错，但只有一个真的回答了题目。选出来。</div>`, opts:x.o.map(o => o[0]), ans:x.o.findIndex(o => o[1]), why:x.o.map(o => `<div class="t-line"><b>${o[1] ? '✓' : '✗'} ${esc(o[0])}</b><br>${esc(o[2])}</div>`).join(''), about:'从三个理由里选出真正回答题目的一个：' + x.q})),
-  brk:b => thDrill(b, 'brk', TH_BREAK, x => ({q:x.i, top:`<div class="g-zh">${esc(x.i)}</div><div class="muted">下面三句在解释这个观点。哪一句断了？也可能都接得上。</div><div class="t-card">${['C','A','E'].map(k => `<div class="t-line"><span class="g-tag">${k}</span>${esc(x[k])}</div>`).join('')}</div>`, opts:['C 断了','A 断了','E 断了','没有断'], ans:['C','A','E','ok'].indexOf(x.b), why:esc(x.w), about:`找出推理链断在哪一步。观点：${x.i} C：${x.C} A：${x.A} E：${x.E}`})),
-  want:b => { const fold = (t, body) => `<details class="g-grp"><summary>${esc(t)}</summary>${body}</details>`; T.wt = T.wt2 || 'res';
+function thWant(b){ const fold = (t, body) => `<details class="g-grp"><summary>${esc(t)}</summary>${body}</details>`; T.wt = T.wt2 || 'res';
     const V = {
       how:() => head('方法', '审题 → 想观点 → 定结构 → 写主体段 → 让步 → 开头结尾') + TH_METHOD.map(([t, l]) => fold(t, pairRows(l))).join(''),
-      res:() => head('七大主题：先问大家想要什么结果', '绝大部分题都能放进这七类。看题目里的做法让哪个结果更近，哪个更远：更近就是好处，更远就是坏处。') + fold('先记这 12 个', TH_TOP12.map(x => `<div class="t-line"><span class="g-tag">${x[0]}</span><b>${esc(x[1])}</b><br><b class="t-en">${esc(x[2])}</b><br><span class="g-sm">${esc(x[3])}</span></div>`).join('')) + Object.entries(TH_THEMES).map(([k, t]) => { const I = TH_INFO[k], u = usedRes(), no = t.r.filter(x => !u[x[0]]).length, l = TH_V.concat(TH_Q).filter(q => q.th.includes(k)); return fold(t.n + (I[0] ? '　' + I[0] : ''), `<div class="muted">范围：${esc(I[1])}<br>核心：${esc(t.core)}</div>${no < t.r.length ? `<div class="g-sm" style="margin-top:6px;">${no ? `还有 ${no} 个结果没练过，优先练它们` : '每个结果都练过了'}</div>` : ''}${resRows(t)}<div class="g-lab">普遍事实和反例（对错类用）</div>${t.f.map(x => `<div class="t-line">${esc(x[0])}<br><span class="t-en">${esc(x[2])}</span><br><span class="g-sm">反例：${esc(x[1])}</span></div>`).join('')}${TH_POOL_AT[k].map(n => { const p = TH_POOL.find(z => z[0] === n); return `<div class="g-lab">再细一点：${esc(n)}</div>${pairRows(p[1])}`; }).join('')}<div class="g-lab">用这个主题练</div>${l.map(q => `<button class="g-old" data-go="${esc(q.id)}"><span style="white-space:normal;">${esc(q.zh)}</span><small>${TH_TYPES[q.t].n}${T.done.includes(q.id) ? ' · ✓ 做完过' : ''}</small></button>`).join('')}`); }).join(''),
+      res:() => head('七大主题：先问大家想要什么结果', '绝大部分题都能放进这七类。看题目里的做法让哪个结果更近，哪个更远：更近就是好处，更远就是坏处。') + fold('先记这 12 个', TH_TOP12.map(x => `<div class="t-line"><span class="g-tag">${x[0]}</span><b>${esc(x[1])}</b><br><b class="t-en">${esc(x[2])}</b><br><span class="g-sm">${esc(x[3])}</span></div>`).join('')) + Object.entries(TH_THEMES).map(([k, t]) => { const I = TH_INFO[k], l = TH_V.concat(TH_Q).filter(q => q.th.includes(k)); return fold(t.n + (I[0] ? '　' + I[0] : ''), `<div class="muted">范围：${esc(I[1])}<br>核心：${esc(t.core)}</div>${resRows(t)}<div class="g-lab">普遍事实和反例（对错类用）</div>${t.f.map(x => `<div class="t-line">${esc(x[0])}<br><span class="t-en">${esc(x[2])}</span><br><span class="g-sm">反例：${esc(x[1])}</span></div>`).join('')}${TH_POOL_AT[k].map(n => { const p = TH_POOL.find(z => z[0] === n); return `<div class="g-lab">再细一点：${esc(n)}</div>${pairRows(p[1])}`; }).join('')}<div class="g-lab">用这个主题练</div>${l.map(q => `<button class="g-old" data-go="${esc(q.id)}"><span style="white-space:normal;">${esc(q.zh)}</span><small>${TH_TYPES[q.t].n}${T.done.includes(q.id) ? ' · ✓ 做完过' : ''}</small></button>`).join('')}`); }).join(''),
       lib:() => head('按话题查论点', '看到新题，先找最接近的一条。') + TH_LIB.map(t => fold(t[0], libRows(t[3]) + `<div class="g-lab">常考题目</div>${t[2].map(x => '· ' + esc(x)).join('<br>')}<div class="g-lab">好表达</div><b class="t-en">${esc(t[4])}</b>`)).join('')
     };
-    b.innerHTML = `<div class="card"><div class="g-nav sub" style="margin-top:0;">${[['res','七大主题'],['how','方法'],['lib','按话题查论点']].map(([k, n]) => `<button data-w="${k}" class="${T.wt === k ? 'on' : ''}">${n}</button>`).join('')}</div></div><div class="card">${V[T.wt]()}</div>`;
-    b.querySelectorAll('[data-go]').forEach(z => z.onclick = () => { T.cur = z.dataset.go; thSave(); thGo('plan', true); });
-    b.querySelectorAll('[data-w]').forEach(z => z.onclick = () => { T.wt2 = z.dataset.w; thSave(); thPages.want(b); }); }
-};
-let thOpen = false;
-function thGo(p, top){
-  if(!thPages[p]) p = 'plan'; T.page = p; thSave(); thRoot.querySelectorAll('[data-p]').forEach(b => { const on = b.dataset.p === p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  const d = document.createElement('div'); d.style.scrollMarginTop = '60px'; thHold.replaceChildren(d); thPages[p](d); if(top) window.scrollTo(0, 0);
-}
-thRoot.querySelectorAll('[data-p]').forEach(b => b.onclick = () => thGo(b.dataset.p));
-let thAt = 0;
+    b.innerHTML = `<div class="card"><div class="g-links left"><button data-back>‹ 回到做题</button></div><div class="g-nav sub" style="margin-top:0;">${[['res','七大主题'],['how','方法'],['lib','按话题查论点']].map(([k, n]) => `<button data-w="${k}" class="${T.wt === k ? 'on' : ''}">${n}</button>`).join('')}</div></div><div class="card">${V[T.wt]()}</div>`;
+    b.querySelector('[data-back]').onclick = () => { T.view = ''; thSave(); thDraw(true); };
+    b.querySelectorAll('[data-go]').forEach(z => z.onclick = () => { thOpenQ(z.dataset.go); });
+    b.querySelectorAll('[data-w]').forEach(z => z.onclick = () => { T.wt2 = z.dataset.w; thSave(); thWant(b); }); }
+
+let thOpen = false, thAt = 0;
+/* 旧版分步写过的内容，合成一份提纲放进框里 */
+const thOld = () => { Object.entries(T.runs || {}).forEach(([id, r]) => { const v = k => ((r.v || {})[k] || '').trim(); if(!thQ(id) || (T.w[id] && T.w[id].mine) || !Object.values(r.v || {}).some(x => String(x).trim())) return;
+  W(id).mine = [v('stance') && '立场：' + v('stance')].concat((r.pick || []).flatMap((p, i) => [`观点${i+1}：` + v(`r${i}.txt`), '为什么：' + ['C','A','E'].map(k => v(`r${i}.${k}`)).filter(Boolean).join('；'), '例子：' + v(`r${i}.ex`)]), v('ca') ? '反方会说：' + v('ca') : '').filter(Boolean).join('\n'); }); delete T.runs; delete T.dr; if(!thQ(T.cur)) T.cur = 'museum'; };
 document.querySelector('#tabsBar').addEventListener('click', e => { if(e.target.closest('.tab-btn') && thRoot.classList.contains('active')) thAt = window.scrollY; }, true);
-document.querySelector('.tab-btn[data-tab="think"]').addEventListener('click', () => { const f = thLoad(); if(!thOpen || (f.ts || 0) > (T.ts || 0)){ T = f; thOpen = true; thGo(T.page); } else window.scrollTo(0, thAt); });
+document.querySelector('.tab-btn[data-tab="think"]').addEventListener('click', () => { const f = thLoad(); if(!thOpen || (f.ts || 0) > (T.ts || 0)){ T = f; if(T.runs) thOld(); thOpen = true; thSave(); thDraw(true); } else window.scrollTo(0, thAt); });
 window.addEventListener('pagehide', () => { if(thTm) thSave(); });
 /* 换设备时跟语法进度一起带走 */
-const thMerge = o => { if(!o) return; T = thLoad(); const ids = new Set(T.own.map(q => q.id)); (o.own || []).forEach(q => { if(q && TH_TYPES[q.t] && !ids.has(q.id)) T.own.push(q); }); Object.entries(o.runs || {}).forEach(([k, r]) => { if(!T.runs[k] || (r.ms || 0) > (T.runs[k].ms || 0)) T.runs[k] = r; }); T.done = [...new Set(T.done.concat(o.done || []))]; if(!T.cur) T.cur = o.cur || ''; thSave(); thOpen = false; };
+const thMerge = o => { if(!o) return; T = thLoad(); const ids = new Set(T.own.map(q => q.id)); (o.own || []).forEach(q => { if(q && TH_TYPES[q.t] && !ids.has(q.id)) T.own.push(q); }); Object.entries(o.w || {}).forEach(([k, x]) => { if(!T.w[k] || !T.w[k].mine || (x.out && !T.w[k].out)) T.w[k] = x; }); T.done = [...new Set(T.done.concat(o.done || []))]; if(o.cur && !(T.w[T.cur] || {}).mine) T.cur = o.cur; thSave(); thOpen = false; };
 })();
 </script>
 </body>
