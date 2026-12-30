@@ -226,6 +226,14 @@
   #panel-gram .g-say{font-size:14px;color:#756e65;margin:-4px 0 4px;} #panel-gram .g-say.on{display:inline-block;background:#e4e9ee;color:#3f5568;font-weight:600;border-radius:6px;padding:6px 12px;}
   #panel-gram .g-sents{margin-top:12px;} #panel-gram .g-si{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #eeeae3;padding:8px 0;font-size:15px;line-height:1.6;}
   #panel-gram .g-si small{flex:0 0 auto;font-size:12.5px;color:#756e65;line-height:1.9;} #panel-gram .g-si small.y{color:#4e6350;} #panel-gram .g-si small.n{color:#9c5148;}
+  /* 一句里的每一处 */
+  #panel-gram .g-card{border:1px solid #e0dad0;border-radius:10px;padding:10px 12px;margin-top:10px;background:#fff;} #panel-gram .g-card.on{border-color:#b08a3e;box-shadow:0 0 0 1px #b08a3e;}
+  #panel-gram .g-card.ok{background:var(--ok-bg);border-color:var(--ok-bd);} #panel-gram .g-card.bad{border-color:var(--bad-bd);}
+  #panel-gram .g-ph{display:flex;gap:10px;align-items:flex-start;} #panel-gram .g-ph small{display:block;font-size:12.5px;color:#756e65;} #panel-gram .g-ph>div{min-width:0;} #panel-gram .g-q{font-weight:700;} #panel-gram .g-card.ok .g-q{font-weight:400;text-decoration:line-through;color:#756e65;} #panel-gram .g-card b{color:#4e6350;}
+  #panel-gram .g-stt{flex:0 0 24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#e6c98a;color:#5c4617;} #panel-gram .g-stt.ok{background:#6f856f;color:#fff;} #panel-gram .g-stt.wait{background:#b9c8d4;color:#34495a;} #panel-gram .g-stt.bad{background:#a35a50;color:#fff;}
+  #panel-gram .g-hint{margin-top:6px;} #panel-gram .g-card .g-box{margin-top:8px;} #panel-gram .g-card .g-links{margin-bottom:-8px;} #panel-gram .g-card .g-links:empty{display:none;}
+  #panel-gram .g-done.part{background:none;border-bottom:2px dotted #b9b1a5;} #panel-gram .g-done.part.cur{box-shadow:0 0 0 2px #b9b1a5;}
+  #panel-gram .g-essay mark.bad{background:#f2d6d1;border-bottom-color:#a35a50;}
 </style>
 </head>
 <body>
@@ -2263,16 +2271,18 @@ async function tell(list, about = ''){
   }
   jobs.forEach(x => x.e.sort((a,b) => a.at - b.at || a.end - b.end)); return jobs;
 }
-/* 检查学习者改过的句子：只和定稿比，不另外提意见 */
-async function judge(orig, final, mine, items, base){
-  const left = [], moved = diffWords(orig, mine), same = items.filter(x => { const a = x.at - base, b = x.end - base; if(moved.some(z => z.a === z.b ? z.a > a && z.a < b : z.a < b && z.b > a)) return false; const p = findIn(mine, x.quote, left); if(!p) return false; left.push(p); return true; });
-  const D = diffWords(mine, final).filter(z => !left.some(p => z.fa < p[1] && z.fb > p[0]) && norm(mine.slice(z.fa, z.fb)) !== norm(final.slice(z.ga, z.gb)));
-  const errs = same.filter(x => !x.opt).map(x => Object.assign({}, x)), opt = same.filter(x => x.opt).length;
-  if(D.length){
-    const g = await ask(JUDGE_SYS, `原句：${orig}\n定稿：${final}\n学习者改后：${mine}\n要判断的地方：\n${D.map((z, i) => `${i+1}. 他写：${mine.slice(z.fa, z.fb) || '（没写）'}；定稿：${final.slice(z.ga, z.gb) || '（没有）'}`).join('\n')}`, 4000);
-    D.forEach((z, i) => { const f = (Array.isArray(g.r) ? g.r : []).find(q => +q.i === i+1); if(f && f.ok === false) errs.push(Object.assign({}, f, {quote:mine.slice(z.fa, z.fb), fix:final.slice(z.ga, z.gb), same:okPairs(f.same)})); });
-  }
-  return {errs, opt};
+/* 学习者没动过的那几处：返回 Map(条目 → 在改后句子里的位置) */
+function untouched(orig, mine, items, base){
+  const moved = diffWords(orig, mine), taken = [], out = new Map();
+  items.forEach(x => { if(x.at < 0) return; const a = x.at - base, b = x.end - base;
+    if(moved.some(z => z.a === z.b ? z.a > a && z.a < b : z.a < b && z.b > a)) return;
+    const p = findIn(mine, x.quote, taken); if(p){ taken.push(p); out.set(x, p); } });
+  return out;
+}
+/* 只问和定稿不一样的几处，返回每一处对不对 */
+async function judge(orig, final, mine, D){
+  const g = await ask(JUDGE_SYS, `原句：${orig}\n定稿：${final}\n学习者改后：${mine}\n要判断的地方：\n${D.map((z, i) => `${i+1}. 他写：${z.mine || '（没写）'}；定稿：${z.want || '（没有）'}`).join('\n')}`, 4000);
+  return D.map((z, i) => { const f = (Array.isArray(g.r) ? g.r : []).find(q => +q.i === i+1); return f && f.ok === false ? Object.assign({}, f, {key:z.key, quote:z.mine, fix:z.want, same:okPairs(f.same)}) : null; });
 }
 const cleanFix = (list, ans) => (Array.isArray(list) ? list : []).filter(f => f && f.wrong && f.right && norm(f.wrong) !== norm(f.right) && (f.type === '意思不符' || flat(ans).includes(flat(f.wrong))));
 
@@ -2652,27 +2662,57 @@ function upgrade(run){
   run.iss.forEach(x => { if(x.pos === undefined) x.pos = x.at; }); run.iss.sort((a,b) => a.pos - b.pos);
   delete run.left; delete run.mode; delete run.fixed;
 }
-/* 看结果：左边原文，右边（手机在底部）一个面板，点哪处就直接显示哪处 */
+/* 看结果：左边原文，右边（手机在底部）一个面板。一次改一句，这句的问题全部列在一起 */
 function viewer(res, run, acts){
   upgrade(run);
   if(!run.units){ run.units = splitSent(run.text).map(s => ({a:s.a, b:s.b, cur:s.t})); run.fix = run.text; }
   const U = run.units, L = run.iss, orig = u => run.text.slice(u.a, u.b), edited = u => u.cur !== orig(u);
+  U.forEach(u => { if(!u.pass){ if(u.st === 'ok') u.okText = u.cur; u.pass = []; u.errs = []; delete u.st; } u.busy = false; });
   const compose = () => { let out = '', p = 0; U.forEach(u => { out += run.text.slice(p, u.a) + u.cur; p = u.b; }); return out + run.text.slice(p); };
-  let k = Math.min(run.k || 0, Math.max(0, L.length - 1)), open = false, leaveCur = null;
+  let k = Math.min(run.k || 0, Math.max(0, L.length - 1)), open = false, leaveCur = null, shown = null, redraw = () => {};
   const unitOf = x => { const p = x.at > -1 ? x.at : (x.pos || 0) - 1; let i = U.findIndex(u => p >= u.a && p < u.b); return U[i < 0 ? Math.max(0, U.findIndex(u => p < u.b)) : i]; };
+  const itemsOf = u => L.filter(x => unitOf(x) === u), groups = () => U.filter(u => L.some(x => unitOf(x) === u));
+  /* 这一句的定稿，以及每个原句在定稿里的起点 */
+  const finalOf = u => {
+    const o = orig(u), mine = itemsOf(u); let text = '', p = 0, any = false; const map = [];
+    splitSent(o).forEach(z => { const c = (run.cache || {})[z.t], f = (c && c.c) || sen(mine.find(x => x.at >= u.a + z.a && x.at < u.a + z.b) || {}); if(f) any = true; text += o.slice(p, z.a); map.push({a:u.a + z.a, b:u.a + z.b, f:text.length}); text += f || z.t; p = z.b; });
+    return any ? {text:text + o.slice(p), map} : null;
+  };
+  /* 每一处现在的状态：todo 没改 / ok 改对 / wait 改了没检查 / bad 还不对 */
+  function state(u){
+    const its = itemsOf(u), st = new Map(), pos = new Map(), er = new Map(), F = finalOf(u);
+    if(!edited(u)){ its.forEach(x => { st.set(x, 'todo'); if(x.at > -1) pos.set(x, [x.at - u.a, x.end - u.a]); }); return {its, st, pos, er, F, pend:[], extra:[], done:false}; }
+    const left = untouched(orig(u), u.cur, its, u.a); left.forEach((p, x) => { st.set(x, 'todo'); pos.set(x, p); });
+    if(u.okText === u.cur || (F && norm(F.text) === norm(u.cur))){ its.forEach(x => { if(!left.has(x)) st.set(x, 'ok'); }); return {its, st, pos, er, F, pend:[], extra:[], done:true}; }
+    if(!F){ its.forEach(x => { if(!left.has(x)) st.set(x, 'ok'); }); return {its, st, pos, er, F, pend:[], extra:[], done:!its.some(x => st.get(x) === 'todo' && !x.opt)}; }
+    const lp = [...left.values()], D = diffWords(u.cur, F.text).map(z => Object.assign(z, {mine:u.cur.slice(z.fa, z.fb), want:F.text.slice(z.ga, z.gb)})).filter(z => norm(z.mine) !== norm(z.want) && !lp.some(p => z.fa < p[1] && z.fb > p[0]));
+    D.forEach(z => { z.key = flat(z.mine) + '→' + flat(z.want); z.err = u.errs.find(e => e.key === z.key); z.pass = u.pass.includes(z.key); });
+    const used = new Set();
+    its.forEach(x => { if(st.has(x)) return; const m = F.map.find(q => x.at >= q.a && x.at < q.b);
+      let H; if(x.gs !== undefined && m) H = D.filter(z => { const a = m.f + x.gs, b = m.f + x.ge; return z.c >= 0 ? z.c < b && z.d > a : z.ga < b && z.gb > a; }); else H = x.fix && findIn(u.cur, x.fix) ? [] : D;
+      H.forEach(z => used.add(z)); const bad = H.find(z => z.err); st.set(x, bad ? 'bad' : H.every(z => z.pass) ? 'ok' : 'wait'); if(bad) { pos.set(x, [bad.fa, bad.fb]); er.set(x, bad.err); } });
+    const extra = D.filter(z => z.err && !used.has(z)), pend = D.filter(z => !z.err && !z.pass);
+    return {its, st, pos, er, F, pend, extra, done:!pend.length && !extra.length && !its.some(x => st.get(x) === 'bad' || (st.get(x) === 'todo' && !x.opt))};
+  }
+  const cls = (u, s) => s.done ? 'ok' : [...s.st.values()].includes('bad') || s.extra.length ? 'bad' : s.its.some(x => s.st.get(x) === 'todo' && !x.opt) ? 'part' : 'wait';
+
   res.innerHTML = `${run.note ? `<div class="g-box tip" style="margin:0 0 14px;">${run.note}</div>` : ''}
     ${run.legacy ? `<details class="card g-exp"><summary>你之前改到一半的文字</summary><div class="g-essay">${esc(run.legacy)}</div></details>` : ''}
     <div class="g-view"><div class="card g-left"><div class="g-top" style="margin-bottom:6px;"><b data-sum></b><div class="g-links"><button data-again>重新安检</button><button data-other>换一篇</button></div></div>
-      ${L.length ? '<p class="muted g-key" style="margin:0 0 8px;"><i class="y"></i>还没改 <i class="w"></i>改了，在检查 <i class="b"></i>还不对 <i class="g"></i>改对了' + (L.some(x => x.opt) ? ' <i class="o"></i>建议' : '') + '</p>' : ''}<div class="g-essay" data-txt></div><div data-foot></div></div>
+      ${L.length ? '<p class="muted g-key" style="margin:0 0 8px;"><i class="y"></i>还没改 <i class="w"></i>改了，待检查 <i class="b"></i>还不对 <i class="g"></i>整句改对' + (L.some(x => x.opt) ? ' <i class="o"></i>建议' : '') + '</p>' : ''}<div class="g-essay" data-txt></div><div data-foot></div></div>
     <aside class="card g-panel" data-panel></aside></div>`;
   const $ = within(res), txt = $('[data-txt]'), panel = $('[data-panel]'), wide = () => window.matchMedia('(min-width:720px)').matches;
   $('[data-again]').onclick = () => acts.again(run); $('[data-other]').onclick = () => acts.other();
 
   function drawText(){
-    let out = '', p = 0;
-    U.forEach((u, i) => { out += esc(run.text.slice(p, u.a)) + (edited(u) ? `<span class="g-done ${u.st || 'wait'}" data-u="${i}">${esc(u.cur)}</span>` : essayHtml(run.text, L, u.a, u.b)); p = u.b; });
+    let out = '', p = 0; const badI = new Set();
+    U.forEach((u, i) => { out += esc(run.text.slice(p, u.a)); p = u.b;
+      if(!edited(u)){ out += essayHtml(run.text, L, u.a, u.b); return; }
+      /* 改过的句子：没改的和不对的标记继续留着 */
+      const s = state(u), rows = L.map(x => { const q = s.pos.get(x), t = s.st.get(x); if(t === 'bad') badI.add(x); return q && (t === 'todo' || t === 'bad') ? {at:q[0], end:q[1]} : {at:-1, end:-1}; });
+      out += `<span class="g-done ${cls(u, s)}" data-u="${i}">${essayHtml(u.cur, rows, 0, u.cur.length)}</span>`; });
     txt.innerHTML = out + esc(run.text.slice(p));
-    txt.querySelectorAll('mark').forEach(m => { const x = L[+m.dataset.i]; if(x && x.seen) m.classList.add('seen'); if(x && x.opt) m.classList.add('opt'); m.onclick = () => show(+m.dataset.i, true); });
+    txt.querySelectorAll('mark').forEach(m => { const x = L[+m.dataset.i]; if(x && x.opt) m.classList.add('opt'); if(badI.has(x)) m.classList.add('bad'); m.onclick = e => { e.stopPropagation(); show(+m.dataset.i, true); }; });
     txt.querySelectorAll('[data-u]').forEach(m => m.onclick = () => { const i = L.findIndex(x => unitOf(x) === U[+m.dataset.u]); if(i > -1) show(i, true); });
     paintCur();
   }
@@ -2689,76 +2729,97 @@ function viewer(res, run, acts){
     if(r.top < top || r.bottom > bottom) window.scrollBy({top:r.top - (top + bottom) / 2 + r.height / 2, behavior:'smooth'});
   }
   function drawFrame(){
-    const ok = L.filter(x => unitOf(x).st === 'ok').length, op = L.filter(x => x.opt).length, foot = $('[data-foot]');
-    $('[data-sum]').textContent = !L.length ? '没有查到明显错误' : ok === L.length ? `${L.length} 处全部处理好了` : `${L.length - op} 处错误${op ? `，${op} 处建议` : ''}${ok ? `，已处理 ${ok} 处` : ''}`;
-    foot.innerHTML = formatNote(compose()) + (L.length ? `<div class="row g-act"><button class="btn g-start" data-start>从第 ${k + 1} 处开始</button><button class="btn small secondary" data-reveal>${run.all ? '先藏起答案' : '直接显示全部答案'}</button><button class="btn small secondary" data-copy>复制成语法清单的表格行</button></div>` : '');
+    const G = groups(), S2 = G.map(state), op = L.filter(x => x.opt).length, ok = S2.reduce((n, s) => n + s.its.filter(x => s.st.get(x) === 'ok').length, 0), all = G.length && S2.every(s => s.done), foot = $('[data-foot]');
+    $('[data-sum]').textContent = !L.length ? '没有查到明显错误' : all ? '全部句子都改好了' : `${L.length - op} 处错误${op ? `，${op} 处建议` : ''}${ok ? `，已改对 ${ok} 处` : ''}`;
+    foot.innerHTML = formatNote(compose()) + (L.length ? `<div class="row g-act"><button class="btn g-start" data-start>一句一句改</button><button class="btn small secondary" data-reveal>${run.all ? '先藏起答案' : '直接显示全部答案'}</button><button class="btn small secondary" data-copy>复制成语法清单的表格行</button></div>` : '');
     const q = s => foot.querySelector(s); if(!L.length) return;
     q('[data-start]').onclick = () => show(k, true);
-    q('[data-reveal]').onclick = () => { run.all = !run.all; save(); drawFrame(); show(k); };
+    q('[data-reveal]').onclick = () => { run.all = !run.all; save(); drawFrame(); shown = null; show(k); };
     q('[data-copy]').onclick = e => copy(L.map(x => [GRAM_TYPES.includes(x.type) ? (GRAM_TYPES.indexOf(x.type) + 1) + ' ' + x.type : x.type, '', x.quote, x.fix, x.where, x.why, x.how, okPairs(x.same).map(p => p.join(' → ')).join('；'), x.check].map(s => String(s||'').replace(/[\t\n]/g,' ')).join('\t')).join('\n'), e.currentTarget);
   }
-  /* 检查改过的这一句：和改正句一致就当场判对，不一致才问 AI */
-  async function check(u){
-    if(!edited(u) || (u.st && u.st !== 'wait') || u.busy) return;
-    const v = u.cur, mine = L.filter(x => unitOf(x) === u), same = mine.find(sen);
-    const done = (st, errs) => { u.busy = false; if(u.cur !== v){ check(u); return; } u.st = st; u.errs = errs; save(); drawText(); drawFrame(); if(L[k] && unitOf(L[k]) === u) drawResult(u); };
-    const final = splitSent(orig(u)).reduceRight((o, z) => { const c = (run.cache || {})[z.t], f = (c && c.c) || (sen(mine.find(x => x.at >= u.a + z.a && x.at < u.a + z.b) || {})); return f ? o.slice(0, z.a) + f + o.slice(z.b) : o; }, orig(u));
-    if(same && (norm(final) === norm(v) || norm(sen(same)) === norm(v))){ u.opt = 0; done('ok', []); return; }
-    if(!hasKey() || !same){ const left = withLocal(v, []); done(left.length ? 'bad' : 'wait', left); return; }
-    u.busy = true; u.st = 'wait'; drawResult(u);
-    try{ const g = await judge(orig(u), final, v, mine, u.a); u.opt = g.opt; done(g.errs.length ? 'bad' : 'ok', g.errs); }
-    catch(e){ u.busy = false; u.fail = true; if(L[k] && unitOf(L[k]) === u) drawResult(u); u.fail = false; }
-  }
-  function drawResult(u){
-    const o = panel.querySelector('[data-res]'); if(!o || !L[k] || unitOf(L[k]) !== u) return;
-    if(u.busy) o.innerHTML = '<div class="g-box ref">正在检查这一句，可以先看下一处。</div>';
-    else if(u.fail) o.innerHTML = '<div class="g-box tip">没连上，再点一次「检查这句」。</div>';
-    else if(!edited(u) || !u.st || u.st === 'wait') o.innerHTML = '';
-    else if(u.st === 'ok'){ o.innerHTML = '<div class="g-box ok"><h4>这句改对了</h4>' + (u.opt ? `还有 ${u.opt} 处建议没改，可改可不改。` : '') + '</div>'; const m = L.filter(x => unitOf(x) === u), d = askBox({prompt:'雅思作文或口语稿里的一句，原句是：' + orig(u), ruleName:L[k].type, tip:L[k].check || ''}, u.cur, [], m.map(sen).find(Boolean) || u.cur, {good:true, log:u.qa || (u.qa = [])}); if(d) o.appendChild(d); }
-    else o.innerHTML = `<div class="g-box bad"><h4>这句还有 ${u.errs.length} 处</h4>${u.errs.map(e => `<details class="g-exp"><summary><s>${esc(e.quote)}</s>${e.hint ? `<br><span class="g-sm">${esc(e.hint)}</span>` : ''}</summary>${e.fix ? `<div class="g-big"><b>${esc(e.fix)}</b></div>` : ''}${explainInner(e)}</details>`).join('')}</div>`;
+  const refresh = u => { save(); drawText(); drawFrame(); if(shown === u) redraw(); };
+  /* 检查一句：能当场判的当场判，只有写法和定稿不同的几处才问 AI。force=false 时，还有没改的就先不查 */
+  async function check(u, force){
+    if(!edited(u) || u.busy) return;
+    const s = state(u); if(s.done || !s.pend.length || !hasKey() || (!force && s.its.some(x => s.st.get(x) === 'todo' && !x.opt))) return;
+    const v = u.cur; u.busy = true; u.fail = false; if(shown === u) redraw();
+    try{ (await judge(orig(u), s.F.text, v, s.pend)).forEach((e, i) => { if(e) u.errs.push(e); else u.pass.push(s.pend[i].key); }); }catch(e){ u.fail = true; }
+    u.busy = false; refresh(u); if(u.cur !== v && shown !== u) check(u, false);
   }
   function show(i, tap){
-    if(leaveCur){ const f = leaveCur; leaveCur = null; f(); }   /* 先把手上这句存好并检查，再换 */
     if(!L.length){ panel.classList.remove('open'); panel.innerHTML = '<div class="g-h">这一篇没有要改的</div><p class="muted">可以换一篇，或者去做今日练习。</p>'; return; }
     k = Math.min(Math.max(i, 0), L.length - 1); if(tap) open = true; run.k = k; save();
-    const x = L[k], u = unitOf(x), ui = U.indexOf(u), lastOne = k === L.length - 1, eg = x.eg ? [x.eg] : okPairs(x.same), s = sen(x), has = !!(x.fix || x.why);
-    panel.innerHTML = `<div class="g-phead"><button data-prev aria-label="上一处" ${k ? '' : 'disabled'}>‹</button><b>第 ${k+1} / ${L.length} 处</b><button data-next aria-label="下一处" ${lastOne ? 'disabled' : ''}>›</button><button data-x class="g-x" aria-label="收起">收起</button></div>
-      <div class="g-pbody"><span class="g-tag">${esc(x.type)}</span>${x.opt ? '<span class="g-opt">建议，不算错</span> ' : ''} <mark class="q">${esc(x.quote)}</mark>${part('看哪里', esc(x.hint))}
-        ${x.rule || (eg.length && !run.all) ? `<details class="g-exp more"><summary>给点提示：看${x.rule ? '规则和' : ''}例子</summary>${part('规则', esc(x.rule))}${part('类似的错', pairs(eg))}</details>` : ''}
-        <label class="g-lab" for="gSent">直接在这里改这一句</label><textarea id="gSent" spellcheck="false" autocorrect="off">${esc(u.cur)}</textarea>
-        <div class="g-links left"><button data-undo style="visibility:${edited(u) ? 'visible' : 'hidden'}">恢复原句</button>${ui > 0 && ['一句一个谓语','句子写法'].includes(x.type) ? '<button data-join>和上一句一起改</button>' : ''}</div>
-        <div data-res></div><div data-ansbox></div></div>
-      <div class="g-pfoot"><button class="btn small secondary" data-chk>检查这句</button><button class="btn small secondary" data-see>看答案</button><button class="btn small" data-go>${lastOne ? '完成' : '下一处'}</button></div>`;
-    const P = q => panel.querySelector(q), st = P('#gSent'), un = P('[data-undo]'), jn = P('[data-join]'), see = P('[data-see]'); let t;
-    const fit = () => { st.style.height = 'auto'; st.style.height = Math.min(st.scrollHeight + 4, 260) + 'px'; };
-    const put = () => { clearTimeout(t); const v = st.value.replace(/\s*\n\s*/g, ' ').trim(); if(v === u.cur) return; u.cur = v; u.st = ''; u.errs = null; run.fix = compose(); un.style.visibility = edited(u) ? 'visible' : 'hidden'; save(); drawText(); drawFrame(); drawResult(u); };
+    const u = unitOf(L[k]);
+    if(shown !== u){ if(leaveCur){ const f = leaveCur; leaveCur = null; f(); } shown = u; build(u); }   /* 换句子时，先把手上这句存好并检查 */
+    panel.classList.toggle('open', open); paintCur(); focusCard(); if(open) requestAnimationFrame(reveal);
+  }
+  function focusCard(){
+    panel.querySelectorAll('[data-card]').forEach(c => c.classList.toggle('on', +c.dataset.card === k));
+    const c = panel.querySelector(`[data-card="${k}"]`), b = panel.querySelector('.g-pbody'); if(!c) return;
+    if(c === panel.querySelector('[data-card]')){ b.scrollTop = 0; return; }
+    const r = c.getBoundingClientRect(), q = b.getBoundingClientRect(); if(r.top < q.top || r.bottom > q.bottom) b.scrollTop += r.top - q.top - 8;
+  }
+  function build(u){
+    const G = groups(), gi = G.indexOf(u), ui = U.indexOf(u), lastOne = gi === G.length - 1, its = itemsOf(u), openA = new Set(run.all ? its : []), qs = {};
+    const first = g => L.findIndex(x => unitOf(x) === g);
+    panel.innerHTML = `<div class="g-phead"><button data-prev aria-label="上一句" ${gi ? '' : 'disabled'}>‹</button><b>第 ${gi+1} / ${G.length} 句 · ${its.length} 处</b><button data-next aria-label="下一句" ${lastOne ? 'disabled' : ''}>›</button><button data-x class="g-x" aria-label="收起">收起</button></div>
+      <div class="g-pbody"><label class="g-lab" for="gSent" style="margin-top:0;">在这里改，${its.length > 1 ? `${its.length} 处可以一起改完` : '改完再检查'}</label><textarea id="gSent" spellcheck="false" autocorrect="off">${esc(u.cur)}</textarea>
+        <div class="g-links left"><button data-undo>恢复原句</button>${ui > 0 && its.some(x => ['一句一个谓语','句子写法'].includes(x.type)) ? '<button data-join>和上一句一起改</button>' : ''}</div>
+        <div data-cards></div><div data-res></div><div data-whole></div></div>
+      <div class="g-pfoot"><button class="btn small secondary" data-chk>检查这句</button><button class="btn small secondary" data-see>看整句答案</button><button class="btn small" data-go>${lastOne ? '完成' : '下一句'}</button></div>`;
+    const P = q => panel.querySelector(q), st = P('#gSent'), un = P('[data-undo]'), jn = P('[data-join]'); let t, sig = '';
+    const fit = () => { st.style.height = 'auto'; st.style.height = Math.min(st.scrollHeight + 4, 220) + 'px'; };
+    const put = () => { clearTimeout(t); const v = st.value.replace(/\s*\n\s*/g, ' ').trim(); if(v === u.cur) return; u.cur = v; u.fail = false; run.fix = compose(); refresh(u); };
     st.addEventListener('input', () => { fit(); clearTimeout(t); t = setTimeout(put, 400); }); st.addEventListener('blur', () => { clearTimeout(t); t = setTimeout(put, 300); }); fit();
     un.onclick = () => { st.value = orig(u); put(); fit(); };
-    if(jn) jn.onclick = () => { put(); leaveCur = null; const p = U[ui-1]; U.splice(ui-1, 2, {a:p.a, b:u.b, cur:p.cur + run.text.slice(p.b, u.a) + u.cur}); run.fix = compose(); drawText(); show(k); panel.querySelector('#gSent').focus(); };
-    const answer = () => {
-      see.hidden = true;
-      if(!has){ P('[data-ansbox]').innerHTML = `<div class="g-box tip">${x.rule ? esc(x.rule) + '<br>' : ''}这处没有现成的答案。${x.rule ? '按规则改好后，点「检查这句」。' : '点「重新安检」会补上。'}</div>`; return; }
-      if(!x.seen){ x.seen = true; save(); drawText(); }
-      P('[data-ansbox]').innerHTML = `<div class="g-ans"><div class="g-big"><s>${esc(x.quote)}</s>${x.fix || !x.local ? ` → <b>${esc(x.fix || '（去掉）')}</b>` : ''}</div>${explainInner(x)}${s ? part('整句', `${esc(s)}${x.zh ? `<br><span class="muted">${esc(x.zh)}</span>` : ''}`) : ''}<div class="row"><button class="btn small secondary" data-huh>没看懂</button>${s && x.zh && wc(s) <= 32 ? '<button class="btn small secondary" data-add>加进错句库</button>' : ''}</div><div data-box></div></div>`;
-      const hu = P('[data-huh]'), ad = P('[data-add]');
-      const askHere = auto => { const d = askBox({prompt:'雅思作文或口语稿里的一句', ruleName:x.type, tip:x.check || ''}, x.quote, [{wrong:x.quote, right:x.fix, why:x.why}], s || x.fix, {log:x.qa || (x.qa = [])}); if(!d) return; hu.remove(); P('[data-box]').appendChild(d); if(auto) d.querySelector('[data-r]').click(); return d; };
-      hu.onclick = () => { const d = askHere(true); if(d) d.scrollIntoView({block:'nearest'}); }; if(x.qa && x.qa.length) askHere(false);
-      if(ad){ const done = () => { ad.textContent = '已加进错句库'; ad.disabled = true; }; if(S.custom.some(z => z.mine === x.quote)) done(); ad.onclick = () => { addCustom({t:x.type, name:x.fix, mine:x.quote, tip:[x.where, x.check].filter(Boolean).join(' 自查：') || x.why, v:[[x.zh, s]]}); done(); }; }
+    if(jn) jn.onclick = () => { put(); leaveCur = null; const p = U[ui-1]; U.splice(ui-1, 2, {a:p.a, b:u.b, cur:p.cur + run.text.slice(p.b, u.a) + u.cur, pass:p.pass.concat(u.pass), errs:p.errs.concat(u.errs)}); run.fix = compose(); shown = null; drawText(); drawFrame(); show(k); panel.querySelector('#gSent').focus(); };
+
+    /* 每一处一张小卡：状态随着修改实时变，没改的不会消失 */
+    const card = (x, s) => {
+      const i = L.indexOf(x), T = s.st.get(x), e = T === 'bad' ? s.er.get(x) : null, has = !!(x.fix || x.why), eg = x.eg ? [x.eg] : okPairs(x.same), on = openA.has(x);
+      const d = h(`<div class="g-ph"><span class="g-stt ${T}">${T === 'ok' ? '✓' : i + 1}</span><div><span class="g-q">${esc(x.quote)}</span>${T === 'ok' && x.fix ? ` → <b>${esc(x.fix)}</b>` : ''}<small>${T === 'ok' ? '改对了' : T === 'wait' ? '改了，待检查' : T === 'bad' ? '还不对' : esc(x.type) + (x.opt ? '，建议，不算错' : '')}</small></div></div>
+        ${T === 'ok' || T === 'wait' ? '' : e ? `<div class="g-box bad"><s>${esc(e.quote)}</s>${esc(e.where || '')}${e.why ? `<br>${esc(e.why)}` : ''}</div>` : `<div class="g-hint">${esc(x.hint)}</div>`}
+        <div class="g-links left">${on ? '' : '<button data-a>看答案</button>'}${!on && T === 'todo' && (x.rule || eg.length) ? '<button data-e>看例子</button>' : ''}</div><div data-eg></div><div data-ab></div>`);
+      d.className = 'g-card ' + T; d.dataset.card = i;
+      const D = q => d.querySelector(q);
+      if(D('[data-a]')) D('[data-a]').onclick = () => { openA.add(x); sig = ''; redraw(); };
+      if(D('[data-e]')) D('[data-e]').onclick = ev => { ev.currentTarget.remove(); D('[data-eg]').innerHTML = part('规则', esc(x.rule)) + part('类似的错', pairs(eg)); };
+      if(on){
+        const s1 = sen(x), ab = D('[data-ab]');
+        if(!has) ab.innerHTML = `<div class="g-box tip">${x.rule ? esc(x.rule) + '<br>' : ''}这处没有现成的答案，${x.rule ? '按规则改就行' : '点「重新安检」会补上'}。</div>`;
+        else {
+          ab.innerHTML = `<div class="g-ans"><div class="g-big"><s>${esc(x.quote)}</s>${x.fix || !x.local ? ` → <b>${esc(x.fix || '（去掉）')}</b>` : ''}</div>${explainInner(x)}<div class="row"><button class="btn small secondary" data-huh>没看懂</button>${s1 && x.zh && wc(s1) <= 32 ? '<button class="btn small secondary" data-add>加进错句库</button>' : ''}</div><div data-box></div></div>`;
+          const hu = D('[data-huh]'), ad = D('[data-add]');
+          const askHere = auto => { const b = askBox({prompt:'雅思作文或口语稿里的一句', ruleName:x.type, tip:x.check || ''}, x.quote, [{wrong:x.quote, right:x.fix, why:x.why}], s1 || x.fix, {qid:'gQs' + i, log:x.qa || (x.qa = [])}); if(!b) return; hu.remove(); D('[data-box]').appendChild(b); if(auto) b.querySelector('[data-r]').click(); };
+          hu.onclick = () => askHere(true); if(x.qa && x.qa.length) askHere(false);
+          if(ad){ const done = () => { ad.textContent = '已加进错句库'; ad.disabled = true; }; if(S.custom.some(z => z.mine === x.quote)) done(); ad.onclick = () => { addCustom({t:x.type, name:x.fix, mine:x.quote, tip:[x.where, x.check].filter(Boolean).join(' 自查：') || x.why, v:[[x.zh, s1]]}); done(); }; }
+        }
+      }
+      return d;
     };
-    see.onclick = () => { answer(); const a = P('.g-ans'); if(a) a.scrollIntoView({block:'nearest', behavior:'smooth'}); };
-    if(run.all) answer();
-    const leave = () => { put(); check(u); };
-    leaveCur = leave;
-    P('[data-chk]').onclick = () => { put(); if(!edited(u)){ P('[data-res]').innerHTML = '<div class="g-box tip">这句还没改动。先改一改，或者点「看答案」。</div>'; return; } if(u.st === 'wait') u.st = ''; check(u); drawResult(u); };
-    P('[data-prev]').onclick = () => show(k-1);
-    P('[data-next]').onclick = () => show(k+1);
+    redraw = () => {
+      const s = state(u), o = P('[data-res]'), must = s.its.filter(x => !x.opt && s.st.get(x) === 'todo').length, opt = s.its.filter(x => x.opt && s.st.get(x) === 'todo').length, bad = s.its.filter(x => s.st.get(x) === 'bad').length + s.extra.length;
+      un.style.visibility = edited(u) ? 'visible' : 'hidden';
+      const now = JSON.stringify([s.its.map(x => [s.st.get(x), openA.has(x), s.er.has(x) && s.er.get(x).key]), s.done, s.extra.map(z => z.key), must, u.busy, u.fail, edited(u), s.pend.length > 0]); if(now === sig) return; sig = now;
+      P('[data-cards]').replaceChildren(...s.its.map(x => card(x, s)));
+      o.innerHTML = s.extra.map(z => `<div class="g-card bad"><div class="g-ph"><span class="g-stt bad">!</span><div><span class="g-q">${esc(z.err.quote)}</span>${z.err.fix ? ` → <b>${esc(z.err.fix)}</b>` : ''}<small>这里也要改</small></div></div><div class="g-hint">${esc(z.err.where || '')} ${esc(z.err.why || '')}</div></div>`).join('') +
+        (u.busy ? '<div class="g-box ref">正在检查，可以先看下一句。</div>' : u.fail ? '<div class="g-box tip">没连上，再点一次「检查这句」。</div>' : s.done ? `<div class="g-box ok"><h4>这句改对了</h4>${opt ? `还有 ${opt} 处建议没改，可改可不改。` : ''}</div>` : !edited(u) ? '' : must ? `<div class="g-box tip">还有 ${must} 处没改，接着改就行。</div>` : bad ? `<div class="g-box tip">还有 ${bad} 处不对，改完再检查。</div>` : '<div class="g-box tip">都改过了。点「检查这句」，或者直接去下一句，会自动检查。</div>');
+      if(s.done){ const b = askBox({prompt:'雅思作文或口语稿里的一句，原句是：' + orig(u), ruleName:its[0].type, tip:its[0].check || ''}, u.cur, [], (s.F && s.F.text) || u.cur, {good:true, log:u.qa || (u.qa = [])}); if(b) o.appendChild(b); }
+      panel.querySelectorAll('[data-card]').forEach(c => c.classList.toggle('on', +c.dataset.card === k));
+    };
+    redraw();
+    const whole = () => { const F = finalOf(u), z = its.find(x => x.zh); P('[data-see]').hidden = true; P('[data-whole]').innerHTML = F ? `<div class="g-box ref"><b>整句可以这样写</b><br>${esc(F.text)}${z ? `<br><span class="muted">${esc(z.zh)}</span>` : ''}</div>` : '<div class="g-box tip">这句没有整句答案，点「重新安检」会补上。</div>'; };
+    P('[data-see]').onclick = () => { whole(); P('[data-whole]').scrollIntoView({block:'nearest', behavior:'smooth'}); }; if(run.all) whole();
+    const leave = () => { put(); check(u, false); }; leaveCur = leave;
+    P('[data-chk]').onclick = () => { put(); if(!edited(u)){ P('[data-res]').innerHTML = '<div class="g-box tip">这句还没改动。先改一改，或者看答案。</div>'; sig = ''; } else check(u, true); const r = P('[data-res]'); requestAnimationFrame(() => r.scrollIntoView({block:'nearest', behavior:'smooth'})); };
+    P('[data-prev]').onclick = () => show(first(G[gi-1])); P('[data-next]').onclick = () => show(first(G[gi+1]));
     P('[data-x]').onclick = () => { leave(); open = false; panel.classList.remove('open'); paintCur(); };
-    P('[data-go]').onclick = () => { if(!lastOne){ show(k+1); return; } leave(); open = false; panel.classList.remove('open'); paintCur(); drawResult(u); };
-    panel.classList.toggle('open', open); P('.g-pbody').scrollTop = 0; drawResult(u); paintCur(); if(open) requestAnimationFrame(reveal);
+    P('[data-go]').onclick = () => { if(!lastOne){ show(first(G[gi+1])); return; } leave(); open = false; panel.classList.remove('open'); paintCur(); };
+    P('.g-pbody').scrollTop = 0;
   }
   /* 手机弹出键盘时，把底部卡片顶到键盘上面 */
   const vv = window.visualViewport; if(vv){ const lift = () => { if(!panel.isConnected) return; const gap = wide() ? 0 : Math.max(0, window.innerHeight - vv.height - vv.offsetTop); panel.style.setProperty('--kb', gap + 'px'); panel.style.setProperty('--vh', vv.height + 'px'); }; vv.addEventListener('resize', lift); vv.addEventListener('scroll', lift); lift(); }
-  U.forEach(u => { u.busy = false; }); drawFrame(); drawText(); show(k); save();
+  drawFrame(); drawText(); show(k); save();
 }
 function addCustom(o){ S.custom.unshift(Object.assign({id:'M' + Date.now() + Math.floor(Math.random()*1000), k:'rule', t:'其他', name:'', mine:'', tip:''}, o)); save(); }
 async function copy(text, btn){
