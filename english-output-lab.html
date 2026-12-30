@@ -249,6 +249,7 @@
   :is(#panel-gram,#panel-think) .t-ok,:is(#panel-gram,#panel-think) .t-no{display:inline-block;font-size:12.5px;font-weight:700;margin-right:8px;} :is(#panel-gram,#panel-think) .t-ok{color:#4e6350;} :is(#panel-gram,#panel-think) .t-no{color:#9c5148;}
   @media (min-width:720px){:is(#panel-gram,#panel-think) .t-types{grid-template-columns:1fr 1fr;}}
   :is(#panel-gram,#panel-think) #tOwn{min-height:76px;}
+  :is(#panel-gram,#panel-think) .t-en{color:#4e6350;font-weight:600;}
 </style>
 </head>
 <body>
@@ -422,7 +423,7 @@
 <!-- ================= 思路训练 ================= -->
 <div class="panel" id="panel-think">
   <div class="card"><div class="g-nav">
-    <button data-p="plan">列提纲</button><button data-p="sift">选理由</button><button data-p="brk">找断点</button><button data-p="want">观点方向</button>
+    <button data-p="plan">列提纲</button><button data-p="sift">选理由</button><button data-p="brk">找断点</button><button data-p="want">方法速查</button>
   </div></div>
   <div id="tBody"></div>
 </div>
@@ -2071,7 +2072,7 @@ const TH_TYPES = {
 const TH_THEMES = {
  edu:{n:'教育',core:'让一个人全面发展',r:[['学业进步','gain a solid understanding of a subject','fall behind in their studies'],['开眼界、职业发展','discover what they really want to do','leave university without practical skills'],['社交和沟通','learn to work with different people','lack confidence when talking to others'],['身心健康','have enough time to rest and exercise','suffer from exam stress'],['品德、责任感','learn to take responsibility','care only about grades']],
   f:[['每个孩子的学习方式和速度不同','读写这类基础，每个孩子都需要学'],['孩子常常模仿身边的大人','同一个家庭长大的孩子，性格也可能很不一样'],['有学历的人，工作选择往往更多','有些成功的人没有上过大学']]},
- tech:{n:'科技',core:'让人做到以前做不到的事',r:[['效率','get more done in less time','waste hours on their phones'],['人际关系','keep in touch with friends abroad','spend less time talking face to face'],['思考更深、更多样','be exposed to different opinions','rely on technology instead of thinking for themselves'],['身心健康','detect diseases at an early stage','lead to poor sleep and a lack of exercise'],['经济和就业','create new industries and jobs','some workers may lose their jobs'],['公平','give children in remote areas access to good lessons','older people may be left behind']],
+ tech:{n:'科技',core:'让人做到以前做不到的事',r:[['效率','get more done in less time','waste hours on their phones'],['人际关系','keep in touch with friends abroad','spend less time talking face to face'],['思考更深、更多样','be exposed to different opinions','rely on technology instead of thinking for themselves'],['身心健康','detect diseases at an early stage','lead to poor sleep and a lack of exercise'],['经济和就业','create new industries and jobs','some workers may lose their jobs'],['公平','give children in remote areas access to good lessons','older people may be left behind'],['环境','make cleaner energy possible','create more electronic waste']],
   f:[['现在大多数工作都会用到电脑','照顾老人这类工作主要靠人'],['科技让信息更容易找到','网上很多信息是错的'],['新技术会取代一部分工作','它也带来了以前没有的工作']]},
  soc:{n:'社会',core:'公平、安全，每个人都过得下去',r:[['公平','give everyone an equal chance','widen the gap between rich and poor'],['安全','make people feel safe','crime rates may rise'],['经济和就业','create more jobs','put pressure on public spending'],['好的公共服务','improve access to healthcare and education','hospitals and schools become overcrowded'],['人与人的信任','bring people closer together','feel like strangers to their neighbours']],
   f:[['政府的预算是有限的','有些投入以后反而省钱，比如预防疾病'],['犯罪常和贫困、缺少教育有关','有钱、学历高的人也会犯罪'],['很多国家的人口在变老','有些国家年轻人仍然很多']]},
@@ -2150,6 +2151,80 @@ const TH_BREAK = [
  {i:'依赖 AI 会让新员工学得更慢。',C:'新员工要自己动手做，才能学会一项工作。',A:'公司现在的竞争很激烈。',E:'因此，他们很难独立工作。',b:'A',w:'这是坏处，A 要写问题怎么变大。可以改成：现在他们直接用 AI 的结果，不清楚是怎么来的。'},
  {i:'社区义工能让孩子学会负责。',C:'孩子们都很可爱。',A:'他们每周要去照顾老人，有自己的任务。',E:'他们明白，自己不去就会影响别人。',b:'C',w:'C 要写这群人现在缺什么。可以改成：很多孩子在家不用做事，很少为别人着想。'}
 ];
+/* ================= 思路训练 · 方法和论点库 ================= */
+const TH_TOP12 = [['个人','知识和能力','gain knowledge and skills','教育、科技、工作'],['个人','职业和收入','better career prospects; a stable income','教育、工作'],['个人','人际关系','build strong relationships','教育、科技、生活'],['个人','身心健康','physical and mental health','所有主题'],['个人','时间和效率','save time; improve efficiency','科技、工作、生活'],['个人','自由和选择','have more freedom of choice','生活、社会'],['个人','开眼界','broaden their horizons','教育、生活、文化'],['社会','经济发展','economic growth','社会、科技、工作'],['社会','公平','social equality; equal access to…','社会、教育、科技'],['社会','安全和稳定','public safety; a stable society','社会'],['社会','环境','protect the environment','环境、科技'],['社会','文化传承','preserve cultural traditions','文化、教育']];
+/* 每节：[标题, [[左, 右]…]]；右边用 | 分行，*…* 是可以直接用的英文 */
+const TH_METHOD = [
+ ['动笔前看一眼',[['漏看限定','圈出 Scope，每个理由都落到它上面'],['立场前后不一致','开头选定一边，主体段和结尾都跟着它'],['解释只是把观点换个说法','按 C、A、E 各写一句，E 要回应 C'],['反驳换了话题','对方谈什么，就在同一点上反驳'],['结尾加了新观点','只换说法重复立场']]],
+ ['1 审题：分五类',[['先问三件事','提问形式是什么：判断、比较，还是分析？|核心逻辑是什么：问结果，还是问说法对不对？|是一件事，还是两件事放在一起比？'],['好坏（约 40%）','一件事的结果是好是坏。公式 ATES'],['双边好坏（约 15%）','两种做法哪个更好。两组 ATES'],['对错（约 15%）','一个说法对不对。公式 SFVS'],['双边对错（约 5%）','两个说法哪个更对。两组 SFVS'],['分析（约 25%）','原因、影响、办法。公式 ICESS'],['看题目里的词','should、advantages、positive or negative：多半是好坏类|only、best、necessary：多半是对错类|discuss both views 不一定是双边，看题目里有几个做法']]],
+ ['2 审题公式',[['ATES','做什么 → 影响谁 → 带来什么结果 → 限定谈哪方面'],['SFVS','说法是什么 → 普遍事实和反例 → 对还是错 → 限定'],['ICESS','现象是什么 → 原因和影响 → 办法 → 题目问了哪两项'],['方向相反','好坏类从做法往外推结果，对错类用事实往回证明说法'],['容易跑题 1','漏看限定。题目问对学习的影响，每个理由都要落到学习上'],['容易跑题 2','把「有一些坏处」当成「坏处更多」。题目说科技对人际关系有负面影响，你不同意时，不能只列科技的好处，要写：坏处有，但不严重，或者可以克服']]],
+ ['3 想观点',[['好坏类','先问大家想要什么结果。正着想是好处，反着想是坏处'],['对错类','先找支持的普遍事实，再找反例。说法越绝对，一个反例越有用'],['分析类：原因','自身原因；外部原因：经济、科技、文化和生活方式'],['分析类：办法','按谁来做分：政府、社会组织（学校、企业）、个人'],['内容不够时','从个人往社会推一步。每个人效率更高 → 公司产出更多，经济更好|大家更健康 → 医院压力变小，公共支出减少|人与人联系更多 → 更信任，社会更稳定|接触更多观点 → 容易想出新点子，带来新行业|*Online meetings save employees a lot of travel time. When many people work more efficiently, the whole economy benefits.*|题目只问个人时不要推，会超出限定'],['写事实别太绝对','多用 *often, many, can, in many countries*。写 all、always、never，一个反例就能推翻']]],
+ ['4 定结构',[['单边','两三段都支持同一边。用于判断好坏、判断对错'],['平衡','一段正，一段反。所有话题类都能用'],['让步','两段支持，一段反方。总体支持，但有例外'],['让步拉回','两段支持，一段先承认反方再反驳。支持得更坚定'],['分析','一段原因，一段办法或影响'],['注意','比较类和双边类不能用单边，因为题目要求两面都谈'],['只写两个主体段时','比较利弊：一段利，一段弊，开头选一边|判断该不该：两段都支持你，或者第二段写成让步拉回']]],
+ ['5 讲道理：CAE（好坏类）',[['C 条件','这群人想要什么？现在为什么得不到？衔接：*To be more specific,*'],['A 做法','题目里的做法具体改变了什么？衔接：*Thus,* 转折用 *However,*'],['E 效果','C 里的问题解决了吗？衔接：*As a result,*'],['自查','E 必须回应 C。C 写没时间，E 就写省下时间，不能跳去写省钱'],['变形 1：AE','C 大家都知道时可以省掉，直接写做法和效果，可以连写两组'],['变形 2：反面收尾','最后一句写「没有这个做法会怎样」。它仍然支持原来的观点，不是让步'],['变形 3：坏处版','C 容易受什么影响 → A 问题怎么一步步变大 → E 不想要的结果。写坏处或让步段时用'],['示范：好处','*Working from home can give employees more time with their families.*|C *Many people in large cities spend two hours a day travelling to and from work, so they get home too late to have dinner with their children.*|A *If companies allow them to work at home two days a week, this travel is no longer necessary on those days.*|E *As a result, they save about four hours a week, which they can spend cooking, helping with homework or simply resting.*|反面收尾 *By contrast, those who travel to the office every day often get home exhausted and have little energy left for their families.*'],['示范：坏处','C *New employees often learn by watching experienced colleagues.*|A *When everyone works from home, they cannot easily ask quick questions.*|E *Consequently, they make more mistakes and take longer to learn the job.*'],['写长一点','C 加 who 从句，说明是什么样的人|A 用 such as 加具体例子|E 后半句改成 doing 结尾|先把三句短句写对，每次只加一处']]],
+ ['6 讲道理：CAF（对错类）',[['C','说法里这群人的特点或处境'],['A','他们因此做了什么'],['F 写法一','换个说法重复段落开头的观点。*This shows that…*'],['F 写法二','把主题升华一层。*In other words, success also depends on what people do for others.* 只能推到本段讲过的内容'],['示范','*Money is not the only measure of success.*|C *Many people choose jobs that are useful to society, although these jobs are not well paid.*|A *Teachers, for example, spend years helping children learn to read and think for themselves.*|F *This shows that people can be successful without earning a high salary.*'],['另一种段落','先承认表面现象 → However 转折 → 举两个普遍的例子 → 最后一句收回观点']]],
+ ['7 举例',[['标准','很多人都有类似经历，读者有同感。自己的例子也可以'],['✓','父亲下班后兼职，供孩子上大学。很多家庭都这样'],['✗','父亲下班后兼职，供孩子读昂贵的国际学校。只有少数家庭这样'],['放在哪里','放在 A 后面。例子里已经写出结果，E 可以省掉'],['分类例证','把观点里的关键词拆成 2 到 3 类，每类一个例子。|*Living in a big city gives people more choices. For instance, graduates can apply to hundreds of companies in different industries. Besides, residents can choose from a wide range of restaurants, parks and gyms near their homes.*'],['故事例证','讲一个人，也按 C-A-E：他是什么样的人 → 做了什么 → 结果，再连回观点。压缩成两三句']]],
+ ['8 让步和拉回',[['让步','用 However 转到反方，按坏处版 CAE 写，写到这里就停'],['拉回四步','承认反方 *Still, some people argue that staff who work from home may feel lonely.*|转折 *However, this is not always the case.*|反驳 *Most teams talk online every day, and colleagues can still have lunch together on office days.*|收回立场 *Thus, working from home two days a week does not have to harm friendships at work.*'],['打在同一点','对方说影响健康，你就谈健康，不能换成谈省钱'],['别弄混','「不这样会怎样」还在支持自己，不是让步。让步的第一句要写对方的理由']]],
+ ['9 开头和结尾',[['先后','主体段最重要，其次开头，最后结尾。不用把题目每个词都换掉'],['开头：话题类','第一句：大家在争论什么。要写让步拉回时，也可以先承认反方|第二句：就哪几点来看，我的立场是什么|*People have different views about whether employees should be allowed to work from home. In my opinion, it benefits most workers, although new staff may need more support.*'],['开头：分析类','第一句：现象是什么，主要由哪类原因造成|第二句：需要采取措施'],['结尾','Vince：总结立场，再往前推一步；分析类总结现象，呼吁几方一起行动|练的时候先按 Simon：只换说法重复立场，不加新内容']]],
+ ['10 分析类整篇',[['原因段','写 2 到 3 个原因，每个只写 C 和 A。E 就是题目里的现象，不用再写'],['过渡一句','不解决会怎样。用来连接原因和办法'],['办法段','先说哪几方要参与，再一方一个办法，办法对上前面的原因'],['问「原因 + 好还是坏」','先写原因，再用一段写好坏判断']]]
+];
+/* 论点库：[话题, 主题, 常考题目, [[问题, 正方, 反方]…], 好表达]；分号隔开的英文是关键说法 */
+const TH_LIB = [
+ ['教育',['edu'],['大学各专业是否应招收同等数量的男女生','高中毕业后先工作或旅行一年的利弊','孩子应该学竞争还是学合作','学生应该独自学习还是小组学习','网课能否取代课堂','大学应该只开设就业好的专业吗'],[
+  ['选专业该不该有配额','促进平等，打破刻板印象：*challenge gender stereotypes*','学生兴趣和天赋不同，强制分配会降低动力：*lose motivation to learn; restrict students’ freedom of choice*'],
+  ['Gap year 好不好','学会独立、更珍惜学习机会：*learn to live independently; value the opportunity more*','缺乏经验容易被骗、染上坏习惯、可能不回学校：*pick up bad habits; give up education altogether*'],
+  ['竞争还是合作','竞争：发现弱点、有明确目标、学会分配时间、脱颖而出：*work on their weaknesses; with a clear goal in mind; allocate their time and spend it on worthwhile things; stand out in at least one area*','合作：职场必需、教会尊重他人；只顾输赢长大后难融入团队：*most tasks depend on teamwork; respect others; find it hard to work in a team as adults; miss out on what they can achieve through teamwork*'],
+  ['独自学习还是小组学习','独自：按自己节奏、专注：*at their own pace; fewer distractions*','小组：互相解释、学到不同思路：*learn from different perspectives; explaining ideas to others deepens understanding*'],
+  ['网课能否取代课堂','灵活、资源多、省通勤时间：*flexible; access to a wide range of resources*','缺少互动和监督，自律差的学生跟不上：*lack of face-to-face interaction; require strong self-discipline*']],'play a crucial role in; equip students with practical skills; a well-rounded education; hands-on experience; academic performance'],
+ ['科技与媒体',['tech','cul'],['科技让人与人的关系更近还是更远','社交媒体的利弊；年轻人花太多时间上网','AI 会不会取代很多工作','网上获取新闻 vs 报纸电视','外国电影更受欢迎的原因'],[
+  ['科技对人际关系','跨距离保持联系：*stay in touch with people far away*','面对面交流减少、注意力被手机占走：*less face-to-face communication*'],
+  ['社交媒体','获取信息快、开阔眼界：*broaden their horizons; a wide variety of content*','虚假信息、上瘾、浪费时间：*spread misinformation; become addicted to scrolling*'],
+  ['AI 与工作','替代重复劳动、提高效率：*take over repetitive tasks; boost efficiency*','部分岗位消失，需要再培训：*job losses; retrain workers*'],
+  ['外国电影受欢迎','全球化带来更多选择、预算大制作好：*globalisation; larger budgets*','本土电影有文化优势，值得政府扶持：*preserve local culture and language*']],'at the click of a button; a double-edged sword; information overload; screen time; tailored to individual needs'],
+ ['工作与职业',['work'],['工作满意度比高薪更重要吗','年轻人频繁换工作的利弊','远程办公的利弊','一辈子做一份稳定工作 vs 中途转行','停工一年去旅行的利弊'],[
+  ['满意度 vs 高薪','喜欢的工作更有动力、更长久：*job satisfaction; stay motivated in the long run*','收入决定生活质量和安全感：*financial security; cover living costs*'],
+  ['频繁换工作','积累不同经验、找到真正适合的方向：*gain a range of experience; find a career that suits them*','缺乏深度、雇主不信任：*lack in-depth expertise; seen as unreliable by employers*'],
+  ['远程办公','省通勤时间、更灵活：*save commuting time; a better work-life balance*','沟通不便、孤独、难以区分工作和生活：*feel isolated; blur the line between work and home*'],
+  ['稳定工作 vs 转行','稳定带来安全感、经验越来越深：*job security*','转行能重新出发，年龄不是障碍：*it’s never too late to start again; step out of one’s comfort zone*'],
+  ['停工一年去旅行','从工作压力里恢复；自己解决问题，更独立；获得工作带不来的经历：*recover from the pressure of work; look after their mental health; solve everyday problems on their own; gain unique experiences that work cannot bring them*','没有稳定收入，存款很快用完；回来难找工作：*lose their stable income; be unable to cope with emergencies; a one-year gap on a CV*']],'career prospects; climb the career ladder; burn out; a stable income; transferable skills'],
+ ['旅游与文化',['cul','life'],['外国游客是否应比本地人多付景点门票','旅游业对当地的利弊；过度旅游','博物馆和美术馆应该免费吗','全球化让各国文化越来越相似吗；传统节日在消失吗'],[
+  ['外国游客多付钱','多出来的收入可用于保护古迹：*fund the preservation of historical sites*','不公平、留下坏印象、游客转去别的国家：*feel unfairly treated; damage a country’s reputation*'],
+  ['旅游业的影响','带动就业和当地经济：*create jobs; boost the local economy*','拥挤、环境破坏、物价上涨：*overcrowding; put pressure on local resources*'],
+  ['博物馆免费','人人都能接触文化；收费会变成有钱人的特权；传给下一代：*make culture accessible to everyone; a privilege for the wealthy; pass history and art on to the next generation*','维护需要钱，门票是重要收入：*rely on ticket income for maintenance*。反驳：还可以靠 *public funding, donations and gift shops*'],
+  ['文化趋同','交流增加、互相理解：*promote mutual understanding*','本地传统和语言被冲淡：*lose their cultural identity*']],'a tourist hotspot; off the beaten track; cultural heritage; broaden one’s horizons; a once-in-a-lifetime experience'],
+ ['政府与社会',['soc'],['政府是否应资助本土电影 / 艺术 / 体育','公共服务应该免费吗','人口老龄化的问题和解决办法','要改变人们的行为，靠法律还是靠教育'],[
+  ['政府资助文化产业','保护本土文化、给有才华的人机会：*preserve local culture; talented people lack funding*','钱应先花在更急需的地方：*more pressing needs such as healthcare*'],
+  ['公共服务免费','保障公平，低收入人群也能使用：*ensure equal access*','财政压力大、可能被滥用：*a heavy burden on taxpayers*'],
+  ['法律 vs 教育','法律见效快、有强制力：*take effect immediately*','教育改变观念，效果更长久：*change people’s attitudes in the long term*'],
+  ['老龄化','办法：延长退休年龄、发展养老服务：*raise the retirement age*','问题：年轻人负担加重、劳动力短缺：*a shrinking workforce*']],'allocate funding to; public spending; the government should take responsibility for; raise public awareness; introduce stricter regulations'],
+ ['环境',['env'],['环保是个人的责任还是政府和企业的责任','塑料污染 / 垃圾太多的原因和解决办法','经济发展和环境保护哪个更重要','应该提高汽油价格来减少开车吗'],[
+  ['个人 vs 政府企业','个人的小习惯加起来影响很大：*small changes add up*','工业污染是大头，只有政府能强制：*industry is the main polluter; only governments can enforce rules*'],
+  ['塑料污染','对一次性塑料收费或禁用：*ban single-use plastics*','替代品更贵，对商家和低收入人群不公平：*alternatives are more expensive*'],
+  ['经济 vs 环境','发展中国家先要解决温饱和就业：*lift people out of poverty*','环境破坏后代价更大、难以恢复：*irreversible damage; sustainable development*'],
+  ['提高油价','让人更多用公共交通：*encourage the use of public transport*','不开车就出不了门的人受影响最大：*hit rural residents hardest*']],'carbon emissions; renewable energy; reduce our carbon footprint; raise environmental awareness; a sustainable lifestyle'],
+ ['健康与生活方式',['env','life'],['现代人越来越不健康的原因和解决办法','政府是否应对垃圾食品 / 含糖饮料征税','运动是个人选择还是应该在学校强制','工作压力大对生活的影响'],[
+  ['不健康的原因','原因：久坐、快餐、工作压力：*a sedentary lifestyle; fast food is cheap and convenient*','办法：学校和公司提供运动时间和场地：*provide sports facilities*'],
+  ['垃圾食品征税','提价能减少购买、税收可用于医疗：*discourage unhealthy choices*','限制个人自由、对低收入人群负担更重：*interfere with personal choice*'],
+  ['学校强制运动','从小养成习惯：*build healthy habits early*','强制会让孩子反感，应让他们选自己喜欢的：*let them choose an activity they enjoy*'],
+  ['压力','适度压力促使进步：*a moderate amount of pressure*','长期压力影响身心：*burn out; get rid of stress*']],'a balanced diet; stay in shape; a good all-over body workout; it clears my mind; mental well-being'],
+ ['城市与交通',['soc','env'],['住在城市还是乡村更好','交通拥堵的原因和办法；是否应限制私家车进城','老建筑应该保留还是拆掉建新楼','城市里的公园和绿地重要吗'],[
+  ['城市 vs 乡村','城市机会多、设施完善：*better job opportunities; good infrastructure*','乡村空气好、节奏慢、生活成本低：*a slower pace of life; lower cost of living*'],
+  ['交通拥堵','发展公共交通、限制私家车：*invest in public transport*','公共交通覆盖不到所有地方，私家车仍是刚需：*not everyone has access to public transport*'],
+  ['老建筑','承载历史和城市记忆：*part of a city’s identity*','维护成本高、占用发展空间：*costly to maintain*'],
+  ['城市绿地','让人放松、改善空气：*a place to unwind; improve air quality*','城市土地紧张，住房更急需：*land is scarce in cities*']],'urban sprawl; traffic congestion; green spaces; a stone’s throw from; amenities']
+];
+/* 练习题对应论点库里的哪几条 */
+const TH_NEAR = {museum:['博物馆免费'],aiwork:['AI 与工作'],remote:['远程办公'],cars:['交通拥堵','提高油价'],plastic:['塑料污染'],sugar:['垃圾食品征税'],socialnews:['社交媒体'],artfund:['政府资助文化产业'],prevent:['公共服务免费'],oldbuild:['老建筑'],prison:['法律 vs 教育'],exercise:['不健康的原因'],village:['城市 vs 乡村']};
+/* 结果的英文名、普遍事实的英文句子，顺序和 TH_THEMES 一致 */
+const TH_EN = {
+ edu:[['academic development','career development','communication skills','physical and mental health','moral development'],['Children learn in different ways and at different speeds.','Children often copy the adults around them.','People with a degree often have more job choices.']],
+ tech:[['efficiency','social relationships','depth and diversity in thinking','physical and mental health','economic development','social equity and stability','environment'],['Most jobs today involve some use of computers.','Technology has made information easier to find.','New technology replaces some jobs.']],
+ soc:[['social equality','public safety','economic growth','public services','a sense of community'],['Governments have limited budgets.','Crime is often linked to poverty and a lack of education.','The population is ageing in many countries.']],
+ env:[['a clean environment','enough natural resources','wildlife protection','physical health','mental health'],['Preventing illness is often cheaper than treating it.','Everyday habits affect people’s health.','Factories and cars are major sources of pollution.']],
+ life:[['happiness','family relationships','free time','freedom of choice','new experiences','financial security'],['People need money to cover their basic needs.','Life is faster than it was in the past.','People are influenced by advertising.']],
+ work:[['a stable income','job satisfaction','career development','work-life balance','productivity and profit','benefits for customers'],['People do not work only for money.','Experienced workers often make fewer mistakes.','Companies need to make a profit to survive.']],
+ cul:[['cultural heritage','creativity','mutual understanding','reliable information','a sense of identity'],['Language is closely connected to culture.','The media can shape public opinion.','Many art and sports projects need funding.']]
+};
+Object.keys(TH_EN).forEach(k => { TH_THEMES[k].r.forEach((x, i) => { x[3] = TH_EN[k][0][i]; }); TH_THEMES[k].f.forEach((x, i) => { x[2] = TH_EN[k][1][i]; }); });
 /* 内置 24 个点的讲解：why=为什么会错，same=[错, 对]，check=下次自查 */
 const GRAM_WHY = {
 R11:{why:'中文动词不变形，“去年去、住、交”长得和现在一样，时间全靠“去年”两个字。英语每个动词都要自己标出是过去，第一个改了，后面的也都要改。',same:[['I got up and go to work.','I got up and went to work.'],['We talked and have fun.','We talked and had fun.']],check:'从头到尾只看动词，一个一个问：这是过去的事吗？'},
@@ -3198,7 +3273,7 @@ function thCtx(q, r){
   const p = r.pick.map((x, i) => { const v = k => (r.v[`r${i}.${k}`] || '').trim(); return `理由${i+1}【${x.n}${dirName(q, x.d) ? '，' + dirName(q, x.d) : ''}】${v('txt') || '（没写）'}${v('C') || v('A') || v('E') ? `\n  C：${v('C')}\n  A：${v('A')}\n  ${LAST(q).k}：${v('E')}` : ''}${v('ex') ? '\n  例子：' + v('ex') : ''}`; }).join('\n');
   return `题目：${q.en}\n中文：${q.zh}\n类型：${TH_TYPES[q.t].n}类${q.c ? '，需要两面都谈' : ''}\n做法或说法：${q.at}\n影响谁：${q.tg}\n限定：${q.sc}\n他的立场：${r.v.stance || '（没写）'}\n${p}${r.v.ca ? '\n反方：' + r.v.ca : ''}${r.v.cb ? '\n反驳：' + r.v.cb : ''}`;
 }
-const LAST = q => fam(q) === 'f' ? {k:'F', n:'这说明什么', p:'换个说法回到观点，不加新内容'} : fam(q) === 'a' ? (q.part === '好坏' ? {k:'好坏', n:'这样是好还是坏', p:'对谁好，或者对谁坏？为什么？'} : {k:'办法', n:'怎么解决', p:'谁来做？做什么？要对上前面的原因'}) : {k:'E', n:'最后怎样', p:'C 里的问题解决了吗？'};
+const LAST = q => fam(q) === 'f' ? {k:'F', n:'这说明什么', p:'换个说法回到观点，不加新内容'} : fam(q) === 'a' ? (q.part === '好坏' ? {k:'好坏', n:'这样是好还是坏', p:'对谁好，或者对谁坏？为什么？'} : {k:'办法', n:'怎么解决', p:'政府、学校或公司、个人，谁来做？做什么？'}) : {k:'E', n:'最后怎样', p:'C 里的问题解决了吗？'};
 const LINKS = (q, x) => { const f = fam(q), L = LAST(q), a = q.at.length > 12 ? '这个做法' : `「${q.at}」`;
   if(f === 'f') return [['C','C 什么人、什么处境','说法里这群人有什么特点？'],['A','A 他们因此做了什么','具体的事，不要讲大道理'],['E','F ' + L.n, L.p]];
   if(f === 'a') return [['C','C 现在的情况','这群人现在是什么情况？'],['A','A 他们因此怎么做','为什么会变成题目里的现象？'],['E', L.k + '　' + L.n, L.p]];
@@ -3327,7 +3402,7 @@ const TH_STEP = {
   idea(c, q, r){
     const f = fam(q), T1 = q.th.map(k => TH_THEMES[k]), names = f === 'f' ? (q.t === 'df' ? ['支持第一个说法的事实','支持第二个说法的事实'] : ['支持它的普遍事实','反例','另一个反例']) : f === 'a' ? TH_CAUSES.map(x => x[0]) : [];
     const groups = names.length ? [['', names]] : T1.map(x => [x.n + '：' + x.core, x.r.map(z => z[0])]); groups.push(['', ['别的方向']]);
-    const intro = f === 'f' ? '先想支持它的普遍事实，再找反例。说法越绝对，一个反例越有用。' : f === 'a' ? '原因从四个方向找，选两个最好写的。' : q.t === 'de' ? '先问：这个领域里，大家想要什么结果？选两个，两种做法各写一个。' : `先问：这个领域里，大家想要什么结果？再看「${esc(q.at)}」让它更近还是更远。${q.c ? '选两个，一个写好处，一个写坏处。' : '选两个最好写的。'}`;
+    const intro = f === 'f' ? '先想支持它的普遍事实，再找反例。说法越绝对，一个反例越有用。' : f === 'a' ? '原因先看自身，再看外部的经济、科技、文化和生活方式。选两个最好写的。' : q.t === 'de' ? '先问：这个领域里，大家想要什么结果？选两个，两种做法各写一个。' : `先问：这个领域里，大家想要什么结果？再看「${esc(q.at)}」让它更近还是更远。${q.c ? '选两个，一个写好处，一个写坏处。' : '选两个最好写的。'}`;
     const draw = () => {
       c.querySelector('[data-g]').innerHTML = groups.map(([n, l]) => `${n ? `<div class="g-lab">${esc(n)}</div>` : ''}<div class="g-opts"${n ? '' : ' style="margin-top:8px;"'}>${[...new Set(l)].map(x => `<button data-n="${esc(x)}" aria-pressed="${r.pick.some(p => p.n === x)}" class="${r.pick.some(p => p.n === x) ? 'right' : ''}">${esc(x)}</button>`).join('')}</div>`).join('');
       c.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { const n = b.dataset.n, k = r.pick.findIndex(p => p.n === n), o = c.querySelector('[data-w]'); o.innerHTML = ''; active(r);
@@ -3343,13 +3418,13 @@ const TH_STEP = {
       const warn = q.c && q.t !== 'df' && r.pick.length === 2 && r.pick[0].d === r.pick[1].d; c.querySelector('[data-w]').innerHTML = warn ? '<div class="g-box tip">这道题要两面都谈，现在两个理由在同一边。把其中一个换到另一边。</div>' : '';
       if(q.t !== 'a' && r.pick.length) w.appendChild(thField(r, 'stance', '我的立场，一句话', q.c ? '开头要选一边，比如：总体来说好处更多' : f === 'f' ? '同意还是不同意？' : '应该，还是不应该？'));
     };
-    c.innerHTML = head('2 找两个观点', intro) + '<div data-g></div><div data-w></div><div data-r></div>' + (f === 'f' ? refFold2('卡住了？看这个主题常见的事实和反例', T1.flatMap(t => t.f).map(x => `· ${esc(x[0])}<br><span class="g-sm">反例：${esc(x[1])}</span>`).join('<br>')) : ''); draw();
+    c.innerHTML = head('2 找两个观点', intro) + '<div data-g></div><div data-w></div><div data-r></div>' + refFold2(TH_NEAR[q.id] ? '卡住了？看论点库里的同类题' : '卡住了？看论点库里同主题的论点', libRows(nearLib(q))) + (f === 'f' ? refFold2('卡住了？看这个主题常见的事实和反例', '<span class="g-sm">写事实别太绝对，多用 often、many、can。</span><br>' + T1.flatMap(t => t.f).map(x => `· ${esc(x[0])}<br><span class="t-en">${esc(x[2])}</span><br><span class="g-sm">反例：${esc(x[1])}</span>`).join('<br>')) : ''); draw();
     return '找两个观点';
   },
   sift(c, q, r){
     if(!r.pick.length) return noPick(c, r);
     const f = fam(q), test = q.flip ? `把「${q.at.length > 12 ? '题目里的做法' : q.at}」换成「${q.flip}」，这个理由还成立吗？` : f === 'a' ? '它说的是原因吗？还是只把现象换个说法重复了一遍？' : `它落到限定上了吗？限定：${q.sc}`;
-    c.innerHTML = head('3 这个理由回答题目了吗？', q.flip ? '换成相反的情况，理由就不成立了，说明它真的回答了题目。换了还成立，说明太笼统，要改。' : '理由没错，不等于回答了题目。') + '<div data-r></div>';
+    c.innerHTML = head('3 这个理由回答题目了吗？', q.flip ? '换成相反的情况，理由就不成立了，说明它真的回答了题目。换了还成立，说明太笼统，要改。' : '理由没错，不等于回答了题目。') + (f === 'e' ? '<div class="g-sm" style="margin-top:6px;">题目只说「有一些坏处」时，不同意不能只列好处，要写坏处不严重，或者可以克服。</div>' : '') + '<div data-r></div>';
     const w = c.querySelector('[data-r]'), keys = r.pick.map((x, i) => `r${i}.txt`);
     r.pick.forEach((x, i) => { const d = h(''); d.className = 't-card'; d.appendChild(thField(r, keys[i], `理由 ${i+1}　${x.n}`, '一句话写出理由')); const t = h(`<div class="g-lab">${esc(test)}</div><div class="g-opts">${(q.flip ? ['还成立','不成立了'] : f === 'a' ? ['只是重复','是原因'] : ['没有','落到了']).map((n, z) => `<button data-z="${z}">${n}</button>`).join('')}</div><div data-o></div>`); d.appendChild(t);
       const paintZ = () => { t.querySelectorAll('[data-z]').forEach(b => b.classList.toggle('on', x.z === +b.dataset.z)); t.querySelector('[data-o]').innerHTML = x.z === 0 ? `<div class="g-box tip">${q.flip ? `那它还没回答题目。想一想：「${esc(q.at)}」和「${esc(q.flip)}」，对这群人来说差在哪里？在上面改一改。` : f === 'a' ? '再往前问一步：是什么让他们变成这样的？在上面改一改。' : '把限定里的那个词写进理由，或者直接反驳它。在上面改一改。'}</div>` : ''; };
@@ -3357,42 +3432,44 @@ const TH_STEP = {
     c.appendChild(thCheck(q, r, () => keys, Object.fromEntries(keys.map((k, i) => [k, `理由${i+1}：${r.pick[i].n}，${dirName(q, r.pick[i].d)}`])), `- 理由直接回答题目，不只是说这个话题重要${q.flip ? `。把做法换成「${q.flip}」以后，理由就不成立了` : ''}。\n- 在限定里面，对象没有换。\n- 和标出的方向一致。\n- 两个理由讲的是两件不同的事；如果其实是同一件事，第二个不通过，并说清楚怎么重复了。\n- 这一步不要求写出推理过程和例子。`, ['只适用于题目里的做法，换成相反的情况就不成立', '没有超出限定', '两个理由讲的是两件不同的事']));
     return '过筛：检查两个理由有没有真的回答题目';
   },
-  chain(c, q, r){
+  chain(c, q, r, redraw){
     if(!r.pick.length) return noPick(c, r);
     const f = fam(q), L = LAST(q), keys = r.pick.flatMap((x, i) => ['C','A','E'].map(k => `r${i}.${k}`)), names = {};
-    c.innerHTML = head('4 把理由讲通', f === 'f' ? '三句话各有任务：什么人 → 做了什么 → 说明什么。最后一句回到观点。' : f === 'a' ? `C 和 A 讲清楚原因，最后一格写${L.k === '办法' ? '办法，要对上这个原因' : '好坏'}。` : '三句话各有任务：原来卡在哪 → 改变了什么 → 最后怎样。最后一句要回应第一句的问题。') + '<div data-r></div>';
+    c.innerHTML = head('4 把理由讲通', f === 'f' ? '三句话各有任务：什么人 → 做了什么 → 说明什么。最后一句回到观点。' : f === 'a' ? `C 和 A 讲清楚原因，不用写 E，因为 E 就是题目里的现象。最后一格写${L.k === '办法' ? '办法，要对上这个原因' : '好坏'}。` : '三句话各有任务：原来卡在哪 → 改变了什么 → 最后怎样。最后一句要回应第一句的问题。') + '<div data-r></div>';
     const w = c.querySelector('[data-r]');
-    r.pick.forEach((x, i) => { const d = h(reason(q, r, i)); d.className = 't-card'; LINKS(q, x).forEach(([k, n, p]) => { names[`r${i}.${k}`] = `理由${i+1} ${n}`; d.appendChild(thField(r, `r${i}.${k}`, n, p)); }); w.appendChild(d); });
-    const rule = f === 'f' ? '- C 写一群人的特点或处境，不是介绍概念。\n- A 写他们具体做了什么。\n- 代号以 .E 结尾的格子是 F：换个说法回到这个理由，或者升华一层，不能加新观点。' : f === 'a' ? `- C 和 A 连起来，能解释题目里的现象为什么发生。\n- 代号以 .E 结尾的格子写${L.k === '办法' ? '谁来做、做什么，而且能解决这一条原因' : '对谁好或者对谁坏，并说出原因'}。` : '- C 写这群人现在的问题或特点，不是介绍背景。\n- A 写题目里的做法带来的具体变化。\n- E 必须回应 C 提到的同一个问题，写出具体结果；不能换话题，也不能只把观点再说一遍。\n- 写坏处时，C 是容易受影响的特点，A 是问题怎么变大，E 是不想要的结果。';
-    c.appendChild(thCheck(q, r, () => keys, names, rule, ['C 写了具体的人和问题', 'A 写了具体的变化', f === 'e' ? 'E 回应了 C 里的问题' : '最后一句对得上前面']));
+    r.pick.forEach((x, i) => { const d = h(reason(q, r, i)); d.className = 't-card'; LINKS(q, x).forEach(([k, n, p]) => { names[`r${i}.${k}`] = `理由${i+1} ${n}`; if(k === 'C' && x.ae) return; d.appendChild(thField(r, `r${i}.${k}`, n, p)); });
+      if(f === 'e'){ const z = h(`<button>${x.ae ? '写上 C' : 'C 大家都知道？可以省掉'}</button>`); z.className = 'g-links left'; z.firstChild.onclick = () => { x.ae = x.ae ? 0 : 1; if(x.ae) delete r.J[`r${i}.C`]; thSave(); redraw(); }; d.appendChild(z); } w.appendChild(d); });
+    const rule = f === 'f' ? '- C 写一群人的特点或处境，不是介绍概念。\n- A 写他们具体做了什么。\n- 代号以 .E 结尾的格子是 F：换个说法回到这个理由，或者升华一层，不能加新观点。' : f === 'a' ? `- C 和 A 连起来，能解释题目里的现象为什么发生。\n- 代号以 .E 结尾的格子写${L.k === '办法' ? '谁来做、做什么，而且能解决这一条原因' : '对谁好或者对谁坏，并说出原因'}。` : '- C 写这群人现在的问题或特点，不是介绍背景。\n- A 写题目里的做法带来的具体变化。\n- E 必须回应 C 提到的同一个问题，写出具体结果；不能换话题，也不能只把观点再说一遍。\n- E 也可以写反面对比：没有这个做法会怎样。只要仍然支持这个理由，就通过。\n- 没有列出 C 格子时，说明他省掉了大家都知道的 C，只看 A 和 E 接不接得上。\n- 写坏处时，C 是容易受影响的特点，A 是问题怎么变大，E 是不想要的结果。';
+    c.appendChild(thCheck(q, r, () => keys.filter(k => !(/C$/.test(k) && r.pick[+k[1]].ae)), names, rule, ['C 写了具体的人和问题', 'A 写了具体的变化', f === 'e' ? 'E 回应了 C 里的问题' : '最后一句对得上前面']));
+    if(f === 'e') c.insertAdjacentHTML('beforeend', refFold2('写不长，或者想换种收尾', pairRows([['反面收尾','最后一句写「没有这个做法会怎样」。它还在支持你，不是让步'],['写长一点','C 说清是什么样的人，A 用 such as 加具体例子，E 后半句用 doing 收尾'], TH_METHOD[3][1][4]])));
     c.insertAdjacentHTML('beforeend', refFold2('写完再看：参考的两条推理链', q.r.map(x => refLine(q, x)).join('<br><br>') + '<br><span class="g-sm">这只是其中两种，和你的不同也没关系。</span>'));
     return '推理链：' + (f === 'f' ? 'C 处境，A 做了什么，F 说明什么' : 'C 原来的问题，A 改变，' + L.k + ' ' + L.n);
   },
   ex(c, q, r){
     if(!r.pick.length) return noPick(c, r);
-    c.innerHTML = head('5 给理由配一个例子', '要让很多人都有同感。写清楚三样：谁、遇到什么、结果怎样。至少给一个理由配例子。') + `<div class="t-card"><b>故事</b>：讲一个人。<span class="g-sm">一个父亲下班后还做兼职，供孩子上了大学。</span><br><b>分类</b>：把关键词拆成两类，各说一个。<span class="g-sm">选择多：工作上有很多公司，生活上有很多餐馆和公园。</span></div><div data-r></div>`;
+    c.innerHTML = head('5 给理由配一个例子', '要让很多人都有同感。写清楚三样：谁、遇到什么、结果怎样。至少给一个理由配例子。') + `<div class="t-card"><b>故事</b>：讲一个人。<span class="g-sm">一个父亲下班后还做兼职，供孩子上了大学。换成供孩子读昂贵的国际学校就不行，只有少数家庭这样。</span><br><b>分类</b>：把关键词拆成两类，各说一个。<span class="g-sm">选择多：工作上有很多公司，生活上有很多餐馆和公园。</span></div><div data-r></div>`;
     const w = c.querySelector('[data-r]'), names = {}, keys = r.pick.map((x, i) => { names[`r${i}.ex`] = `理由${i+1}的例子`; return `r${i}.ex`; });
     r.pick.forEach((x, i) => { const d = h(reason(q, r, i)); d.className = 't-card'; d.appendChild(thField(r, keys[i], '例子', '自己或身边人的经历也可以')); w.appendChild(d); });
     c.appendChild(thCheck(q, r, () => keys, names, '- 有具体的人或具体的情况，不是把理由再说一遍。\n- 能看出结果，而且结果支持这个理由。\n- 普遍：很多人有类似经历，不是只有少数家庭才会遇到。\n- 故事和分类举例都可以，自己的经历也可以。', ['有具体的人或情况', '看得出结果', '很多人都有类似经历']));
     return '例子：谁、遇到什么、结果怎样，要普遍';
   },
   con(c, q, r){
-    c.innerHTML = head('6 承认反方，再拉回来', '反驳要打在同一点上。对方谈钱，你就谈钱；对方谈健康，你就谈健康。') + '<div data-r></div>';
+    c.innerHTML = head('6 承认反方，再拉回来', '反驳要打在同一点上。对方谈钱，你就谈钱；对方谈健康，你就谈健康。') + `<div class="t-card">四步：承认反方 → 转折 → 反驳 → 收回立场<br><span class="g-sm">Still, some people argue that… → However, this is not always the case. → 你的反驳 → Thus, …</span><br><span class="g-sm">「不这样做会怎样」还是在支持自己，不算反方。</span></div>` + '<div data-r></div>';
     const w = c.querySelector('[data-r]'); w.appendChild(thField(r, 'ca', '反方最可能说什么？', '用对方的口气写一个理由')); w.appendChild(thField(r, 'cb', '我怎么在同一点上反驳？', '不过……因为……'));
     c.appendChild(thCheck(q, r, () => ['ca','cb'], {ca:'反方的理由', cb:'我的反驳'}, '- ca 是真的反对他立场的理由，不是换个角度支持自己。\n- cb 和 ca 谈的是同一件事，没有换话题，并且说得通。', ['第一句真的站在对方那边', '反驳谈的是同一件事']));
     if(q.x) c.insertAdjacentHTML('beforeend', refFold2('写完再看：参考', `反方：${esc(q.x[0])}<br>反驳：${esc(q.x[1])}`)); return '让步拉回：反方理由，以及在同一点上的反驳';
   },
   plan(c, q, r){
-    const v = k => (r.v[k] || '').trim(), L = LAST(q), a = q.t === 'a', todo = [], need = (k, n) => { const j = verdict(r, k); if(!v(k)) todo.push(n + '没写'); else if(j && j.fresh && !j.ok) todo.push(n + '还没讲通'); };
+    const v = k => (r.v[k] || '').trim(), L = LAST(q), a = q.t === 'a', todo = [], stru = a ? '分析：一段答一问' : q.c ? '平衡：一段写一面，开头选一边' : v('ca') && v('cb') ? '让步拉回：两段支持，最后承认反方再反驳' : '单边：两段都支持你', need = (k, n) => { const j = verdict(r, k); if(!v(k)) todo.push(n + '没写'); else if(j && j.fresh && !j.ok) todo.push(n + '还没讲通'); };
     if(r.pick.length < 2) todo.push('只选了 ' + r.pick.length + ' 个理由');
-    r.pick.forEach((x, i) => { [['txt','观点'],['C','C'],['A','A'],['E',L.k]].forEach(([k, n]) => need(`r${i}.${k}`, `理由 ${i+1} 的 ${n} `)); });
+    r.pick.forEach((x, i) => { [['txt','观点'],['C','C'],['A','A'],['E',L.k]].filter(z => !(z[0] === 'C' && x.ae)).forEach(([k, n]) => need(`r${i}.${k}`, `理由 ${i+1} 的 ${n} `)); });
     if(!a) need('stance', '立场'); if(!q.c && !a){ need('ca', '反方'); need('cb', '反驳'); } if(r.pick.length && !r.pick.some((x, i) => v(`r${i}.ex`))) todo.push('还没有例子');
     /* 分析类：原因一段，办法一段 */
-    const P = a ? [['主体段 1：原因', r.pick.map((x, i) => [v(`r${i}.txt`), v(`r${i}.C`), v(`r${i}.A`), v(`r${i}.ex`)].filter(Boolean).join('。'))], ['主体段 2：' + (L.k === '办法' ? '办法' : '好还是坏'), r.pick.map((x, i) => v(`r${i}.E`))]]
-      : r.pick.map((x, i) => ['主体段 ' + (i + 1), [v(`r${i}.txt`), v(`r${i}.C`) && 'C ' + v(`r${i}.C`), v(`r${i}.A`) && 'A ' + v(`r${i}.A`), v(`r${i}.E`) && L.k + ' ' + v(`r${i}.E`), v(`r${i}.ex`) && '例子 ' + v(`r${i}.ex`)].concat(i === r.pick.length - 1 && v('ca') && v('cb') && !q.c ? ['让步 有人会说：' + v('ca'), '拉回 ' + v('cb')] : [])]);
-    const paras = [['开头', [a ? '说清现象，再说这篇会讲原因和' + (L.k === '办法' ? '办法' : '好坏') : '大家在争论：' + q.zh, v('stance')]], ...P, ['结尾', [a ? '总结原因，点出最重要的' + (L.k === '办法' ? '办法' : '判断') : '换个说法重复立场，不加新观点']]].map(([n, l]) => [n, l.filter(Boolean)]);
+    const P = a ? [['主体段 1：原因', r.pick.map((x, i) => [v(`r${i}.txt`), v(`r${i}.C`), v(`r${i}.A`), v(`r${i}.ex`)].filter(Boolean).join('。'))], ['主体段 2：' + (L.k === '办法' ? '办法' : '好还是坏'), (L.k === '办法' && r.pick.length ? ['过渡：如果不解决，会怎样'] : []).concat(r.pick.map((x, i) => v(`r${i}.E`)))]]
+      : r.pick.map((x, i) => ['主体段 ' + (i + 1), [v(`r${i}.txt`), v(`r${i}.C`) && 'C ' + v(`r${i}.C`), v(`r${i}.A`) && 'A ' + v(`r${i}.A`), v(`r${i}.E`) && L.k + ' ' + v(`r${i}.E`), v(`r${i}.ex`) && '例子 ' + v(`r${i}.ex`)].concat(i === r.pick.length - 1 && v('ca') && v('cb') && !q.c ? ['承认反方 ' + v('ca'), '转折 However, …', '反驳 ' + v('cb'), '收回立场 Thus, …'] : [])]);
+    const paras = [['开头', [a ? '第一句：现象是什么，主要由哪类原因造成' : '第一句：大家在争论什么。' + q.zh, a ? (L.k === '办法' ? '第二句：需要采取措施' : '第二句：总体来看是好还是坏') : v('stance') && '第二句：我的立场。' + v('stance')]], ...P, ['结尾', [a ? '总结原因，点出最重要的' + (L.k === '办法' ? '办法' : '判断') : '换个说法重复立场，不加新观点']]].map(([n, l]) => [n, l.filter(Boolean)]);
     const min = Math.max(1, Math.round(r.ms / 60000));
-    c.innerHTML = head(`${STEPS(q).length} 你的提纲`, `大约用了 ${min} 分钟。${min > 10 ? '先求讲通，熟了再求快。' : '考试时留 5 分钟左右列提纲。'}`) + (todo.length ? `<div class="g-box tip"><h4>还可以补</h4>${todo.map(x => '· ' + esc(x)).join('<br>')}</div>` : '<div class="g-box ok"><h4>每一步都写了</h4>可以照着它写作文了。</div>') +
+    c.innerHTML = head(`${STEPS(q).length} 你的提纲`, `大约用了 ${min} 分钟。${min > 10 ? '先求讲通，熟了再求快。' : '考试时留 5 分钟左右列提纲。'}<br>结构：${stru}`) + (todo.length ? `<div class="g-box tip"><h4>还可以补</h4>${todo.map(x => '· ' + esc(x)).join('<br>')}</div>` : '<div class="g-box ok"><h4>每一步都写了</h4>可以照着它写作文了。</div>') +
       paras.map(([n, l]) => `<div class="t-card"><b>${n}</b>${l.map(x => `<div class="t-line">${esc(x)}</div>`).join('') || '<div class="g-sm">还没写</div>'}</div>`).join('') +
       `<div class="row g-act"><button class="btn" data-copy>复制提纲</button><button class="btn secondary" data-en>给我关键英文</button></div><div data-o></div>` +
       refFold2('对照参考提纲', q.r.map((x, i) => `理由 ${i+1}（${esc(x[0])}）<br>${refLine(q, x)}`).join('<br><br>') + (q.x ? `<br><br>让步：${esc(q.x[0])}<br>拉回：${esc(q.x[1])}` : '') + '<br><span class="g-sm">和你的不同也没关系，看它每一句是怎么接上的。</span>');
@@ -3407,6 +3484,12 @@ const TH_STEP = {
     return '看完整提纲';
   }
 };
+/* 方法、论点的显示：| 分行，*…* 是英文 */
+const rich = t => esc(t).replace(/\*([^*]+)\*/g, '<b class="t-en">$1</b>').split('|').join('<br>');
+const pairRows = l => l.map(x => `<div class="t-line"><b>${esc(x[0])}</b><br>${rich(x[1])}</div>`).join('');
+const libRows = l => l.map(x => `<div class="t-line"><b>${esc(x[0])}</b><br>正：${rich(x[1])}<br>反：${rich(x[2])}</div>`).join('');
+/* 有对应的就给对应的，没有就给同主题的 */
+const nearLib = q => { const n = TH_NEAR[q.id], all = TH_LIB.flatMap(t => t[3]); return n ? all.filter(x => n.includes(x[0])) : TH_LIB.filter(t => t[1][0] === q.th[0]).flatMap(t => t[3]).slice(0, 5); };
 /* 去掉第 k 个理由，后面的往前移 */
 function drop(r, k){ [r.v, r.J, r.seen].forEach(o => { Object.keys(o).filter(z => z.startsWith(`r${k}.`)).forEach(z => delete o[z]); if(k === 0) Object.keys(o).filter(z => z.startsWith('r1.')).forEach(z => { o['r0.' + z.slice(3)] = o[z]; delete o[z]; }); }); }
 
@@ -3424,7 +3507,14 @@ const thPages = {
   plan:thPlan,
   sift:b => thDrill(b, 'sift', TH_SIFT, x => ({q:x.q, wide:1, top:`<div class="g-zh">${esc(x.q)}</div><div class="muted">三个理由都没错，但只有一个真的回答了题目。选出来。</div>`, opts:x.o.map(o => o[0]), ans:x.o.findIndex(o => o[1]), why:x.o.map(o => `<div class="t-line"><b>${o[1] ? '✓' : '✗'} ${esc(o[0])}</b><br>${esc(o[2])}</div>`).join(''), about:'从三个理由里选出真正回答题目的一个：' + x.q})),
   brk:b => thDrill(b, 'brk', TH_BREAK, x => ({q:x.i, top:`<div class="g-zh">${esc(x.i)}</div><div class="muted">下面三句在解释这个观点。哪一句断了？也可能都接得上。</div><div class="t-card">${['C','A','E'].map(k => `<div class="t-line"><span class="g-tag">${k}</span>${esc(x[k])}</div>`).join('')}</div>`, opts:['C 断了','A 断了','E 断了','没有断'], ans:['C','A','E','ok'].indexOf(x.b), why:esc(x.w), about:`找出推理链断在哪一步。观点：${x.i} C：${x.C} A：${x.A} E：${x.E}`})),
-  want:b => { b.innerHTML = `<div class="card">${head('大家想要什么结果？', '拿到题目，先找到主题，再看题目里的做法让哪个结果更近，哪个更远。更近就是好处，更远就是坏处。')}${Object.values(TH_THEMES).map(t => `<details class="g-grp"><summary>${t.n}</summary><div class="muted">${esc(t.core)}</div>${t.r.map(x => `<div class="t-line"><b>${esc(x[0])}</b><br><span class="t-ok">更近</span>${esc(x[1])}<br><span class="t-no">更远</span>${esc(x[2])}</div>`).join('')}<div class="g-lab">普遍事实和反例（对错类用）</div>${t.f.map(x => `<div class="t-line">${esc(x[0])}<br><span class="g-sm">反例：${esc(x[1])}</span></div>`).join('')}</details>`).join('')}</div>`; }
+  want:b => { const fold = (t, body) => `<details class="g-grp"><summary>${esc(t)}</summary>${body}</details>`; T.wt = T.wt || 'how';
+    const V = {
+      how:() => head('方法', '审题 → 想观点 → 定结构 → 写主体段 → 让步 → 开头结尾') + TH_METHOD.map(([t, l]) => fold(t, pairRows(l))).join(''),
+      res:() => head('大家想要什么结果？', '看题目里的做法让哪个结果更近，哪个更远。更近就是好处，更远就是坏处。') + fold('先记这 12 个', TH_TOP12.map(x => `<div class="t-line"><span class="g-tag">${x[0]}</span><b>${esc(x[1])}</b><br><b class="t-en">${esc(x[2])}</b><br><span class="g-sm">${esc(x[3])}</span></div>`).join('')) + Object.values(TH_THEMES).map(t => fold(t.n, `<div class="muted">${esc(t.core)}</div>${t.r.map(x => `<div class="t-line"><b>${esc(x[0])}</b> <span class="t-en">${esc(x[3])}</span><br><span class="t-ok">更近</span>${esc(x[1])}<br><span class="t-no">更远</span>${esc(x[2])}</div>`).join('')}<div class="g-lab">普遍事实和反例（对错类用）</div>${t.f.map(x => `<div class="t-line">${esc(x[0])}<br><span class="t-en">${esc(x[2])}</span><br><span class="g-sm">反例：${esc(x[1])}</span></div>`).join('')}`)).join(''),
+      lib:() => head('按话题查论点', '看到新题，先找最接近的一条。') + TH_LIB.map(t => fold(t[0], libRows(t[3]) + `<div class="g-lab">常考题目</div>${t[2].map(x => '· ' + esc(x)).join('<br>')}<div class="g-lab">好表达</div><b class="t-en">${esc(t[4])}</b>`)).join('')
+    };
+    b.innerHTML = `<div class="card"><div class="g-nav sub" style="margin-top:0;">${[['how','方法'],['res','想要的结果'],['lib','按话题查论点']].map(([k, n]) => `<button data-w="${k}" class="${T.wt === k ? 'on' : ''}">${n}</button>`).join('')}</div></div><div class="card">${V[T.wt]()}</div>`;
+    b.querySelectorAll('[data-w]').forEach(z => z.onclick = () => { T.wt = z.dataset.w; thSave(); thPages.want(b); }); }
 };
 let thOpen = false;
 function thGo(p, top){
