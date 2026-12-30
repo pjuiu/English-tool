@@ -2292,25 +2292,28 @@ function ruleExplain(q){
 }
 /* 在整句里标出改了哪里 */
 const paint = (text, hits, tag) => { let out = '', p = 0; hits.filter(h => h[1] > h[0]).sort((a,b) => a[0] - b[0]).forEach(([a,b]) => { if(a < p) return; out += esc(text.slice(p, a)) + `<${tag}>${esc(text.slice(a, b))}</${tag}>`; p = b; }); return out + esc(text.slice(p)); };
-const ASK_SYS = `你是耐心的英语老师，学习者是中国雅思考生。他刚写错一句英文，看了讲解还有疑问。
+const ASK_SYS = `你是耐心的英语老师，学习者是中国雅思考生。他刚写了一句英文，可能写错了，也可能写对了，现在想问你问题。
 - 直接回答他的问题，用中文大白话，120 字以内。
-- 换一个角度讲，不要重复已有的讲解。可以用一个生活里的比喻，或者一组对比例子。
+- 不要重复已有的讲解，也不要重复之前答过的话。他问“能不能换成某个说法”时，先明确说能或不能，再说意思、语气有什么差别。可以用一个生活里的比喻，或者一组对比例子。
 - 英文例句必须完全正确。如果他的说法其实也对，就明确告诉他。
 - 只输出 JSON：{"answer":"回答","eg":["英文例句（中文意思）"]}，eg 最多 2 条。`;
-function askBox(q, ans, fixes, corrected, qid = 'gQs'){
+/* 提问框：写对、写错都能用。log 会跟着这道题一起保存，回来还在 */
+function askBox(q, ans, fixes, corrected, {qid = 'gQs', good = false, log = []} = {}){
   if(!hasKey()) return null;
-  const d = h(`<label class="g-lab" for="${qid}">还是不明白？直接问</label><input type="text" id="${qid}" autocomplete="off" placeholder="比如：为什么不能用 make？"><div class="row g-act"><button class="btn small secondary" data-q>问一下</button><button class="btn small secondary" data-r>换个说法再讲一遍</button></div><div data-o></div>`);
+  const d = h(`<label class="g-lab" for="${qid}">${good ? '写对了，还想多问一点？' : '还是不明白？直接问'}</label><input type="text" id="${qid}" autocomplete="off" placeholder="${good ? '比如：换成另一个词可以吗？' : '比如：为什么不能这样写？'}"><div class="row g-act"><button class="btn small secondary" data-q>问一下</button><button class="btn small secondary" data-r>${good ? '还能怎么说？' : '换个说法再讲一遍'}</button></div><div data-o></div>`);
   const inp = d.querySelector('input'), o = d.querySelector('[data-o]');
-  const run = async (b, text) => {
-    const t = b.textContent; b.disabled = true; b.textContent = '想一下…';
+  const draw = x => o.insertAdjacentHTML('beforeend', `<div class="g-box ref"><div class="g-sm">问：${esc(x.q)}</div>${esc(x.a)}${(x.eg || []).map(z => `<br>· ${esc(z)}`).join('')}</div>`);
+  if(!good || qid === 'gQs') log.forEach(draw);
+  const run = async (b, text, name) => {
+    const t = b.textContent; b.disabled = true; b.textContent = '想一下…'; o.querySelectorAll('.tip').forEach(z => z.remove());
     try{
-      const g = await ask(ASK_SYS, `题目：${q.prompt}\n他写的：${ans}\n改正后：${corrected}\n要练的规则：${q.ruleName}（${q.tip}）\n已有讲解：${fixes.map(f => f.wrong + ' → ' + f.right + '：' + (f.why || '')).join('；') || (q.why ? q.why.why : q.tip)}\n他的问题：${text}`, 1200);
-      o.insertAdjacentHTML('beforeend', `<div class="g-box ref">${esc(g.answer || '')}${(Array.isArray(g.eg) ? g.eg : []).map(x => `<br>· ${esc(x)}`).join('')}</div>`); inp.value = '';
+      const g = await ask(ASK_SYS, `题目：${q.prompt}\n他写的：${ans}\n${good ? '这句已经判断为正确。\n参考句：' + corrected : '改正后：' + corrected}\n要练的规则：${q.ruleName}（${q.tip}）\n已有讲解：${fixes.map(f => f.wrong + ' → ' + f.right + '：' + (f.why || '')).join('；') || (q.why ? q.why.why : q.tip)}\n${log.length ? '之前的问答：\n' + log.slice(-4).map(x => `问：${x.q}\n答：${x.a}`).join('\n') + '\n' : ''}他的问题：${text}`, 1200);
+      const x = {q:name || text, a:String(g.answer || ''), eg:(Array.isArray(g.eg) ? g.eg : []).map(String)}; log.push(x); save(); draw(x); inp.value = '';
     }catch(e){ o.insertAdjacentHTML('beforeend', '<div class="g-box tip">没连上，再试一次。</div>'); }
     b.disabled = false; b.textContent = t;
   };
   d.querySelector('[data-q]').onclick = e => { const v = inp.value.trim(); v ? run(e.currentTarget, v) : inp.focus(); };
-  d.querySelector('[data-r]').onclick = e => run(e.currentTarget, '我没看懂上面的讲解，请换一种更简单的说法重新讲。');
+  d.querySelector('[data-r]').onclick = e => good ? run(e.currentTarget, '同一个意思，还可以怎么说？给两种不同的正确写法，并说清楚各自适合口语还是写作。', '还能怎么说？') : run(e.currentTarget, '我没看懂上面的讲解，请换一种更简单的说法重新讲。', '换个说法再讲一遍');
   inp.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.isComposing) d.querySelector('[data-q]').click(); });
   return d;
 }
@@ -2386,12 +2389,13 @@ function practice(box, q, onResult, onNext, nextText = '下一题', saved = null
     cur = g;
     const fixes = (g.errs ? g.errs : cleanFix(g.must_fix, ans)).map(f => Object.assign({}, f, {wrong:f.quote || f.wrong, right:f.fix || f.right || '（去掉）'})), must = fixes.filter(f => !f.opt), miss = g.miss || [], untested = g.used === false && !q.free, ok = must.length || miss.length ? g.target_ok !== false && g.used !== false : true, off = (untested && !q.say ? `<div class="g-box ref">这题本来想练「${esc(q.ruleName)}」，题目没有说明，所以你换一种说法也可以。下次这题会先写清楚。</div>` : '');
     if(g.used === false && q.say && !must.length && !miss.length){     /* 题目写明了要求却没用上：可以重写，也可以跳过 */
-      out.innerHTML = `<div class="g-box tip"><h4>句子没错，只是没按题目要求写</h4>${esc(q.say)}。可以改一改再提交，也可以直接做下一题。</div>`; nextRow(); return;
+      out.innerHTML = `<div class="g-box tip"><h4>句子没错，只是没按题目要求写</h4>${esc(q.say)}。可以改一改再提交，也可以直接做下一题。</div>`; nextRow(); const d = askBox(q, ans, [], q.refs[0], {good:true, log:g.qa || (g.qa = [])}); if(d) out.appendChild(d); return;
     }
+    const log = g.qa || (g.qa = []), addAsk = (mine, qid) => { const d = askBox(q, mine, [], g.corrected || q.refs[0], {qid, good:true, log}); if(d) out.appendChild(d); };
     finish(ok, must, ans, untested);
     const better = g.better && norm(g.better) !== norm(ans) ? `<div class="g-box ref"><b>也可以这样说（不是错误）</b><br>${esc(g.better)}</div>` : '';
     if(!must.length && !miss.length && ok && !fixes.length){
-      lock(); out.innerHTML = `<div class="g-box ok"><h4>${hint ? '写对了，这次看了提示，不算进度' : '写对了'}</h4></div>` + off + ruleBox() + better + refBox(); nextRow(); return;
+      lock(); out.innerHTML = `<div class="g-box ok"><h4>${hint ? '写对了，这次看了提示，不算进度' : '写对了'}</h4></div>` + off + ruleBox() + better + refBox(); nextRow(); addAsk(ans); return;
     }
     lock();
     const lost = must.filter(f => f.type === '漏了信息' || f.type === '意思写错').length, errN = must.length - lost;
@@ -2404,10 +2408,10 @@ function practice(box, q, onResult, onNext, nextText = '下一题', saved = null
       (!ok && !clear && !untested ? ruleExplain(q) : '') + off + better + refFold() + `<div id="gAsk"></div>` +
       `<label class="g-lab" for="gRe" style="margin-top:18px;">看懂了，不看上面，用自己的话再写一遍（不用和参考句一样）</label><div class="muted" style="margin:-2px 0 6px;">${esc(q.prompt.replace(/^把中文写成英文：/, ''))}</div><textarea id="gRe" style="min-height:76px;" autocorrect="off" spellcheck="false"></textarea><div id="gReOut"></div>
        <div class="row g-act"><button class="btn" id="gReGo">对一下</button><button class="btn secondary" id="gSkip">跳过</button></div>`;
-    const ab = askBox(q, ans, fixes, target); if(ab) $('#gAsk').appendChild(ab);
+    const ab = askBox(q, ans, fixes, target, {log, good:!must.length && !miss.length}); if(ab) $('#gAsk').appendChild(ab);
     $('#gSkip').onclick = onNext;
     const rb = $('#gReGo'), rt = $('#gRe'), ro = $('#gReOut');
-    const passed = html => { rb.parentNode.remove(); ro.innerHTML = html; nextRow(); };
+    const passed = html => { rb.parentNode.remove(); ro.innerHTML = html; nextRow(); addAsk(rt.value.trim(), 'gQs2'); };
     rb.onclick = async () => {
       const raw = rt.value.trim(); if(!raw){ rt.focus(); return; }
       if([target].concat(q.refs).some(r => norm(r) === norm(raw))){ passed('<div class="g-box ok"><h4>这次对了</h4></div>'); return; }
@@ -2699,7 +2703,7 @@ function viewer(res, run, acts){
     if(u.busy) o.innerHTML = '<div class="g-box ref">正在检查这一句，可以先看下一处。</div>';
     else if(u.fail) o.innerHTML = '<div class="g-box tip">没连上，再点一次「检查这句」。</div>';
     else if(!edited(u) || !u.st || u.st === 'wait') o.innerHTML = '';
-    else if(u.st === 'ok') o.innerHTML = '<div class="g-box ok"><h4>这句改对了</h4>' + (u.opt ? `还有 ${u.opt} 处建议没改，可改可不改。` : '') + '</div>';
+    else if(u.st === 'ok'){ o.innerHTML = '<div class="g-box ok"><h4>这句改对了</h4>' + (u.opt ? `还有 ${u.opt} 处建议没改，可改可不改。` : '') + '</div>'; const m = L.filter(x => unitOf(x) === u), d = askBox({prompt:'雅思作文或口语稿里的一句，原句是：' + orig(u), ruleName:L[k].type, tip:L[k].check || ''}, u.cur, [], m.map(sen).find(Boolean) || u.cur, {good:true, log:u.qa || (u.qa = [])}); if(d) o.appendChild(d); }
     else o.innerHTML = `<div class="g-box bad"><h4>这句还有 ${u.errs.length} 处</h4>${u.errs.map(e => `<details class="g-exp"><summary><s>${esc(e.quote)}</s>${e.hint ? `<br><span class="g-sm">${esc(e.hint)}</span>` : ''}</summary>${e.fix ? `<div class="g-big"><b>${esc(e.fix)}</b></div>` : ''}${explainInner(e)}</details>`).join('')}</div>`;
   }
   function show(i, tap){
@@ -2726,7 +2730,8 @@ function viewer(res, run, acts){
       if(!x.seen){ x.seen = true; save(); drawText(); }
       P('[data-ansbox]').innerHTML = `<div class="g-ans"><div class="g-big"><s>${esc(x.quote)}</s>${x.fix || !x.local ? ` → <b>${esc(x.fix || '（去掉）')}</b>` : ''}</div>${explainInner(x)}${s ? part('整句', `${esc(s)}${x.zh ? `<br><span class="muted">${esc(x.zh)}</span>` : ''}`) : ''}<div class="row"><button class="btn small secondary" data-huh>没看懂</button>${s && x.zh && wc(s) <= 32 ? '<button class="btn small secondary" data-add>加进错句库</button>' : ''}</div><div data-box></div></div>`;
       const hu = P('[data-huh]'), ad = P('[data-add]');
-      hu.onclick = () => { const d = askBox({prompt:'雅思作文或口语稿里的一句', ruleName:x.type, tip:x.check || ''}, x.quote, [{wrong:x.quote, right:x.fix, why:x.why}], s || x.fix); if(!d) return; hu.remove(); P('[data-box]').appendChild(d); d.querySelector('[data-r]').click(); d.scrollIntoView({block:'nearest'}); };
+      const askHere = auto => { const d = askBox({prompt:'雅思作文或口语稿里的一句', ruleName:x.type, tip:x.check || ''}, x.quote, [{wrong:x.quote, right:x.fix, why:x.why}], s || x.fix, {log:x.qa || (x.qa = [])}); if(!d) return; hu.remove(); P('[data-box]').appendChild(d); if(auto) d.querySelector('[data-r]').click(); return d; };
+      hu.onclick = () => { const d = askHere(true); if(d) d.scrollIntoView({block:'nearest'}); }; if(x.qa && x.qa.length) askHere(false);
       if(ad){ const done = () => { ad.textContent = '已加进错句库'; ad.disabled = true; }; if(S.custom.some(z => z.mine === x.quote)) done(); ad.onclick = () => { addCustom({t:x.type, name:x.fix, mine:x.quote, tip:[x.where, x.check].filter(Boolean).join(' 自查：') || x.why, v:[[x.zh, s]]}); done(); }; }
     };
     see.onclick = () => { answer(); const a = P('.g-ans'); if(a) a.scrollIntoView({block:'nearest', behavior:'smooth'}); };
