@@ -223,6 +223,7 @@
   #panel-gram .g-opt{display:inline-block;background:#e4e0ec;color:#5b4f78;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600;}
   #panel-gram .g-essay mark.opt{background:#ebe7f2;border-bottom-color:#8c7fb0;} #panel-gram .g-essay mark.opt.cur{background:#d3cbe4;box-shadow:0 0 0 2px #8c7fb0;} #panel-gram .g-essay mark.opt sup{color:#5b4f78;}
   #panel-gram .g-key .o{background:#c3b8da;}
+  #panel-gram .g-say{font-size:14px;color:#756e65;margin:-4px 0 4px;} #panel-gram .g-say.on{display:inline-block;background:#e4e9ee;color:#3f5568;font-weight:600;border-radius:6px;padding:6px 12px;}
 </style>
 </head>
 <body>
@@ -2313,7 +2314,7 @@ function practice(box, q, onResult, onNext, nextText = '下一题', saved = null
   const refBox = () => `<div class="g-box ref"><b>参考</b><br>${q.refs.map(esc).join('<br>')}</div>`;
   const ruleBox = () => `<div class="g-box tip"><h4>${esc(q.ruleName)}</h4>${esc(q.tip)}</div>`;
   const refFold = () => `<details class="g-exp ref"><summary>看参考答案</summary><div style="padding-bottom:6px;">${q.refs.map(esc).join('<br>')}</div></details>`;
-  const finish = (ok, fixes, ans) => { if(first){ first = false; onResult(ok && !hint, {hint, ok, fixes, ans, g:cur}); } };
+  const finish = (ok, fixes, ans, untested) => { if(first){ first = false; onResult(ok && !hint, {hint, ok, fixes, ans, untested, g:cur}); } };
   const nextRow = () => { const r = h(`<button class="btn">${nextText}</button>`); r.className = 'row'; r.firstChild.onclick = onNext; out.appendChild(r); return r; };
   let cur = null;
   const lock = () => { go.style.display = 'none'; hb.style.display = 'none'; };
@@ -2335,7 +2336,7 @@ function practice(box, q, onResult, onNext, nextText = '下一题', saved = null
     go.disabled = true; go.textContent = '批改中…';
     let g;
     try{
-      const about = `题目：${q.prompt}\n要练的规则：${q.ruleName}（${q.tip}）\n参考答案（不是唯一答案）：${q.refs.join(' / ')}\n`;
+      const about = `题目：${q.prompt}\n要练的规则：${q.ruleName}（${q.tip}）\n${q.say ? '题目写明的要求：' + q.say : '题目没有指定写法，换一种正确的说法同样算对'}\n参考答案（不是唯一答案）：${q.refs.join(' / ')}\n`;
       const [mark, fin] = await Promise.all([ask(GRADE_SYS, about + '学习者写的：' + ans, 600), finalize([{t:ans}], '', about + '（题目只用来理解他想说什么，不要照参考答案改写。）\n\n')]);
       g = {used:mark.used, target_ok:mark.target_ok, meaning:mark.meaning, corrected:fin[0] || ans, errs:[]};
       if(g.used !== false || norm(g.corrected) !== norm(ans)){ const l = await lockAll([{t:ans, f:g.corrected}]); go.textContent = '写讲解…'; g.corrected = l[0].f; g.errs = (await tell(l))[0].e; }
@@ -2345,11 +2346,11 @@ function practice(box, q, onResult, onNext, nextText = '下一题', saved = null
   };
   function show(g, ans){
     cur = g;
-    const fixes = (g.errs ? g.errs : cleanFix(g.must_fix, ans)).map(f => Object.assign({}, f, {wrong:f.quote || f.wrong, right:f.fix || f.right || '（去掉）'})), ok = g.target_ok !== false && g.used !== false, must = fixes.filter(f => !f.opt), off = g.meaning ? `<div class="g-box tip"><h4>意思和题目不太一样</h4>${esc(g.meaning)}</div>` : '';
-    if(g.used === false && !must.length){
-      out.innerHTML = `<div class="g-box tip"><h4>句子没错，但绕开了要练的结构</h4>${esc(q.ruleName)}。用它再写一遍。</div>`; ta.focus(); return;
+    const fixes = (g.errs ? g.errs : cleanFix(g.must_fix, ans)).map(f => Object.assign({}, f, {wrong:f.quote || f.wrong, right:f.fix || f.right || '（去掉）'})), must = fixes.filter(f => !f.opt), untested = g.used === false && !q.free, ok = must.length ? g.target_ok !== false && g.used !== false : true, off = (untested && !q.say ? `<div class="g-box ref">这题本来想练「${esc(q.ruleName)}」，题目没有说明，所以你换一种说法也可以。下次这题会先写清楚。</div>` : '') + (g.meaning ? `<div class="g-box tip"><h4>意思和题目不太一样</h4>${esc(g.meaning)}</div>` : '');
+    if(g.used === false && q.say && !must.length){     /* 题目写明了要求却没用上：可以重写，也可以跳过 */
+      out.innerHTML = `<div class="g-box tip"><h4>句子没错，只是没按题目要求写</h4>${esc(q.say)}。可以改一改再提交，也可以直接做下一题。</div>`; nextRow(); return;
     }
-    finish(ok, must, ans);
+    finish(ok, must, ans, untested);
     const better = g.better && norm(g.better) !== norm(ans) ? `<div class="g-box ref"><b>也可以这样说（不是错误）</b><br>${esc(g.better)}</div>` : '';
     if(!must.length && ok && !fixes.length){
       lock(); out.innerHTML = `<div class="g-box ok"><h4>${hint ? '写对了，这次看了提示，不算进度' : '写对了'}</h4></div>` + off + ruleBox() + better + refBox(); nextRow(); return;
@@ -2357,10 +2358,10 @@ function practice(box, q, onResult, onNext, nextText = '下一题', saved = null
     lock();
     const target = fixes.length ? (g.corrected || q.refs[0]) : q.refs[0], dd = fixes.length && g.corrected ? diffWords(ans, target) : [];
     const clear = fixes.some(f => String(f.why || '').length > 15);
-    out.innerHTML = `<div class="g-box ${ok && !must.length ? 'ok' : 'bad'}"><h4>${ok ? (must.length ? '要练的写对了，其他地方要改' : '写对了，还可以更自然') : '这个点还要再练'}${must.length ? `，共 ${must.length} 处错误` : ''}${fixes.length > must.length ? `，${fixes.length - must.length} 处建议` : ''}</h4>
+    out.innerHTML = `<div class="g-box ${ok && !must.length ? 'ok' : 'bad'}"><h4>${untested && must.length ? '有地方要改' : ok ? (must.length ? '要练的写对了，其他地方要改' : '写对了，还可以更自然') : '这个点还要再练'}${must.length ? `，共 ${must.length} 处错误` : ''}${fixes.length > must.length ? `，${fixes.length - must.length} 处建议` : ''}</h4>
         <div class="g-cmp"><span>你写的</span><div>${dd.length ? paint(ans, dd.map(d => [d.a, d.b]), 's') : esc(ans)}</div><span>改正后</span><div>${dd.length ? paint(target, dd.filter(d => d.c >= 0).map(d => [d.c, d.d]), 'b') : esc(target)}</div></div></div>` +
       (fixes.length ? `<div class="g-box why">${fixes.map((f, i) => explainHtml(Object.assign({no:fixes.length > 1 ? i + 1 : 0}, f), i)).join('')}</div>` : '') +
-      (!ok && !clear ? ruleExplain(q) : '') + off + better + refFold() + `<div id="gAsk"></div>` +
+      (!ok && !clear && !untested ? ruleExplain(q) : '') + off + better + refFold() + `<div id="gAsk"></div>` +
       `<label class="g-lab" for="gRe" style="margin-top:18px;">看懂了，不看上面，把正确的句子完整写一遍</label><textarea id="gRe" style="min-height:76px;" autocorrect="off" spellcheck="false"></textarea><div id="gReOut"></div>
        <div class="row g-act"><button class="btn" id="gReGo">对一下</button><button class="btn secondary" id="gSkip">跳过</button></div>`;
     const ab = askBox(q, ans, fixes, target); if(ab) $('#gAsk').appendChild(ab);
@@ -2407,19 +2408,24 @@ function weekDots(){
 }
 function record(id, ok, info){
   const p = Object.assign({}, prog(id)); p.n++;
+  if(info.untested){ p.tell = true; p.due = addDays(dkey(), 1); p.last = dkey(); S.it[id] = p; return; }   /* 没练到这个点：不加也不减，下次先说明要求 */
   if(ok) p.step = Math.min(p.step + 1, 4);
   else if(!(info.hint && info.ok)) p.step = Math.min(Math.max(p.step - 1, 0), 2);
   p.due = addDays(dkey(), ok ? GAP[p.step] : 1);
   p.last = dkey(); if(!ok && !(info.hint && info.ok)) p.bad = (p.bad || 0) + 1;
   S.it[id] = p;
 }
+/* 需要用到指定结构的题，题目里先说清楚；其余的不指定写法，写对就算对 */
+const SAY = {R01:'请用 appreciate 或 grateful 来写', R02:'请用 understand 来写', R03:'请用 easy 来写', R04:'请用 avoid 来写', R05:'请从 after / before / without 里选一个来写', R08:'请用 one of 来写', R10:'请用一般现在时，不用 can / may'};
+const sayOf = r => SAY[r.id] || (r.id[0] !== 'M' && prog(r.id).tell && r.k !== 'zh' ? '这题要练：' + r.name : '');
+const freeOf = r => !sayOf(r) && (r.k === 'zh' || ['一句一个谓语','单复数和冠词','主谓一致和时态'].includes(r.t));
 const itemTop = (r, v) => {
   const fixMode = !v[0];
-  return `<span class="g-tag">${r.k === 'zh' ? '中式思维' : esc(r.t)}</span>` + (fixMode ? `<div class="g-zh">改正这句：<br>${esc(r.mine)}</div>` : `<div class="g-zh">${esc(v[0])}</div>`);
+  return `<span class="g-tag">${r.k === 'zh' ? '中式思维' : esc(r.t)}</span>` + (fixMode ? `<div class="g-zh">改正这句：<br>${esc(r.mine)}</div>` : `<div class="g-zh">${esc(v[0])}</div><div class="g-say${sayOf(r) ? ' on' : ''}">${esc(sayOf(r) || '没有指定写法，意思对、没有错误就行')}</div>`);
 };
 function qOf(r){
   const vs = variants(r), v = vs[prog(r.id).n % vs.length], zh = r.k === 'zh' && v.length > 2;
-  return {top:itemTop(r, v), ruleName:r.name, tip:r.tip, why:GRAM_WHY[r.id], plain: zh ? v[1] : '', refs: zh ? v.slice(2) : v.slice(1), prompt: v[0] ? '把中文写成英文：' + v[0] : '改正这句英文：' + r.mine, ph: v[0] ? '写成英文' : '写出改正后的句子'};
+  return {top:itemTop(r, v), say:v[0] ? sayOf(r) : '', free:!v[0] || freeOf(r), ruleName:r.name, tip:r.tip, why:GRAM_WHY[r.id], plain: zh ? v[1] : '', refs: zh ? v.slice(2) : v.slice(1), prompt: v[0] ? '把中文写成英文：' + v[0] : '改正这句英文：' + r.mine, ph: v[0] ? '写成英文' : '写出改正后的句子'};
 }
 function viewToday(body){
   const $ = within(body);
@@ -2716,13 +2722,13 @@ function specUp(box, next){
   const $ = within(box);
   const x = GRAM_UP[nextIdx('up', GRAM_UP.length)];
   practice(box, {top:count('up', GRAM_UP.length) + `<div class="g-sent" style="margin-top:8px;">${esc(x.a)}<br>${esc(x.b)}</div><div class="g-box tip" style="margin-top:10px;">用 <b>${esc(x.need)}</b> 合成一句</div>`,
-    ruleName:'用 ' + x.need + ' 合成一句', tip:x.tip, refs:x.ref, prompt:`把两句合成一句，必须用 ${x.need}：${x.a} ${x.b}`, ph:'写出合并后的句子'}, () => {}, next);
+    say:'请用 ' + x.need + ' 合成一句', ruleName:'用 ' + x.need + ' 合成一句', tip:x.tip, refs:x.ref, prompt:`把两句合成一句，必须用 ${x.need}：${x.a} ${x.b}`, ph:'写出合并后的句子'}, () => {}, next);
 }
 function specT1(box, next){
   const $ = within(box);
   const x = GRAM_T1[nextIdx('t1', GRAM_T1.length)];
   practice(box, {top:count('t1', GRAM_T1.length) + `<div class="g-zh">${esc(x.zh)}</div><div class="g-scroll"><table class="g-data">${x.d.map(r => '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('')}</table></div>`,
-    ruleName:x.rule, tip:x.tip, refs:x.ref, prompt:`${x.zh} 数据：${x.d.map(r => r.join('，')).join('；')}`, ph:'用英文写一句'}, () => {}, next);
+    free:true, ruleName:x.rule, tip:x.tip, refs:x.ref, prompt:`${x.zh} 数据：${x.d.map(r => r.join('，')).join('；')}`, ph:'用英文写一句'}, () => {}, next);
 }
 function specLis(box, next){
   const $ = within(box);
