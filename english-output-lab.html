@@ -2213,6 +2213,21 @@ async function lockFull(ans, draft, about, refs){
   const miss = (Array.isArray(g.parts) ? g.parts : []).filter(p => p && p.zh && /漏|错/.test(p.state || '')).map(p => ({zh:String(p.zh), en:String(p.en || ''), wrong:/错/.test(p.state)})).filter(p => !p.en || !findIn(ans, p.en));
   return {final, miss};
 }
+const RE_SYS = `你是公正的英语老师。学习者看完讲解，把句子重新写了一遍。请判断他这一句本身对不对，不是看它像不像参考句。
+- 同一个意思可以有很多种写法。换词、换语序、换句型、主动改被动、拆成两句，只要语法正确、题目的意思说全了，就算对。
+- 不能因为"不够自然""可以更好""和参考句不同"就算错。大小写、句末标点、英式美式拼写都不算错。
+- problems 只放真正的语法错误、用错的词、明显不通的搭配；题目写明了必须用某个词而他没用，也放进来。
+- missing 只放题目里有、他完全没表达出来的信息。用别的说法表达了就不算漏；参考句里也省略了的，不算漏。
+- quote 逐字照抄他写的 1 到 6 个词；why 用大白话讲清楚原因，30 到 60 字。
+只输出 JSON：{"problems":[{"quote":"","fix":"","why":""}],"missing":[{"zh":"题目里的原词","en":"可以怎么说"}]}，没有问题就都写空数组。`;
+async function recheck(mine, target, q){
+  const g = await ask(RE_SYS, `题目：${q.prompt}\n${q.say ? '题目写明的要求：' + q.say : '题目没有指定写法'}\n参考句（只是其中几种写法）：${[target].concat(q.refs).join(' / ')}\n他重写的：${mine}`, 1500);
+  const known = [target].concat(q.refs), inRef = t => known.some(k => findIn(k, t));
+  /* 参考句里就这样写的，不能反过来说它错 */
+  const problems = (Array.isArray(g.problems) ? g.problems : []).filter(p => p && p.quote && norm(p.quote) !== norm(p.fix) && !(inRef(p.quote) && !(p.fix && inRef(p.fix))));
+  const missing = (Array.isArray(g.missing) ? g.missing : []).filter(m => m && m.zh && !(m.en && findIn(mine, m.en)));
+  return {problems, missing};
+}
 async function lockAll(list){                       /* 整篇一起再看一遍，之后不再改 */
   try{
     const g = await ask(LOCK_SYS(), list.map((x, i) => `[${i+1}]\n原文：${x.t}\n改后：${x.f}`).join('\n'), 6000);
@@ -2387,15 +2402,26 @@ function practice(box, q, onResult, onNext, nextText = '下一题', saved = null
         <div class="g-cmp"><span>你写的</span><div>${dd.length ? paint(ans, dd.map(d => [d.a, d.b]), 's') : esc(ans)}</div><span>改正后</span><div>${dd.length ? paint(target, dd.filter(d => d.c >= 0).map(d => [d.c, d.d]), 'b') : esc(target)}</div></div></div>` + missBox +
       (fixes.length ? `<div class="g-box why">${fixes.map((f, i) => explainHtml(Object.assign({no:fixes.length > 1 ? i + 1 : 0}, f), i)).join('')}</div>` : '') +
       (!ok && !clear && !untested ? ruleExplain(q) : '') + off + better + refFold() + `<div id="gAsk"></div>` +
-      `<label class="g-lab" for="gRe" style="margin-top:18px;">看懂了，不看上面，把完整的句子写一遍</label><div class="muted" style="margin:-2px 0 6px;">${esc(q.prompt.replace(/^把中文写成英文：/, ''))}</div><textarea id="gRe" style="min-height:76px;" autocorrect="off" spellcheck="false"></textarea><div id="gReOut"></div>
+      `<label class="g-lab" for="gRe" style="margin-top:18px;">看懂了，不看上面，用自己的话再写一遍（不用和参考句一样）</label><div class="muted" style="margin:-2px 0 6px;">${esc(q.prompt.replace(/^把中文写成英文：/, ''))}</div><textarea id="gRe" style="min-height:76px;" autocorrect="off" spellcheck="false"></textarea><div id="gReOut"></div>
        <div class="row g-act"><button class="btn" id="gReGo">对一下</button><button class="btn secondary" id="gSkip">跳过</button></div>`;
     const ab = askBox(q, ans, fixes, target); if(ab) $('#gAsk').appendChild(ab);
     $('#gSkip').onclick = onNext;
-    $('#gReGo').onclick = () => {
-      const re = norm($('#gRe').value); if(!re) return;
-      if([target].concat(q.refs).some(r => norm(r) === re)){ $('#gReGo').parentNode.remove(); $('#gReOut').innerHTML = '<div class="g-box ok"><h4>这次对了</h4></div>'; nextRow(); }
-      else { const raw = $('#gRe').value.trim(), z = diffWords(raw, target); $('#gReOut').innerHTML = `<div class="g-box tip"><h4>还差 ${z.length} 处</h4><div class="g-cmp"><span>你写的</span><div>${paint(raw, z.map(d => [d.a, d.b]), 's')}</div><span>完整的</span><div>${paint(target, z.filter(d => d.c >= 0).map(d => [d.c, d.d]), 'b')}</div></div></div>`; }
+    const rb = $('#gReGo'), rt = $('#gRe'), ro = $('#gReOut');
+    const passed = html => { rb.parentNode.remove(); ro.innerHTML = html; nextRow(); };
+    rb.onclick = async () => {
+      const raw = rt.value.trim(); if(!raw){ rt.focus(); return; }
+      if([target].concat(q.refs).some(r => norm(r) === norm(raw))){ passed('<div class="g-box ok"><h4>这次对了</h4></div>'); return; }
+      const compare = msg => { const z = diffWords(raw, target); ro.innerHTML = `<div class="g-box ref"><b>${msg}</b><div class="g-cmp" style="margin-top:6px;"><span>你写的</span><div>${paint(raw, z.map(d => [d.a, d.b]), 's')}</div><span>参考</span><div>${paint(target, z.filter(d => d.c >= 0).map(d => [d.c, d.d]), 'b')}</div></div><div class="muted">写法不同不一定错。意思说全了、语法也对，就可以点「跳过」继续。</div></div>`; };
+      if(!hasKey()){ compare('还没填 API Key，先自己对照'); return; }
+      rb.disabled = true; rb.textContent = '核对中…';
+      try{
+        const c = await recheck(raw, target, q);
+        if(!c.problems.length && !c.missing.length){ passed(`<div class="g-box ok"><h4>这样写也对</h4>和参考句写法不同，但意思完整，语法也没问题。</div><div class="g-box ref"><b>参考句</b><br>${esc(target)}</div>`); return; }
+        ro.innerHTML = `<div class="g-box bad"><h4>还有 ${c.problems.length + c.missing.length} 处要改</h4>${c.missing.map(m => `<div class="g-fix">“${esc(m.zh)}”还没写出来${m.en ? `，可以说 <b>${esc(m.en)}</b>` : ''}</div>`).join('')}${c.problems.map(p => `<div class="g-fix"><s>${esc(p.quote)}</s>${p.fix ? ` → <b>${esc(p.fix)}</b>` : ''}<br>${esc(p.why || '')}</div>`).join('')}</div><p class="muted" style="margin:8px 0 0;">在上面改一改，再对一次。不用写得和参考句一样。</p>`;
+      }catch(e){ compare('没连上，先自己对照'); }
+      rb.disabled = false; rb.textContent = '再对一次';
     };
+    rt.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); if(rb.isConnected && !rb.disabled) rb.click(); } });
   }
   if(saved){ ta.value = saved.ans; show(saved.g, saved.ans); }
 }
