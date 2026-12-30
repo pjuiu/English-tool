@@ -237,9 +237,9 @@
 
 <div id="tabsSpacer" style="display:none;"></div>
 <div class="tabs" id="tabsBar">
-  <button class="tab-btn active" data-tab="pic">🖼️ 即兴开口</button>
+  <button class="tab-btn active" data-tab="gram">🧩 语法攻克</button>
+  <button class="tab-btn" data-tab="pic">🖼️ 即兴开口</button>
   <button class="tab-btn" data-tab="c2e">🔁 直觉翻译</button>
-  <button class="tab-btn" data-tab="gram">🧩 语法攻克</button>
   <button class="tab-btn" data-tab="topic">📝 主题输出</button>
   <button class="tab-btn" data-tab="fav">⭐ 收藏夹</button>
   <button class="tab-btn" data-tab="hist">🕘 练习历史</button>
@@ -317,7 +317,7 @@
 </div>
 
 <!-- ================= 模块一：看图开口 ================= -->
-<div class="panel active" id="panel-pic">
+<div class="panel" id="panel-pic">
   <div class="card">
     <div style="margin-bottom:4px;">
       <span class="pill t-exam active" data-piclvl="facts">Lv1 描述事实</span>
@@ -387,7 +387,7 @@
   </div>
 </div>
 <!-- ================= 语法攻克 ================= -->
-<div class="panel" id="panel-gram">
+<div class="panel active" id="panel-gram">
   <div class="card"><div class="g-nav">
     <button data-v="today">今日练习</button><button data-v="check">交卷前安检</button><button data-v="spec">专项</button><button data-v="lib">错句库</button>
   </div></div>
@@ -2501,10 +2501,16 @@ function viewToday(body){
   }
   const r = rule(T.ids[T.i]);
   const step = () => { T.i++; T.cur = null; save(); viewToday(body); root.scrollIntoView({block:'start'}); };
+  if(!r && T.ids[T.i][0] === 'L' && !listItems().length){     /* 清单没加载出来：别把题跳过，让她重试 */
+    box.innerHTML = '<div class="g-h">这道题还没加载出来</div><p class="muted">可能是网络慢，再试一次。</p><div class="row"><button class="btn" data-re>重新加载</button></div>';
+    box.querySelector('[data-re]').onclick = e => { e.target.disabled = true; e.target.textContent = '加载中…'; tryList(() => viewToday(body)); }; return;
+  }
   if(!r){ T.i++; T.cur = null; save(); viewToday(body); return; }
   const kept = T.cur && T.cur.i === T.i ? T.cur : null;   /* 批改过还没点下一题：恢复当时的题目和讲解 */
   const q = kept ? kept.q : qOf(r);
   practice(box, q, (ok, info) => { if(info.g) T.cur = {i:T.i, ans:info.ans, hint:info.hint, g:info.g, q}; record(r.id, ok, info); if(ok) T.ok++; S.days[dkey()] = (S.days[dkey()] || 0) + 1; save(); topUp(r); }, step, T.i + 1 >= total ? '完成' : '下一题', kept);
+  const an = $('#gAns');       /* 还没提交的内容也留着 */
+  if(!kept){ if(T.typed && T.typed.i === T.i) an.value = T.typed.v; an.addEventListener('input', () => { T.typed = {i:T.i, v:an.value}; clearTimeout(an._t); an._t = setTimeout(save, 400); }); an.addEventListener('blur', save); }
 }
 
 /* ---------- 交卷前安检 ---------- */
@@ -2902,16 +2908,22 @@ function go(v){
 }
 root.querySelectorAll('[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
 let opened = false;
-(function loadList(){ const d = new Date(), el = document.createElement('script'); el.src = 'grammar-list.js?t=' + dkey() + '-' + d.getHours(); el.onload = () => { if(at === 'lib') viewLib(pages.lib); }; document.head.appendChild(el); })();
+/* 等语法清单加载好再出题，最多等 4 秒 */
+let listDone = false, openGram = () => {};
+const tryList = then => { const d = new Date(), el = document.createElement('script'); let end = false; const fin = () => { if(end) return; end = true; then(); }; el.src = 'grammar-list.js?t=' + dkey() + '-' + d.getHours(); el.onload = () => { fin(); if(at === 'lib') viewLib(pages.lib); }; el.onerror = fin; setTimeout(fin, 4000); document.head.appendChild(el); };
+tryList(() => { listDone = true; if(root.classList.contains('active')) openGram(); });
 /* 切到顶部其他栏目再回来，也回到原来的位置 */
 let leftAt = 0;
 document.querySelector('#tabsBar').addEventListener('click', e => { if(e.target.closest('.tab-btn') && root.classList.contains('active')) leftAt = window.scrollY; }, true);
-document.querySelector('.tab-btn[data-tab="gram"]').addEventListener('click', () => {
+openGram = () => {
+  if(!listDone) return;
   const fresh = load();
   if(!opened || (fresh.ts || 0) > (S.ts || 0)){ S = fresh; opened = true; Object.keys(pages).forEach(k => delete pages[k]); const v = VIEWS[S.view] && S.today && S.today.d === dkey() ? S.view : 'today'; at = ''; go(v); }
   else { navBtn(at).classList.remove('dot'); window.scrollTo(0, leftAt); }
-});
-if(location.hash === '#gram') document.querySelector('.tab-btn[data-tab="gram"]').click();
+};
+document.querySelector('.tab-btn[data-tab="gram"]').addEventListener('click', () => openGram());
+holder.innerHTML = '<div class="card loading-box"><div class="spinner"></div>正在打开</div>';   /* 打开或刷新都先到语法攻克 */
+window.addEventListener('pagehide', () => { if(opened) document.activeElement && document.activeElement.blur && document.activeElement.blur(); });
 })();
 </script>
 </body>
