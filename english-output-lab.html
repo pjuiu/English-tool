@@ -3888,16 +3888,35 @@ const STEP_SYS = `你是雅思写作老师。学生在补自己推理里缺的�
 只输出 JSON：{"ok":true,"say":"","ask":"","one":"","next":{"say":"","ask":""}}`;
 /* 每一步都换回他自己写的原话：把原文按标点切开，找和 AI 给的最像的那几小句 */
 const BI = s => { const a = bare(s).replace(/[，。；！？、,.;!?：:“”"'（）()\s]/g, ''), m = []; for(let i = 0; i < a.length - 1; i++) m.push(a.slice(i, i + 2)); return m.length ? m : [a]; };
-const clauses = mine => mine.split('\n').filter(l => !/^\s*(立场|反方会说)\s*[：:]/.test(l)).flatMap((l, n) => { const z = l.replace(/^\s*(观点\s*\d?|为什么|例子|原因\s*\d?|具体说|办法|好坏|因为|这样一来|所以|还想到)\s*[：:]/, ''); return (z.match(/[^，。；！？,;!?]+[，。；！？,;!?]?/g) || []).map(x => ({t:x.trim(), n, u:false})).filter(x => bare(x.t).replace(/[，。；！？,;!?]/g, '').length > 1); });
-function hers(v, cl){
-  const b = BI(str(v)); if(!str(v) || !cl.length) return ''; const S1 = new Set(b); let best = null;
-  for(let i = 0; i < cl.length; i++) for(let k = i; k < Math.min(cl.length, i + 6) && cl[k].n === cl[i].n; k++){ const w = BI(cl.slice(i, k + 1).map(x => x.t).join('')), hit = w.filter(x => S1.has(x)).length, s = 2 * hit / (w.length + b.length) - (cl.slice(i, k + 1).some(x => x.u) ? .15 : 0); if(!best || s > best.s) best = {s, i, k}; }
-  if(!best || best.s < .4) return ''; const l = cl.slice(best.i, best.k + 1); l.forEach(x => x.u = true); return l.map(x => x.t).join('').replace(/[，,；;]$/, '');
+const LAB = /^\s*(?:（[^）]{1,6}）)?(?:立场|反方会说|观点\s*\d?|为什么|例子|原因\s*\d?|具体说|办法|好坏|因为|这样一来|所以|还想到)\s*[：:]/, PUNC = /[，。；！？、,;!?：:“”"'‘’（）()\s.]/;
+/* 原文的地图：每个字在哪、属于哪一小句、有没有被放进某一步 */
+function herMap(mine){
+  const cl = [], cov = new Array(mine.length).fill(false); let at = 0;
+  mine.split('\n').forEach((l, n) => { const m = LAB.exec(l), st = /^\s*(立场|反方会说)\s*[：:]/.test(l), b0 = at + (m ? m[0].length : 0), re = /(?:[^，。；！？,;!?.]|\.(?=\S))+[，。；！？,;!?.]?/g, s = l.slice(m ? m[0].length : 0); let z; while((z = re.exec(s))){ if(z[0].replace(new RegExp(PUNC.source, 'g'), '').length > 1) cl.push({a:b0 + z.index, b:b0 + z.index + z[0].length, n, st}); } at += l.length + 1; });
+  const ix = []; [...Array(mine.length).keys()].forEach(k => { if(!PUNC.test(mine[k])) ix.push(k); });
+  return {mine, cl, cov, ix, flat:ix.map(k => mine[k]).join('').toLowerCase()};
 }
+const covOf = (M, a, b) => { let n = 0, c = 0; for(let k = a; k < b; k++) if(!PUNC.test(M.mine[k])){ n++; if(M.cov[k]) c++; } return n ? c / n : 1; };
+const cutTxt = (M, a, b) => { for(let k = a; k < b; k++) M.cov[k] = true; return M.mine.slice(a, b).replace(/\s*\n\s*/g, '，').trim().replace(/[，,；;。.]$/, ''); };
+/* 一字不差就直接用；AI 改短了的，换回最像的那几小句 */
+function hersExact(v, M){ const f = [...str(v)].filter(c => !PUNC.test(c)).join('').toLowerCase(); if(f.length < 2) return ''; for(let at = M.flat.indexOf(f); at > -1; at = M.flat.indexOf(f, at + 1)){ const a = M.ix[at], b = M.ix[at + f.length - 1] + 1; if(covOf(M, a, b) < .5 && !(M.mine.slice(a, b).match(/\n/g) || []).length) return cutTxt(M, a, b); } return ''; }
+function hersNear(v, M){
+  const b = BI(str(v)), S1 = new Set(b), cl = M.cl; if(!str(v)) return ''; let best = null;
+  for(let i = 0; i < cl.length; i++) for(let k = i; k < Math.min(cl.length, i + 6) && cl[k].n === cl[i].n; k++){ if(covOf(M, cl[i].a, cl[k].b) > .5) continue; const w = BI(M.mine.slice(cl[i].a, cl[k].b)), s = 2 * w.filter(x => S1.has(x)).length / (w.length + b.length); if(!best || s > best.s) best = {s, a:cl[i].a, b:cl[k].b}; }
+  return best && best.s >= .4 ? cutTxt(M, best.a, best.b) : '';
+}
+const noLead = (k, v) => v.replace({because:/^因为(?=.{3})/, then:/^这样一来[，,]?(?=.{3})/, so:/^所以[，,]?(?=.{3})/, eg:/^(?:比如|例如)[，,]?(?=.{3})/}[k] || /^$/, '');
 async function thDiag(q, w){
-  const cand = nearQ(q), mine = w.mine.trim(), g = await ask(DIAG_SYS, `${about(q)}\n他的提纲：\n${mine}${(w.okS || []).length ? `\n\n这些句子已经通过，不要再挑：\n${w.okS.join('\n')}` : ''}\n\n候选题：\n${cand.map(x => x.id + '｜' + x.zh).join('\n')}`, 3000);
-  const cl = clauses(mine), prev = w.dg, map = [], ideas = []; (Array.isArray(g.ideas) ? g.ideas : []).slice(0, 3).forEach((x, i) => { const o = {idea:hers(x && x.idea, cl)}; SLK.forEach(k => { const v = hers(x && x[k], cl); o[k] = v.replace({because:/^因为(?=.{3})/, then:/^这样一来[，,]?(?=.{3})/, so:/^所以[，,]?(?=.{3})/, eg:/^(?:比如|例如)[，,]?(?=.{3})/}[k], ''); }); if(o.idea || SLK.some(k => o[k])){ map[i + 1] = ideas.length; ideas.push(o); } });
-  if(!ideas.length) throw new Error('AI 返回的内容读不出来'); const used = new Set();
+  const cand = nearQ(q), mine = w.mine.trim(), prev = w.dg, map = [], ideas = []; let g, M, raw, got, note = '';
+  for(let n = 0; n < 2; n++){
+    g = await ask(DIAG_SYS, `${about(q)}\n他的提纲：\n${mine}${(w.okS || []).length ? `\n\n这些句子已经通过，不要再挑：\n${w.okS.join('\n')}` : ''}${note}\n\n候选题：\n${cand.map(x => x.id + '｜' + x.zh).join('\n')}`, 3000);
+    M = herMap(mine); raw = (Array.isArray(g.ideas) ? g.ideas : []).slice(0, 3); got = {}; const all = raw.flatMap((x, i) => ['idea'].concat(SLK).map(k => [i + k, x && x[k]])).filter(z => str(z[1]));
+    all.forEach(([k, v]) => { got[k] = hersExact(v, M); }); all.forEach(([k, v]) => { if(!got[k]) got[k] = hersNear(v, M); });
+    if(all.length && all.filter(z => got[z[0]]).length >= all.length / 2) break; note = '\n\n上次你把他的话换了说法。这次 ideas 里每一格都从上面的提纲里逐字复制，不要改写。';
+  }
+  raw.forEach((x, i) => { const o = {idea:got[i + 'idea'] || ''}; SLK.forEach(k => { o[k] = noLead(k, got[i + k] || ''); }); if(o.idea || SLK.some(k => o[k])){ map[i + 1] = ideas.length; ideas.push(o); } });
+  if(!ideas.length){ const c = M.cl[0]; if(!c) throw new Error('AI 返回的内容读不出来'); ideas.push({idea:cutTxt(M, c.a, c.b), because:'', then:'', so:'', eg:''}); map[1] = 0; }   /* 两次都没照抄：先用原文第一句 */
+  const used = new Set();
   let gaps = (Array.isArray(g.gaps) ? g.gaps : []).filter(x => x && map[x.i] !== undefined && SLOT[x.slot] && GAP_T[x.type] && str(x.say) && str(x.ask)).map(x => ({i:map[x.i], slot:x.slot, type:+x.type, say:str(x.say), ask:str(x.ask, 120), v:'', tries:[]})).filter(x => { const k = x.i + x.slot; if(used.has(k)) return false; used.add(k); return true; });
   /* 上次看过没问题、这次也没改的句子，不再挑 */
   const seen = new Set((w.okS || []).concat(prev ? prev.ideas.flatMap((x, i) => ['idea'].concat(SLK).filter(k => x[k] && !prev.gaps.some(z => z.i === i && z.slot === k)).map(k => x[k])) : []).map(bare));
@@ -3906,14 +3925,16 @@ async function thDiag(q, w){
   ideas.forEach((x, i) => { if(!x.idea || !['because','then','so'].every(k => !x[k])) return; [['because', 1, '后面没有说为什么。', '现在是什么情况，才会让你这样想？'], ['then', 2, '还没说接下来会怎样。', '然后呢？接下来会发生什么？'], ['so', 3, '还没回到题目。', '这和题目问的有什么关系？']].forEach(([k, ty, a, b]) => { if(!gaps.some(z => z.i === i && z.slot === k)) gaps.push({i, slot:k, type:ty, say:a, ask:b, v:'', tries:[]}); }); });
   gaps = gaps.slice(0, 9).sort((a, b) => a.i - b.i || ['idea'].concat(SLK).indexOf(a.slot) - ['idea'].concat(SLK).indexOf(b.slot));
   /* 没放进任何一步的话，单独留着，不能丢 */
-  const left = cl.filter(x => !x.u).map(x => x.t.replace(/[，,；;]$/, ''));
+  const left = M.cl.filter(x => !x.st && covOf(M, x.a, x.b) < .5).map(x => mine.slice(x.a, x.b).trim().replace(/[，,；;]$/, ''));
+  /* 理由都写在“立场”后面时，立场只留第一小句 */
+  const pl = M.cl.filter(x => x.st && /^\s*立场/.test(mine.split('\n')[x.n])), pos = !pl.length ? '' : (pl.some(x => M.cov[x.a]) ? pl.slice(0, 1) : pl).map(x => mine.slice(x.a, x.b)).join('').trim().replace(/[，,；;]$/, '');
   const n = g.next || {}, nx = cand.find(x => x.id === n.id) || cand[0]; w.nx = {id:nx.id, why:nx.id === n.id ? str(n.why) : '同一个主题', use:(Array.isArray(n.use) ? n.use : []).map(z => str(z)).filter(Boolean).slice(0, 2), fix:''};
-  w.dg = {left, src:w.mine, orig:mine, ideas, gaps, good:str(g.good), fin:!gaps.length, add:{}}; w.fb = null;
+  w.dg = {left, pos, src:w.mine, orig:mine, ideas, gaps, good:str(g.good), fin:!gaps.length, add:{}}; w.fb = null;
   if(!T.gl.some(z => z.id === q.id && z.d === dkey())){ T.gl.push({ts:Date.now(), id:q.id, d:dkey(), tot:ideas.length * 4, have:ideas.reduce((a, x, i) => a + SLK.filter(k => x[k] && !gaps.some(z => z.i === i && z.slot === k)).length, 0), ty:gaps.map(z => z.type)}); T.gl = T.gl.slice(-60); }
 }
 /* 最近 8 道题，最常断在哪一种 */
 const gapTop = () => { const l = T.gl.slice(-8), c = {}; l.forEach(z => new Set(z.ty).forEach(k => c[k] = (c[k] || 0) + 1)); const all = k => l.reduce((n, z) => n + z.ty.filter(y => y == k).length, 0), m = Object.entries(c).sort((a, b) => b[1] - a[1] || all(b[0]) - all(a[0]))[0]; return m && {type:+m[0], n:m[1], all:l.length}; };
-const mergeTxt = (q, w) => { const lab = i => q.t === 'a' ? (i ? LAST(q).k : '原因') : '观点' + (i + 1), k0 = re => (w.dg.src.match(re) || [])[1] || '', pos = k0(/^\s*立场\s*[：:]\s*(\S.*)$/m), con = k0(/^\s*反方会说\s*[：:]\s*(\S.*)$/m); return [pos && '立场：' + pos].concat(w.dg.ideas.map((x, i) => [lab(i) + '：' + x.idea].concat(SLK.filter(k => x[k]).map(k => SLOT[k] + '：' + x[k])).join('\n')), (w.dg.left || []).length && '还想到：' + w.dg.left.join('；'), con && '反方会说：' + con).filter(Boolean).join('\n\n'); };
+const mergeTxt = (q, w) => { const lab = i => q.t === 'a' ? (i ? LAST(q).k : '原因') : '观点' + (i + 1), k0 = re => (w.dg.src.match(re) || [])[1] || '', pos = w.dg.pos || '', con = k0(/^\s*反方会说\s*[：:]\s*(\S.*)$/m); return [pos && '立场：' + pos].concat(w.dg.ideas.map((x, i) => [lab(i) + '：' + x.idea].concat(SLK.filter(k => x[k]).map(k => SLOT[k] + '：' + x[k])).join('\n')), (w.dg.left || []).length && '还想到：' + w.dg.left.join('；'), con && '反方会说：' + con).filter(Boolean).join('\n\n'); };
 /* 别的题在同一步是怎么接的，拿来看样子 */
 const MPTS = Object.keys(TH_MODEL).flatMap(k => ['o7','o9'].flatMap(o => TH_MODEL[k][o].p.map((x, i) => ({id:k, key:k + o + i, idea:x[0], because:x[1][0], then:x[1][1], so:x[1][2], eg:x[2]}))));
 const likeStep = (q, slot, n) => { const l = MPTS.filter(x => x.id !== q.id && thQ(x.id).th[0] !== q.th[0]), x = l[(n * 5 + q.id.length) % l.length], up = {idea:'', because:'idea', then:'because', so:'then', eg:'so'}[slot]; return `<div class="g-box ref"><div class="g-sm">别的题：${esc(thQ(x.id).zh)}</div>${up ? `<div><b>${SLOT[up]}</b>　${esc(x[up])}</div>` : ''}<div class="t-to"><b>${SLOT[slot]}</b>　${esc(x[slot])}</div></div>`; };
@@ -3978,8 +3999,11 @@ function thDraw(top){
     if(nx && (now < 0)){ const top = gapTop(), fix = top ? `写完一个观点，先问自己：“${GAP_T[top.type].q}”` : '', c = document.createElement('div'); c.className = 'card'; c.innerHTML = `<div class="g-h">换一道差不多的</div><div class="g-zh" style="font-size:17px;margin:2px 0 6px;">${esc(nx.zh)}</div><div class="muted">${esc(w.nx.why)}</div>${w.nx.use.length ? `<div class="t-line"><b>可以搬过去</b><br>${w.nx.use.map(esc).join('<br>')}</div>` : ''}${fix ? `<div class="t-line"><b>这次注意</b><br>${esc(fix)}</div>` : ''}<div class="row g-act"><button class="btn" data-next>练这一道</button></div>`; o.appendChild(c); c.querySelector('[data-next]').onclick = () => thOpenQ(nx.id, {use:w.nx.use, fix}); }
   };
   const see = s => { const e = $(s); if(e) e.scrollIntoView({block:'start', behavior:'smooth'}); };
+  const lab0 = i => q.t === 'a' ? (i ? LAST(q).k : '原因') : '观点' + (i + 1);
   /* 一次只接一处 */
-  const close = (z, v) => { const D = w.dg; z.done = true; if(v){ z.old = D.ideas[z.i][z.slot] || ''; D.ideas[z.i][z.slot] = v; D.add[z.i + z.slot] = 1; w.okS = (w.okS || []).concat(v).slice(-20); } if(D.gaps.every(y => y.done)){ D.fin = true; if(Object.keys(D.add).length){ w.mine = mergeTxt(q, w); D.src = w.mine; ta.value = w.mine; fit(); } } thSave(); paintOut(); see(D.fin ? '[data-chain]' : '.t-st.on'); };
+  const close = (z, v) => { const D = w.dg; z.done = true; if(v){ z.old = D.ideas[z.i][z.slot] || ''; v = noLead(z.slot, v); D.ideas[z.i][z.slot] = v; D.add[z.i + z.slot] = 1; w.okS = (w.okS || []).concat(v).slice(-20); } if(D.gaps.every(y => y.done)){ D.fin = true; if(Object.keys(D.add).length){
+        /* 接的时候又改过上面的框：不覆盖，把补上的几步接在后面 */
+        if(ta.value.trim() !== D.src.trim()) w.mine = ta.value.trimEnd() + '\n\n' + D.ideas.map((x, i) => ['idea'].concat(SLK).filter(k => D.add[i + k]).map(k => `（${lab0(i)}）${SLOT[k]}：${x[k]}`).join('\n')).filter(Boolean).join('\n'); else { w.mine = mergeTxt(q, w); D.src = w.mine; } ta.value = w.mine; fit(); } } thSave(); paintOut(); see(D.fin ? '[data-chain]' : '.t-st.on'); };
   const gapUi = (c, z) => {
     const g = c.querySelector('#tGap'), m = c.querySelector('[data-gm]'), b = c.querySelector('[data-fix]'), has = w.dg.ideas[z.i][z.slot]; g.value = z.v || (z.tries.length ? z.tries[z.tries.length - 1].v : has && [4, 5, 6, 7].includes(z.type) ? has : ''); g.oninput = () => { z.v = g.value; thLater(); }; g.onblur = () => { if(thTm) thSave(); };
     c.querySelector('[data-like]').onclick = () => { z.lk = (z.lk || 0) + 1; m.innerHTML = likeStep(q, z.slot, z.lk) + '<div class="g-sm" style="margin-top:6px;">看它怎么从上一步走到这一步，再回来写你的。</div>'; };
