@@ -284,6 +284,7 @@
   :is(#panel-gram,#panel-think) #gSync{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;font-size:13px;color:#756e65;} :is(#panel-gram,#panel-think) #gSync .bad{color:#9c5148;} :is(#panel-gram,#panel-think) #gSync button{border:0;background:none;color:#4e6350;font:inherit;font-weight:700;min-height:36px;padding:4px 0;cursor:pointer;}
   :is(#panel-gram,#panel-think) #gSyncBox a{color:#4e6350;font-weight:700;} :is(#panel-gram,#panel-think) .g-qr{width:230px;max-width:100%;background:#fff;} :is(#panel-gram,#panel-think) .g-qr svg{display:block;width:100%;height:auto;}
   :is(#panel-gram,#panel-think) #gTok{display:block;width:100%;min-height:46px;padding:10px 12px;font-size:16px;border:1px solid #c8c2b8;border-radius:8px;background:#fff;color:#4a4540;}
+  :is(#panel-gram,#panel-think) .t-how{margin:6px 0 2px;font-size:14px;color:#5f7360;} :is(#panel-gram,#panel-think) .t-why{margin:6px 0;} :is(#panel-gram,#panel-think) .t-why dt{font-size:13px;font-weight:700;color:#7d6234;margin-top:7px;} :is(#panel-gram,#panel-think) .t-why dd{margin:0;} :is(#panel-gram,#panel-think) .t-to{margin-top:6px;padding:8px 10px;border-radius:8px;background:#ebefe8;color:#3f5341;}
 </style>
 </head>
 <body>
@@ -2064,7 +2065,47 @@ const GRAM_LIS = [
  {s:'The hotel is close to several ____.',b:'beach',a:'beaches',p:'复数名词',w:'several 后面用复数；ch 结尾加 es。'},
  {s:'The instructor speaks ____ and clearly.',b:'slow',a:'slowly',p:'副词',w:'修饰动词 speaks，又和 clearly 并列，用副词。'},
  {s:'The main cause of the damage was ____.',b:'pollute',a:'pollution',p:'不可数名词',w:'原因是一件东西，was 后面用名词。'},
- {s:'Volunteers are responsible for ____ the plants.',b:'water',a:'watering',p:'动词 ing',w:'for 是介词，后面的动词用 ing。'}
+ {s:'Volunteers are responsible for ____ the plants.',b:'water',a:'watering',p:'动词 ing',w:'for 是介词，后面的动词用 ing。'},
+ {"s": "The library is open to all local ____.", "b": "resident", "a": "residents", "p": "复数名词", "w": "all 后面说的是很多人，用复数。"},
+ {"s": "Please fill in the ____ form at the front desk.", "b": "apply", "a": "application", "p": "名词", "w": "“申请表”是固定说法 application form，用名词修饰 form。"},
+ {"s": "Swimming lessons are ____ for people over 60.", "b": "freely", "a": "free", "p": "形容词", "w": "are 后面说课程“怎么样”，用形容词。"},
+ {"s": "The ____ of the bridge took three years.", "b": "construct", "a": "construction", "p": "名词", "w": "The 和 of 中间要名词。"},
+ {"s": "All ____ must wear a helmet on the site.", "b": "visit", "a": "visitors", "p": "复数名词", "w": "戴头盔的是人，All 后面用复数。"},
+ {"s": "The shop sells ____ made by local artists.", "b": "paint", "a": "paintings", "p": "复数名词", "w": "sells 后面是卖的东西，不止一幅，用复数。"},
+ {"s": "The stone steps can be ____ when they are wet.", "b": "slip", "a": "slippery", "p": "形容词", "w": "be 后面说台阶“怎么样”，用形容词。"},
+ {"s": "The course includes two ____ to a farm.", "b": "visit", "a": "visits", "p": "复数名词", "w": "two 后面用复数。"},
+ {"s": "Members get a ____ on all café food.", "b": "discounted", "a": "discount", "p": "单数名词", "w": "a 后面，on 前面，要单数名词。"},
+ {"s": "The lecture will focus on animal ____.", "b": "behave", "a": "behaviour", "p": "不可数名词", "w": "animal 后面缺一个名词，“动物的行为”。", "a2": "behavior"},
+ {"s": "The most common ____ was about the noise.", "b": "complain", "a": "complaint", "p": "单数名词", "w": "后面是 was，主语用单数名词。"},
+ {"s": "You will need a ____ of your passport.", "b": "copies", "a": "copy", "p": "单数名词", "w": "a 后面用单数。"},
+ {"s": "The birds build their nests from ____ and mud.", "b": "leaf", "a": "leaves", "p": "复数名词", "w": "做窝要很多叶子；f 结尾变 ves。"},
+ {"s": "The company offers free ____ to new staff.", "b": "train", "a": "training", "p": "不可数名词", "w": "free 后面要名词，training 不加 s。"},
+ {"s": "Fishing is not ____ in this part of the lake.", "b": "permit", "a": "permitted", "p": "过去分词", "w": "钓鱼是“被允许”的，用 is + 过去分词；t 要双写。"},
+ {"s": "The hall is ____ for weddings and parties.", "b": "suit", "a": "suitable", "p": "形容词", "w": "is 后面、for 前面，用形容词 suitable for。"},
+ {"s": "Most of the damage was caused by ____.", "b": "flood", "a": "flooding", "p": "名词", "w": "by 后面是造成损坏的原因，用名词。", "a2": "floods"},
+ {"s": "The ____ of the island depends on tourism.", "b": "economic", "a": "economy", "p": "单数名词", "w": "The 和 of 中间要名词；动词 depends 有 s，主语是单数。"},
+ {"s": "He is in charge of ____ new members.", "b": "recruit", "a": "recruiting", "p": "动词 ing", "w": "of 是介词，后面的动词用 ing。"},
+ {"s": "The tower offers a great ____ of the harbour.", "b": "views", "a": "view", "p": "单数名词", "w": "a great 后面用单数。"},
+ {"s": "____ should be made at least two days in advance.", "b": "book", "a": "bookings", "a2": "booking", "p": "复数名词", "w": "句首缺主语，前面又没有 a，用复数。"},
+ {"s": "The water is too ____ for swimming.", "b": "depth", "a": "deep", "p": "形容词", "w": "too 后面用形容词。"},
+ {"s": "There is a small charge for ____ a locker.", "b": "use", "a": "using", "p": "动词 ing", "w": "for 是介词，后面的动词用 ing。"},
+ {"s": "The bags are made from ____ plastic.", "b": "recycle", "a": "recycled", "p": "过去分词", "w": "塑料是“被回收过”的，用过去分词修饰名词。"},
+ {"s": "Researchers found a strong ____ between sleep and memory.", "b": "connect", "a": "connection", "p": "单数名词", "w": "a strong 后面用单数名词。"},
+ {"s": "The animals are most ____ at night.", "b": "action", "a": "active", "p": "形容词", "w": "are most 后面用形容词。"},
+ {"s": "Please ____ the office if you will be late.", "b": "contacted", "a": "contact", "p": "动词原形", "w": "Please 后面用动词原形。"},
+ {"s": "The class is designed for complete ____.", "b": "begin", "a": "beginners", "p": "复数名词", "w": "上课的是人，complete beginners 是“零基础的人”。"},
+ {"s": "The exhibition shows the ____ of the telephone.", "b": "develop", "a": "development", "p": "名词", "w": "the 和 of 中间要名词。"},
+ {"s": "Parking is ____ at the back of the building.", "b": "availability", "a": "available", "p": "形容词", "w": "is 后面用形容词。"},
+ {"s": "The guide will explain how the machines ____.", "b": "working", "a": "work", "p": "动词原形", "w": "how 后面是完整的句子，主语 machines 是复数，动词不加 s。"},
+ {"s": "The trees were planted to provide ____.", "b": "shady", "a": "shade", "p": "不可数名词", "w": "provide 后面要名词，“树荫”不加 s。"},
+ {"s": "A ____ of 20 people can join each tour.", "b": "maximize", "a": "maximum", "p": "名词", "w": "A 和 of 中间要名词。"},
+ {"s": "The study looked at the eating ____ of teenagers.", "b": "habit", "a": "habits", "p": "复数名词", "w": "青少年的饮食习惯不止一个，用复数。"},
+ {"s": "It is ____ to bring cash, because the shop does not take cards.", "b": "necessity", "a": "necessary", "p": "形容词", "w": "It is … to do 中间用形容词。"},
+ {"s": "The village is famous for its ____ market, held every Saturday.", "b": "week", "a": "weekly", "p": "形容词", "w": "修饰 market，要“每周的”。"},
+ {"s": "The river became ____ because of the factory.", "b": "pollution", "a": "polluted", "p": "形容词", "w": "became 后面说河“变得怎么样”，用形容词。"},
+ {"s": "Old ____ were used to decorate the walls.", "b": "photograph", "a": "photographs", "p": "复数名词", "w": "后面是 were，主语用复数。"},
+ {"s": "Children learn by ____ their parents.", "b": "copy", "a": "copying", "p": "动词 ing", "w": "by 是介词，后面的动词用 ing。"},
+ {"s": "Visitors are asked to keep their dogs under ____.", "b": "controlled", "a": "control", "p": "不可数名词", "w": "under 是介词，后面要名词，under control 是固定说法。"}
 ];
 
 /* 口语时态三连 */
@@ -2422,78 +2463,15 @@ Object.keys(TH_ZH).forEach(k => TH_THEMES[k].r.forEach((x, i) => { x[4] = TH_ZH[
 /* 课上补充的方向，归到七大主题里 */
 const TH_POOL_AT = {edu:['教育'],tech:['科技和信息','老年人'],soc:['政府政策和社会现象','城市化','犯罪和法律'],env:['环境和动物'],life:['社交和人际','消费和时尚'],work:['工作'],cul:[]};
 /* ================= 7 分、9 分示范提纲（每个主题一道，手写） =================
-   p：[观点, [为什么，一步一步], 例子, 英文主题句, [短语]] ；con：[反方, 回应] */
+   p：[观点, [因为, 这样一来, 所以], 例子, 英文主题句, [短语], 怎么想到的] ；con：[反方, 回应] */
 const TH_MODEL = {
- museum:{
-  o7:{pos:'应该免费。',p:[
-   ['免费以后，钱不多的家庭也能去',['一家四口的门票加上交通，要花不少钱','父母会觉得不如去公园','免费以后，周末想去就去'],'比如，父母只有一个人上班的家庭，可以每个月带孩子去一次。','If museums are free, families with low incomes can visit them too.',['cannot afford the tickets','at the weekend']],
-   ['免费以后，大家会常去，更了解自己的城市',['买了票的人总想一次看完，走得很快','不要钱，可以每次只看一个展厅','看的次数多了，才记得住'],'比如，住在附近的老人可以每周带孙子去看半小时。','People will visit more often and learn more about their own city.',['one room at a time','local history']]],
-   con:['没有门票收入，博物馆没钱维护','可以靠政府拨款、捐款和纪念品店']},
-  o9:{pos:'平时的展览应该免费，特别的展览可以收费。',p:[
-   ['门票挡住的，主要是本来就不去的人',['喜欢看展的人，花钱也会去','从来没去过的人会想：万一不好看，钱就浪费了','免费去掉了这个担心，他们才愿意走进去第一次'],'比如，带孩子路过的父母可以进去看十分钟，孩子不喜欢就走，没有损失。','Ticket prices mainly keep out people who have never been to a museum.',['a waste of money','lose nothing by walking in']],
-   ['很多博物馆本来就是用大家交的税建的',['房子、修复和员工工资，很多来自税收','没去过的人也交了税','再收门票，付不起的人等于出了钱却用不上'],'就像公共图书馆，没有人会在门口收费。','Many museums are already paid for by taxpayers.',['be funded by taxes','pay twice for the same thing']]],
-   con:['免费会太挤，收入也变少','太挤可以提前预约；特别的展览和商店照样收费，维护的钱不会断']},
-  diff:'7 分说清了免费的好处。9 分多想了两步：门票到底挡住了谁，这些钱本来是谁出的；还给立场加了条件。'},
- 'v-gap':{
-  o7:{pos:'对学习的好处更多。',p:[
-   ['先工作一段时间，更清楚自己想学什么',['很多高中生选专业，只看名字好不好听','真正做过相关的工作，才知道每天在做什么','选对了，上课更有动力'],'比如，想学酒店管理的人，先在前台做三个月，就知道自己喜不喜欢和客人打交道。','Working first helps students choose the right subject.',['find out what a job is really like','feel more motivated in class']],
-   ['旅行或工作能练习沟通，大学里用得上',['高中生平时只和同学、老师说话','工作时要听别人的意见，也要说清自己的想法','上大学后做小组作业，不怕开口'],'比如，在咖啡店打过工的学生，更敢在课堂上提问。','Travel and work improve the communication skills students need at university.',['express their ideas clearly','group projects']]],
-   con:['停下来太久，会忘记怎么学习','时间不用长，一个暑假就够；休息好了，反而更想学']},
-  o9:{pos:'有利于学习，前提是时间不长，而且和以后要学的有关。',p:[
-   ['有了实际经验，课本里的内容才听得懂',['大学的理论很抽象，没见过的人只能背','见过真实的问题，就知道这个理论在解决什么','所以同样一节课，他学到的更多'],'比如，在商店做过收银的学生，学到「库存」这一课，马上想起过年前货架空了的那几天。','Students with real experience understand theories more easily.',['too abstract to understand','connect what they learn with real life']],
-   ['自己赚过钱的人，更珍惜上学的时间',['一直上学的人，觉得上课是应该的','站过一天、赚过一点钱，就知道没有技能的工作有多累','回到学校，他是自己想学，不是父母让他学'],'比如，在工厂做过一个夏天的人，很少会随便逃课。','Those who have earned their own money value their studies more.',['take something for granted','study for themselves, not for their parents']]],
-   con:['有的人赚到钱，就不想回来上学了','所以应该先申请好大学、留好位置，再去工作几个月']},
-  diff:'7 分写的是「更有动力」「更会沟通」。9 分说清了为什么同一节课他能学到更多，还说明了什么情况下才有利。'},
- 'v-net':{
-  o7:{pos:'总体是好事。',p:[
-   ['网上办事省时间',['下班以后很多店已经关门了','手机上几分钟就能买好、付完钱','周末不用排队，可以休息'],'比如，上班的妈妈在地铁上就能买好一周的菜。','Doing things online saves people a lot of time.',['place an order in a few minutes','queue in shops']],
-   ['住得远的人也能找到更多工作',['小城市的好工作少','线上工作不用搬家','收入高了，也能留在父母身边'],'比如，在老家的设计师可以给大城市的公司做图。','Online work gives people outside big cities more job choices.',['work from their hometown','without moving to a big city']]],
-   con:['大家见面少，感情会变淡','省下的时间可以用来见真正想见的人']},
-  o9:{pos:'对大多数人是好事，但是不会用网络的人需要帮助。',p:[
-   ['省下来的是办事的时间，不是和人相处的时间',['以前出门见的很多是收银员、柜台的人，不是朋友','这些事搬到网上，没有失去什么关系','空出来的时间才留给家人'],'比如，以前交水电费要排半小时，现在这半小时可以陪孩子吃饭。','What people lose is errands, not real relationships.',['pay bills online','spend the time they save with family']],
-   ['小生意不再受地点限制',['开在小路里的店，以前只有附近的人知道','放到网上，全国的人都能搜到','房租便宜，也能活下去'],'比如，做手工包的人在家就能卖，不用在商场租一个柜台。','Small businesses no longer depend on a good location.',['pay high rent','reach customers across the country']]],
-   con:['老人不会用，反而更不方便','所以医院、银行要留人工窗口，不能全部改成线上']},
-  diff:'7 分说「省时间」。9 分问了一句「省的是哪一种时间」，直接回答了题目里「不再面对面」这个担心。'},
- plastic:{
-  o7:{pos:'应该禁止。',p:[
-   ['塑料袋用一次就扔，垃圾太多',['买一次菜会拿三四个袋子','到家就扔了，用了不到半小时','埋在地里很多年都不会消失'],'比如，很多海滩上最常见的垃圾里就有塑料袋。','Plastic bags are thrown away after being used once.',['last for many years in the ground','end up on beaches']],
-   ['不提供塑料袋，大家很快会习惯自己带',['现在不带袋子，是因为店里有','店里没有了，忘带一次就会记住','布袋可以用上百次'],'比如，很多人现在出门会带一个折叠袋放在包里。','People will soon get used to bringing their own bags.',['a reusable bag','get into the habit of']]],
-   con:['有些东西一定要用塑料袋装，比如生肉','这类可以例外，只禁止结账时拿的袋子']},
-  o9:{pos:'应该禁止结账用的塑料袋，生鲜用的先不禁。',p:[
-   ['光靠收费不够，几毛钱没有人在意',['一个袋子的价格，和一车菜比太小了','收费几个月以后，大家又习惯付钱','只有拿不到，才会真的改变'],'比如，超市早就收费了，结账时买袋子的人还是很多。','A small charge is not enough to change people’s habits.',['too cheap to matter','go back to their old habits']],
-   ['在源头禁止，比以后清理便宜得多',['袋子很轻，风一吹就进了河里','流到海里以后，几乎没有办法捡回来','少生产一个，就不用花钱去找它'],'比如，沿海城市每年都要请人清理沙滩，第二天又冲上来一批。','Stopping plastic bags at the source is cheaper than cleaning them up later.',['be carried into rivers','almost impossible to collect']]],
-   con:['布袋更贵，对钱不多的人不公平','一个布袋能用几年；商店也可以在开始时免费送一个']},
-  diff:'7 分说「塑料袋不好」。9 分回答了「为什么要禁止，而不是收费」，这才是题目真正在问的。'},
- 'v-gift':{
-  o7:{pos:'原因是忙，也怕送错；总体不太好。',p:[
-   ['为什么：没时间挑，也怕对方不喜欢',['挑礼物要逛很久，还要想对方缺什么','买错了，对方也不好意思说','送钱最简单，对方想买什么都行'],'比如，参加同事的婚礼，不熟，就直接给红包。','People are too busy to choose a gift and afraid of choosing the wrong one.',['spend hours shopping','let them buy what they need']],
-   ['不好的地方：看不出心意',['礼物说明你花时间想过这个人','钱谁送都一样，过几天就忘了','慢慢变成比谁给得多'],'比如，奶奶织的围巾会留很多年，她给的两百块第二天就花掉了。','Money does not show that you have thought about the person.',['a personal gift','compare how much people give']]],
-   con:null},
-  o9:{pos:'原因是关系变了；朋友之间送钱不好，帮忙性质的送钱没有问题。',p:[
-   ['为什么：现在要送礼的人变多了，却没有以前熟',['以前送礼的都是邻居和亲戚，知道对方家里缺什么','现在同事、客户结婚也要送，根本不了解','不了解又不能不送，钱最安全'],'比如，一年收到七八张请帖，有一半是不常说话的同事。','People now give gifts to many others they hardly know.',['know what the family needs','the safest choice']],
-   ['好还是坏：看这份礼是为了什么',['新婚要买家具，钱确实能帮上忙','但是朋友过生日，要的是「你记得我喜欢什么」','用钱代替，等于省掉了了解对方这一步'],'比如，朋友记得你在学画画，送一盒颜料，比同样价格的红包更让人开心。','Whether it is good depends on what the gift is for.',['help a young couple set up home','remember what a friend likes']]],
-   con:null},
-  diff:'7 分的原因是「忙」。9 分多问了一句：以前的人也忙，为什么以前不送钱？这样才找到真正的原因。'},
- remote:{
-  o7:{pos:'利大于弊。',p:[
-   ['好处：每天省下通勤时间',['大城市里来回要一两个小时','到家已经很累，没力气做别的','在家工作，这段时间可以陪家人、运动'],'比如，有孩子的员工可以早上送孩子上学，再开始工作。','Working from home saves employees hours of travelling every day.',['get home exhausted','take their children to school']],
-   ['坏处：新员工学得慢',['新人遇到小问题，要发消息等回复','不好意思一直问，就自己猜','容易做错，也很难认识同事'],'比如，刚毕业的人在办公室，转头就能问旁边的人。','New employees learn more slowly at home.',['wait for a reply','ask the person next to them']]],
-   con:null},
-  o9:{pos:'利大于弊，但是新人应该先在办公室待一段时间。',p:[
-   ['好处：公司能留住原本会辞职的人',['有些人辞职，不是不想做，是家里走不开','能在家工作，就不用二选一','公司不用重新招人、重新教'],'比如，要照顾生病父母的老员工，每周在家三天，就能继续做下去。','Remote work helps companies keep staff who would otherwise have to leave.',['look after sick parents','train a new person from the beginning']],
-   ['坏处：看不见的学习没有了',['很多本事不是别人教的，是坐在旁边听来的','同事怎么打电话、怎么拒绝客户，在家都听不到','会做的人不受影响，不会的人差距越来越大'],'比如，新来的销售听老同事打三天电话，比看一周资料学得多。','New staff lose the chance to learn by watching others.',['pick up skills by listening','fall further behind']]],
-   con:null},
-  diff:'7 分的好处是「省时间」，谁都会写。9 分写了公司为什么也愿意，坏处还说清了是哪一种学习没有了。'},
- oldbuild:{
-  o7:{pos:'应该保护，尤其是有历史的。',p:[
-   ['支持保护：老房子让人看到以前的生活',['书上的历史很远，记不住','走进老房子，能看到以前的厨房和床','孩子会问问题，也就记住了'],'比如，很多城市的老街，游客和本地人都愿意去走一走。','Old buildings show people how others lived in the past.',['see history with their own eyes','walk along the old streets']],
-   ['支持拆掉：住的人不方便，也不安全',['老房子没有电梯，水管常坏','老人上下楼很难','同一块地盖新楼，能住更多人'],'比如，住在六楼没有电梯的老人，一周只下楼一次。','Some old buildings are inconvenient and unsafe to live in.',['without a lift','house more families']]],
-   con:null},
-  o9:{pos:'该不该拆，看它还有没有人用；能改的先改，不能只看年龄。',p:[
-   ['支持保护：拆掉以后没有办法重来',['新楼不好看，十年以后可以再盖','老房子拆了，照着图纸重建也只是假的','不能反悔的事，应该更小心'],'比如，有些城市拆了老街又重新盖「仿古街」，里面卖的东西和别处一模一样，本地人很少去。','Once an old building is gone, it cannot be brought back.',['a decision that cannot be undone','a copy of the original']],
-   ['支持拆掉：没有人用的老房子，保护了也会坏',['关着门的老房子没人修，几年就漏水','一直花钱，却没有人进去过','这笔钱可以先给还住着人的楼装电梯'],'所以更好的办法是改成咖啡馆、图书馆，有人用，才有钱修。','Buildings that nobody uses will fall apart even if they are protected.',['stand empty for years','be turned into a library or a café']]],
-   con:null},
-  diff:'7 分是一边说好、一边说不好。9 分找到了判断的标准：能不能反悔、有没有人用，所以立场更清楚。'}
+ "museum":{"o7": {"pos": "应该免费。", "p": [["免费以后，钱不多的家庭也能去", ["一家四口买门票、坐车，一次要花不少钱，收入低的父母会觉得这笔钱不是非花不可。", "他们周末就带孩子去不要钱的公园，孩子长大了也没进过几次博物馆。", "门票免费，正好去掉了他们不去的那个原因，博物馆才是给所有人的。"], "父母只有一个人上班的家庭，以前一年去一次，免费后每个月都能去。", "If museums are free, families with low incomes can visit them too.", ["cannot afford the tickets", "at the weekend"], "先想谁现在去不了，再想他为什么去不了。"], ["免费以后，大家会常去，记得也更多", ["买了票的人想把钱花得值，会在两小时里走完所有展厅，每样东西只看几秒。", "走得太快，回家什么都想不起来，也不想再花一次钱来看。", "不要钱，就可以每次只看一个展厅。看得慢、来得多，博物馆才真的教会了人东西。"], "住在附近的老人每周带孙子看半小时，这周看瓷器，下周看恐龙。", "People will visit more often and learn more about their own city.", ["one room at a time", "local history"], "想一个人花了钱和没花钱，逛的样子有什么不同。"]], "con": ["没有门票收入，博物馆没钱维护", "门票只是收入的一部分，政府拨款、捐款和纪念品店可以补上。"]}, "o9": {"pos": "平时的展览应该免费，特别的展览可以收费。", "p": [["门票挡住的，主要是从来没去过的人", ["喜欢看展的人知道自己会满意，花钱也去；没去过的人心里没底，会想“万一不好看，钱就浪费了”。", "收费赶走的不是来过的人，恰恰是最需要吸引进来的人。", "免费让他们不用先下决心，进去试十分钟也行。博物馆才会有新的观众，而不是一直服务同一批人。"], "带孩子路过的父母进去看看，孩子不喜欢就走，没有损失；喜欢，下周就会再来。", "Ticket prices mainly keep out people who have never been to a museum.", ["a waste of money", "lose nothing by walking in"], "追问一句：同样一张票，为什么有人照买，有人就不去了？"], ["很多博物馆本来就是用大家交的税建的", ["公立博物馆的房子、修复和员工工资，很多来自税收，没去过的人也交了税。", "门口再收一次钱，付得起的人能进去，付不起的人交了税，却一次也用不上。", "平时免费才公平；特别的展览要另外花钱借展品，让想看的人付，也说得通。"], "公共图书馆也是用税建的，大家都觉得不该在门口卖票。", "Many museums are already paid for by taxpayers.", ["be funded by taxes", "pay twice for the same thing"], "换个角度问：这笔钱是谁出的？"]], "con": ["免费会太挤，收入也会变少", "太挤可以提前预约；特别的展览和商店照样收费，维护的钱不会断。"]}, "diff": "7 分说清了免费的好处。9 分多问了两句：门票到底挡住了谁？这些钱本来是谁出的？所以立场也更细，平时免费，特别的展览收费。"},
+ "v-gap":{"o7": {"pos": "对学习的好处更多。", "p": [["先工作一段时间，更清楚自己想学什么", ["高中生没上过班，选专业只能看名字好不好听，或者听父母的。", "进了大学才发现每天学的和想的不一样，上课没劲，有的人还要换专业重来。", "先做几个月相关的工作，选专业有了根据，学起来更愿意花时间，对学习有好处。"], "想学酒店管理的人先在前台做三个月，就知道自己喜不喜欢整天和客人打交道。", "Working first helps students choose the right subject.", ["find out what a job is really like", "feel more motivated in class"], "想一个高三学生选专业的时候，手里有什么信息。"], ["工作和旅行能练习沟通，大学里用得上", ["高中生平时只和同学、老师说话，很少要跟陌生人把一件事讲清楚。", "打工或者旅行时，听不懂要问，出了问题要自己解释，练多了就不怕开口。", "上大学后要做小组作业、课堂发言，他们很快就能参与进去，学到的也更多。"], "在咖啡店打过工的学生，每天要问清楚客人的要求，在课堂上也更敢提问。", "Travel and work improve the communication skills students need at university.", ["express their ideas clearly", "group projects"], "想大学里要做的事，哪些是高中从来没练过的。"]], "con": ["停下来太久，会忘记怎么学习", "时间不用长，几个月就够；休息过了，回来反而更有精神。"]}, "o9": {"pos": "有利于学习，前提是时间不长，而且和以后要学的有关。", "p": [["有了实际经验，课本里的内容才听得懂", ["大学的理论是从很多真实情况里总结出来的，没见过这些情况的人，只看到一堆词。", "做过相关工作的人能对上自己见过的事，知道这个理论是用来解决什么问题的。", "他不用死背，写作业时也有例子可用。这种经历直接帮到了学习，不只是“玩了一年”。"], "在商店收过银的学生学到“库存”，马上想起过年前货架空了的那几天。", "Students with real experience understand theories more easily.", ["too abstract to understand", "connect what they learn with real life"], "追问一句：同样一节课，为什么有人听得懂，有人只能背？"], ["自己赚过钱的人，更珍惜上学的时间", ["一直在上学的人，觉得有课上是应该的，逃一节也没什么。", "站过一天、拿到一点钱以后，他才知道没有技能的工作有多累，工资有多难涨。", "再回到学校，他是自己想学，不是父母要他学，碰到难的课也不容易放弃。"], "在工厂做过一个夏天的人，会想到逃掉的这节课，要站好几个小时才赚得回来。", "Those who have earned their own money value their studies more.", ["take something for granted", "study for themselves, not for their parents"], "想他回到学校以后，每天做的选择会有什么不同。"]], "con": ["有的人赚到钱，就不想回来上学了", "所以要先申请好大学、留好位置再去，这也是为什么立场里要写明“时间不长”。"]}, "diff": "7 分的好处是“选对专业”“会沟通”，离“学习”还隔着一步。9 分直接说清楚为什么同一节课他能学到更多，还写明了什么情况下才成立。"},
+ "v-net":{"o7": {"pos": "总体是好事。", "p": [["网上办事省时间", ["很多店和银行开门的时间，正好是大家上班的时间，要办事只能请假，或者等到周末。", "改到网上，几分钟就能买好东西、付完账单，什么时候都行。", "周末不用再跑腿，可以休息、陪家人，日子轻松了，这个好处人人都感觉得到。"], "上班的妈妈在地铁上买好一周的菜，到家时菜已经送到了。", "Doing things online saves people a lot of time.", ["place an order in a few minutes", "queue in shops"], "想一个下班很晚的人，平时怎么办这些事。"], ["住得远的人也能找到好工作", ["好工作大多在大城市，小城市的人要么搬家，要么放弃。", "工作能在网上做以后，公司看的是你做得怎么样，不是你住在哪里。", "他们不用离开父母，不用付高房租，也能有不错的收入，机会比以前公平。"], "老家的设计师可以给大城市的公司做图，每周开一次视频会。", "Online work gives people outside big cities more job choices.", ["work from their hometown", "without moving to a big city"], "想一想，谁以前因为住的地方吃了亏。"]], "con": ["大家见面少，感情会变淡", "省掉的多半是排队和赶路，省下来的时间正好可以去见想见的人。"]}, "o9": {"pos": "对大多数人是好事，但是不会用网络的人需要帮助。", "p": [["省掉的是办事，不是和人相处", ["以前出门办事见到的，大多是收银员和柜台的人，说的也只是“多少钱”“在哪里签字”。", "这些事搬到网上，没有少掉真正的关系，少掉的是排队和赶路。", "空出来的时间反而能留给家人和朋友，所以“上网让人越来越远”这个担心，放在办事上不成立。"], "以前交水电费要排半小时队，现在这半小时可以陪孩子吃饭。", "What people do online is mostly errands, not spending time with others.", ["pay bills online", "spend the time they save with family"], "抓住题目里的“不再面对面”，问：少见的到底是哪些人？"], ["小生意不再靠好位置活着", ["以前开店靠路过的人，好位置房租高，没有本钱的人一开始就输了。", "放到网上，别人是搜到你，不是路过你，东西好就有人买。", "有手艺、没本钱的人也能做生意，买东西的人选择也更多，两边都有好处。"], "做手工包的人在家就能卖，不用先租一个商场柜台。", "Small businesses no longer depend on a good location.", ["pay high rent", "reach customers across the country"], "写完顾客，再想一想：还有谁会受影响？"]], "con": ["老人不会用，反而更不方便", "所以医院和银行要留人工窗口。好处是对会用的人说的，不会用的人要另外照顾。"]}, "diff": "7 分说“省时间”。9 分多问了一句：省掉的是和谁见面？这样就正面回答了题目里“不再面对面”的担心。"},
+ "plastic":{"o7": {"pos": "应该禁止。", "p": [["塑料袋用一次就扔，垃圾太多", ["去一次超市会拿三四个袋子，从店里到家只用半个小时，然后就扔了。", "用的时间这么短，埋在土里却很多年都不会消失，扔的比消失的快得多。", "垃圾只会越积越多。要减少它，最直接的办法就是店里不再提供。"], "在很多海滩上，都能看到冲上来的塑料袋。", "Plastic bags are thrown away after being used once.", ["last for many years in the ground", "end up on beaches"], "跟着一个袋子走一遍：从哪里来，最后去了哪里。"], ["店里没有，大家很快会习惯自己带", ["现在出门不带袋子，是因为知道店里一定有，不带也没关系。", "店里没有了，抱着一堆东西走回家一次，下次就会记得在包里放一个。", "不方便只是开始的几个星期，习惯了以后，每次买东西都少用一个袋子，所以禁止是行得通的。"], "很多人现在出门会在包里放一个折叠袋，一个能用上百次。", "People will soon get used to bringing their own bags.", ["a reusable bag", "get into the habit of"], "先替反对的人想：他会说“不方便”，真的吗？"]], "con": ["生肉和鱼一定要用塑料袋装", "这类可以例外，先禁止结账时拿的那种，它用得最多，也最容易换掉。"]}, "o9": {"pos": "应该禁止结账用的塑料袋，生鲜用的先不禁。", "p": [["光靠收费不够，几毛钱没有人在意", ["一个袋子几毛钱，和一车一百多块的东西放在一起，没有人会为它改变习惯。", "刚开始收费时大家会注意，过几个月就当成买菜的一部分，顺手就付了。", "便宜到不用想的东西，靠价格管不住。只有拿不到，人才会真的自己带。"], "超市早就收费了，结账时随手买袋子的人还是很多。", "A small charge is not enough to change people’s habits.", ["too cheap to matter", "go back to their old habits"], "题目问的是“禁止”，所以先问：为什么不能只收费？"], ["从源头不给，比以后清理便宜得多", ["塑料袋很轻，没扔好就会被风吹走，进了河里，最后到海里。", "到了海里会碎成很小的块，几乎没有办法再捡回来，花多少钱也清不干净。", "少发一个袋子不花钱，捡回一个却很贵，所以应该在结账的地方就停下来，而不是等它变成垃圾。"], "沿海城市请人清理沙滩，今天刚清完，明天又冲上来一批。", "Stopping plastic bags at the source is cheaper than cleaning them up later.", ["be carried into rivers", "almost impossible to collect"], "比较两种做法：不发，和扔了再捡，哪个更花钱？"]], "con": ["布袋更贵，对钱不多的人不公平", "一个布袋能用几年，算下来更便宜；商店刚开始也可以免费送一个。"]}, "diff": "7 分说的是“塑料袋不好”。9 分回答的是“为什么要禁止，而不是收费”，这才是题目真正在问的。"},
+ "v-gift":{"o7": {"pos": "原因是忙，也怕送错；总体不太好。", "p": [["原因：没时间挑，也怕送错", ["挑礼物要花时间逛，还要猜对方缺什么，上班的人很难抽出这个时间。", "挑了半天也可能送错，对方不喜欢又不好意思说，东西就一直放在柜子里。", "送钱不用猜，对方想买什么都行，忙的人自然就选了它。"], "参加不太熟的同事的婚礼，大部分人会直接给红包。", "People are too busy to choose a gift and afraid of choosing the wrong one.", ["spend hours shopping", "let them buy what they need"], "想一个人准备送礼的时候，心里在烦什么。"], ["不好的地方：看不出心意", ["礼物说明你记得这个人喜欢什么，还愿意为他花时间。", "换成钱，谁送的都一样，收的人只记得是多少，慢慢就变成比谁给得多。", "送礼本来是为了让关系更近，只剩下钱，这个作用就没有了，所以总体不太好。"], "奶奶织的围巾会留很多年，她给的两百块第二天就花掉了。", "Money does not show that you have thought about the person.", ["a personal gift", "compare how much people give"], "比较两样东西：十年以后还记得哪一样？"]], "con": null}, "o9": {"pos": "原因是关系变了；朋友之间送钱不好，帮忙性质的送钱没有问题。", "p": [["原因：要送礼的人变多了，却没有以前熟", ["以前送礼的对象是邻居和亲戚，常常见面，知道他家里缺什么。", "现在同事、客户结婚也要送，人多了，对他们的生活却几乎不了解。", "不了解，又不能不送，钱就成了最不会出错的选择。真正的原因是关系远了，不只是忙。"], "一年收到七八张请帖，有一半来自平时不说话的同事。", "People now give gifts to many others they hardly know.", ["know what the family needs", "the safest choice"], "追问一句：以前的人也忙，为什么以前不送钱？"], ["好还是坏：看这份礼是为了什么", ["送礼有两种目的，一种是帮忙，一种是让对方知道“我了解你”。", "新婚的人要买家具，钱正好用得上；朋友过生日要的是后一种，给钱等于省掉了了解他这一步。", "帮忙的时候送钱没有问题，朋友之间只送钱，这份礼就没有意思了。所以不能一句话说好或者不好。"], "朋友记得你在学画画，送一盒颜料，比同样价格的红包更让人开心。", "Whether it is good depends on what the gift is for.", ["help a young couple set up home", "remember what a friend likes"], "先不说好坏，先问：送这份礼，是想帮对方做到什么？"]], "con": null}, "diff": "7 分的原因是“忙”。9 分多问了一句：以前的人也忙，为什么以前不送钱？这样才找到真正变了的东西。判断好坏时，也先分清了送礼的目的。"},
+ "remote":{"o7": {"pos": "利大于弊。", "p": [["好处：每天省下上下班的时间", ["在大城市，上下班来回常常要一两个小时，这段时间既不算工作，也不算休息。", "到家已经很累，没有力气陪孩子或者运动，第二天又重复一遍。", "在家工作，每天多出一两个小时，身体和家里都能照顾到，而且这个好处每天都有。"], "有孩子的员工可以先送孩子上学，再开始工作。", "Working from home saves employees hours of travelling every day.", ["get home exhausted", "take their children to school"], "把一个上班族的一天写出来，看哪一段是白花的。"], ["坏处：新员工学得慢", ["新人每天都有很多小问题，在办公室转头就能问。", "在家要发消息、等回复，问多了又不好意思，只好自己猜，猜错了再重做。", "这对新人确实不好，但是过了最初几个月就会好起来，而省下的时间一直都在，所以还是利大于弊。"], "刚毕业的人为了一个表格怎么填，可能要等一个上午。", "New employees learn more slowly at home.", ["wait for a reply", "ask the person next to them"], "问一句：同样在家工作，谁会过得最难？"]], "con": null}, "o9": {"pos": "利大于弊，但是新人应该先在办公室待一段时间。", "p": [["好处：公司能留住本来要辞职的人", ["有些人辞职不是不想做，是家里有老人或者孩子，没有办法每天去办公室。", "只要每周有几天能在家，他们就不用在工作和家里之间选一个。", "公司留住了熟手，不用重新招人、重新教。两边都得到好处，这种做法才能一直做下去。"], "要照顾生病父母的老员工，每周在家三天，就能继续做下去。", "Remote work helps companies keep staff who would otherwise have to leave.", ["look after sick parents", "train a new person from the beginning"], "员工的好处谁都会写。再问：公司为什么也愿意？"], ["坏处：坐在旁边就能学到的东西没有了", ["很多本事没有人专门教，是听同事打电话、看他怎么跟客户说话，慢慢学会的。", "在家能开会，也能发文件，但是这种“顺便听到”的机会没有了。", "会做的人不受影响，不会的人越落越远。所以新人应该先在办公室待一段时间，再在家工作。"], "新来的销售听老同事打三天电话，比看一周资料学得多。", "New staff lose the chance to learn by watching others.", ["pick up skills by listening", "fall further behind"], "把“沟通不好”说具体：到底是哪一种沟通没有了？"]], "con": null}, "diff": "7 分的好处是“省时间”，谁都会写。9 分写了公司为什么也愿意；坏处也说清楚了，没有的是哪一种学习。"},
+ "oldbuild":{"o7": {"pos": "应该保护，尤其是有历史的。", "p": [["支持保护：老房子让人看到以前的生活", ["书上的历史只有字和图，离自己很远，看完就忘。", "走进老房子，能看到以前的厨房有多小、几个人睡一张床，自然会拿来和现在比。", "这种感受书给不了，房子一拆，后来的人就只能靠想象，所以应该留下来。"], "孩子在老房子里看到水井，会问以前没有自来水，大家怎么洗澡。", "Old buildings show people how others lived in the past.", ["see history with their own eyes", "walk along the old streets"], "问一句：书上也有历史，为什么还要留房子？"], ["支持拆掉：住的人不方便，也不安全", ["很多老房子没有电梯，水管和电线也用了几十年，经常坏。", "年纪大的人上下楼很难，修一次又很贵，只能将就着住。", "对他们来说，安全和方便比好看重要，而且同一块地盖新楼，能多住很多人。"], "住在六楼又没有电梯的老人，可能一周只下楼一次。", "Some old buildings are inconvenient and unsafe to live in.", ["without a lift", "house more families"], "换成住在里面的人想：他最想要什么？"]], "con": null}, "o9": {"pos": "拿不准的先留下来，并且让它有人用；实在用不了的再拆。", "p": [["支持保护：拆掉以后，没有办法重来", ["留着一栋没用的房子，以后随时可以再拆；拆了一栋有价值的，就再也没有了。", "照着图纸重新盖，看上去一样，但是没有人真的在里面生活过，大家也不当它是历史。", "两种错误的后果不一样大，拿不准的时候，应该先留下来。"], "有些城市拆了老街，又盖一条“仿古街”，卖的东西和别处一样，本地人很少去。", "Once an old building is gone, it cannot be brought back.", ["a decision that cannot be undone", "a copy of the original"], "比较两种做错的后果：拆错了，和留错了，哪个更严重？"], ["支持拆掉：没有人用的老房子，留着也会坏", ["关着门的房子没有人住，也没有人修，几年就会漏水、长霉。", "每年花钱维护，却没有人进去过，这笔钱本来可以给还住着人的旧楼装电梯。", "真正的问题不是留还是拆，是有没有人用。能改成咖啡馆、图书馆的就改，实在用不了的才拆。"], "旧厂房改成书店以后，每天都有人来，赚的钱也能用来修房子。", "Buildings that nobody uses will fall apart even if they are protected.", ["stand empty for years", "be turned into a library or a café"], "抓住“保护”这个词问：锁起来，算不算保护？"]], "con": null}, "diff": "7 分是一边说好、一边说不好。9 分找到了判断的标准：做错了能不能补救，有没有人在用，所以立场更清楚。"}
 };
 /* 空话：出现就要求重写 */
 const TH_EMPTY = /促进社会(的)?(发展|进步|和谐)|具有(重要|深远|重大)|至关重要|综合素质|全面发展|可持续发展|美好(的)?(未来|明天)|提升(生活|幸福)(质量|感)|身心健康发展|正能量|多元化发展|社会各界|共同努力|不可或缺|推动.{0,6}(进步|发展)|丰富(了)?.{0,4}精神(世界|生活)|开阔(了)?(视野|眼界)|增强.{0,6}(意识|凝聚力)|有利于.{0,8}(发展|成长)/;
@@ -2552,7 +2530,7 @@ const root = $('#panel-gram'), holder = $('#gBody');
 const within = el => q => el.querySelector(q);   /* 每个页面只在自己里面找元素，切走时也不会丢 */
 const dkey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
 const addDays = (k, n) => { const [y,m,d] = k.split('-').map(Number); return dkey(new Date(y, m-1, d+n, 12).getTime()); };
-const blank = () => ({it:{}, custom:[], extra:{}, days:{}, today:null, checks:[], runs:[], draft:'', sub:{}, did:{}, focus:null, mix:null, tn:{}, tng:{}, tell:[], self:null, stg:null, sk:{}});
+const blank = () => ({it:{}, custom:[], extra:{}, days:{}, today:null, checks:[], runs:[], draft:'', sub:{}, did:{}, focus:null, mix:null, more:{}, ln:null, tn:{}, tng:{}, tell:[], self:null, stg:null, sk:{}});
 const load = () => Object.assign(blank(), LS.get(KEYS.gram, {}));
 let S = load();
 const save = () => { if(window.EOL_IMPORTED) return; S.ts = Date.now(); LS.set(KEYS.gram, S); };
@@ -2909,14 +2887,14 @@ function practice(box, q, onResult, onNext, nextText = '下一题', saved = null
 }
 
 async function genMore(r){
-  const g = await ask(`你给雅思考生出中译英题，用来练一个固定的语法点。只输出 JSON：{"items":[{"zh":"自然的中文句子","plain":"同一个意思的大白话，谁做了什么","en":"正确自然的英文"}]}，正好 3 条。\n- 英文必须用到要练的规则，8 到 16 个词，语法完全正确。\n- 话题从教育、科技、环境、城市、健康、工作、旅行里选，三条话题不同。\n- 不要和已有句子重复。`, `规则：${r.name}（${r.tip}）\n学习者以前的错句：${r.mine}\n已有句子：${variants(r).map(v => v[v.length-1]).join(' / ')}`);
+  const g = await ask(`你给雅思考生出中译英题，用来练一个固定的语法点。只输出 JSON：{"items":[{"zh":"自然的中文句子","plain":"同一个意思的大白话，谁做了什么","en":"正确自然的英文"}]}，正好 3 条。\n- 英文必须用到要练的规则，8 到 16 个词，语法完全正确。\n- 话题从教育、科技、环境、城市、健康、工作、旅行里选，三条话题不同。\n- 不要和已有句子重复，场景、人物和动词都要换。`, `规则：${r.name}（${r.tip}）\n学习者以前的错句：${r.mine}\n已有句子：${variants(r).map(v => v[v.length-1]).join(' / ')}`);
   const add = (g.items || []).filter(x => x && x.zh && x.en).slice(0,3).map(x => r.k === 'zh' ? [x.zh, x.plain || x.zh, x.en] : [x.zh, x.en]);
   if(!add.length) throw new Error('没有生成可用的句子');
   S.extra[r.id] = (S.extra[r.id] || []).concat(add).slice(-12); save(); return add.length;
 }
 /* 只有一句的条目，练过一次后在后台补几句新的，下次就能换场景 */
 const making = new Set();
-function topUp(r){ if(!hasKey() || variants(r).length > 2 || !variants(r)[0][0] || making.has(r.id)) return; making.add(r.id); genMore(r).catch(() => {}).finally(() => making.delete(r.id)); }
+function topUp(r){ if(!r || !hasKey() || !variants(r)[0][0] || unseen(r).length || making.has(r.id)) return; making.add(r.id); genMore(r).catch(() => {}).finally(() => making.delete(r.id)); }
 
 /* 每 100 词错几个动词：写作来自安检，口语来自「讲往事」的第一遍 */
 const VERB_T = ['主谓一致和时态','动词搭配','一句一个谓语'];
@@ -2936,7 +2914,7 @@ function buildToday(){
   if(S.today && S.today.d === t) return;
   const pick = (list, n) => {
     const due = list.filter(r => prog(r.id).n && prog(r.id).due <= t).sort((a,b) => prog(a.id).step - prog(b.id).step || (prog(a.id).due < prog(b.id).due ? -1 : 1));
-    const fresh = list.filter(r => !prog(r.id).n), mineNew = fresh.filter(r => r.id[0] === 'M');
+    const fresh = list.filter(r => !prog(r.id).n).map(r => [r, (r.n || 1) + Math.random() * 3]).sort((a, b) => b[1] - a[1]).map(z => z[0]), mineNew = fresh.filter(r => r.id[0] === 'M');
     /* 自己加的新错句每天最多先进 2 条，免得把高频错误挤掉 */
     return due.concat(mineNew.slice(0, 2), fresh.filter(r => r.id[0] !== 'M'), mineNew.slice(2)).slice(0, n).map(r => r.id);
   };
@@ -2965,6 +2943,15 @@ function record(id, ok, info){
 /* 需要用到指定结构的题，题目里先说清楚；其余的不指定写法，写对就算对 */
 const SAY = {R01:'请用 appreciate 或 grateful 来写', R02:'请用 understand 来写', R03:'请用 easy 来写', R04:'请用 avoid 来写', R05:'请从 after / before / without 里选一个来写', R08:'请用 one of 来写', R10:'请用一般现在时，不用 can / may'};
 const sayOf = r => SAY[r.id] || (r.id[0] !== 'M' && prog(r.id).tell && r.k !== 'zh' ? '这题要练：' + r.name : '');
+/* 没见过的句子先出，写错过的点也换新句子考，不再出原句 */
+const unseen = r => variants(r).filter(v => v[0] && did(r, v) === undefined);
+const wantNew = r => !!(r && hasKey() && variants(r)[0] && variants(r)[0][0] && !unseen(r).length);
+/* 句子都见过了：先让 AI 出新的，等不到就用旧的 */
+function withNew(box, r, need, then){
+  if(!need){ then(); return; }
+  box.innerHTML = '<p class="muted" style="margin:0;">这个点的句子都见过了，正在出新的…</p>'; let end = false; const fin = () => { if(end) return; end = true; if(box.isConnected || !box.parentNode) then(); };
+  setTimeout(fin, 25000); genMore(r).then(fin, fin);
+}
 const freeOf = r => !sayOf(r) && (r.k === 'zh' || ['一句一个谓语','单复数和冠词','主谓一致和时态'].includes(r.t));
 const itemTop = (r, v) => {
   const fixMode = !v[0];
@@ -2974,7 +2961,7 @@ const itemTop = (r, v) => {
 const did = (r, v) => (S.did[r.id] || {})[v[0]];
 const mark = (r, q, ok) => { if(!q.zh) return; (S.did[r.id] = S.did[r.id] || {})[q.zh] = ok ? 1 : 0; };
 function qOf(r, pick){
-  const vs = variants(r), v = pick || vs.find(x => x[0] && did(r, x) !== 1) || vs[prog(r.id).n % vs.length], zh = r.k === 'zh' && v.length > 2;
+  const vs = variants(r), v = pick || unseen(r)[0] || vs.find(x => x[0] && did(r, x) === 0) || vs[prog(r.id).n % vs.length], zh = r.k === 'zh' && v.length > 2;
   return {top:itemTop(r, v), zh:v[0], say:v[0] ? sayOf(r) : '', free:!v[0] || freeOf(r), ruleName:r.name, tip:r.tip, why:GRAM_WHY[r.id], plain: zh ? v[1] : '', refs: zh ? v.slice(2) : v.slice(1), prompt: v[0] ? '把中文写成英文：' + v[0] : '改正这句英文：' + r.mine, ph: v[0] ? '写成英文' : '写出改正后的句子'};
 }
 function viewToday(body){
@@ -3004,10 +2991,14 @@ function viewToday(body){
   }
   if(!r){ T.i++; T.cur = null; save(); viewToday(body); return; }
   const kept = T.cur && T.cur.i === T.i ? T.cur : null;   /* 批改过还没点下一题：恢复当时的题目和讲解 */
+  withNew(box, r, !kept && !(T.typed && T.typed.i === T.i && T.typed.v) && T.tried !== T.i && wantNew(r), () => {
+  T.tried = T.i; if(S.today !== T) return;
   const q = kept ? kept.q : qOf(r);
   practice(box, q, (ok, info) => { if(info.g) T.cur = {i:T.i, ans:info.ans, hint:info.hint, g:info.g, q}; record(r.id, ok, info); mark(r, q, ok); if(ok) T.ok++; S.days[dkey()] = (S.days[dkey()] || 0) + 1; save(); topUp(r); }, step, T.i + 1 >= total ? '完成' : '下一题', kept);
   const an = $('#gAns');       /* 还没提交的内容也留着 */
   if(!kept){ if(T.typed && T.typed.i === T.i) an.value = T.typed.v; an.addEventListener('input', () => { T.typed = {i:T.i, v:an.value}; clearTimeout(an._t); an._t = setTimeout(save, 400); }); an.addEventListener('blur', save); }
+  topUp(rule(T.ids[T.i + 1]));   /* 下一题的新句子先备好 */
+  });
 }
 
 /* ---------- 交卷前安检 ---------- */
@@ -3449,6 +3440,36 @@ async function copy(text, btn){
 /* ---------- 专项 ---------- */
 const SUBS = [['tns','时态填空'],['tell','讲往事'],['cat','按类练语法'],['tense','口语时态三连'],['up','句子升级'],['t1','小作文句子'],['lis','听力填空词形']];
 let sub = 'tns';
+/* 内置的题 + AI 新出的题。做完一轮不再从头来，接着出新的 */
+const BUILT = {up:() => GRAM_UP, t1:() => GRAM_T1, tense:() => GRAM_TENSE, tell:() => GRAM_TELL, lis:() => GRAM_LIS, tns:() => TN};
+const bank = k => BUILT[k]().concat((S.more || {})[k] || []);
+const okS = (x, ...k) => x && k.every(z => typeof x[z] === 'string' && x[z].trim());
+const GENS = {
+  up:{n:5, key:x => x.a + ' ' + x.b, ok:x => okS(x, 'need', 'a', 'b', 'tip') && Array.isArray(x.ref) && x.ref.length, how:'给雅思考生出“两句合成一句”的题。a 和 b 是两个简单英文句子，need 是必须用的连接方式（although、which、so that、because of、while、not only…but also、by doing、despite 等，每题不同），ref 是 1 到 2 个正确答案，tip 用中文说这个结构最容易错在哪，30 字以内。'},
+  t1:{n:5, key:x => x.zh + ' ' + x.ref[0], ok:x => okS(x, 'zh', 'rule', 'tip') && Array.isArray(x.ref) && x.ref.length && Array.isArray(x.d) && x.d.length > 1 && x.d.every(z => Array.isArray(z) && z.length === x.d[0].length && z.length < 6), how:'给雅思小作文出“看数据写一句”的题。d 是一张小表，第一行是表头，每行格数一样，数字用字符串；zh 是中文要求，以“写一句：”开头，要和数据完全对得上；ref 是 1 到 2 个正确的英文句子，数字和表里一致；rule 是用到的句型和时态；tip 用中文说容易错的地方，30 字以内。增减、比较、倍数、占比、预测轮着出。'},
+  tense:{n:4, key:x => x.q.join(' '), ok:x => okS(x, 'zh') && Array.isArray(x.q) && x.q.length === 3 && x.q.every(z => typeof z === 'string'), how:'给雅思口语出“同一个话题连答三问”的题。zh 是话题，四个字以内；q 正好三个英文问题：第一个问现在的习惯，第二个问过去的一次经历，第三个问变化或者将来。'},
+  tell:{n:5, key:x => x.en, ok:x => okS(x, 'zh', 'en') && Array.isArray(x.c) && x.c.length >= 3, how:'给雅思口语第二部分出“讲一件往事”的题。en 是英文题目，以 Describe 开头，只能是过去发生的事；zh 是中文题目，12 字以内；c 是三个中文提示，每个 12 字以内，按事情发展的顺序。'},
+  lis:{n:10, key:x => x.s, ok:x => okS(x, 's', 'b', 'a', 'p', 'w') && x.s.split('____').length === 2 && !/\s/.test(x.a) && x.a !== x.b, how:'给雅思听力填空出“把词改成正确形式”的题。s 是英文句子，空格写成四个下划线 ____，像听力笔记或导览里会出现的句子；b 是给出的词，a 是能填进空里的唯一正确形式，一个词，小写，和 b 不同；看空格前后的词就能确定答案，不能有两种填法；p 是词性，比如“复数名词”“形容词”“动词 ing”；w 用中文说依据是哪个词，30 字以内。复数、名词、形容词、副词、ing、过去分词轮着出。'},
+  tns:{n:4, key:x => x.s, ok:x => { if(!okS(x, 's', 'zh') || !(TN_SIT[x.g] || x.g === 'mix')) return false; const {bl} = tnParse(x); return bl.length > 2 && bl.length < 6 && bl.length === (x.s.match(/\{/g) || []).length && bl.every(z => z.a.every(y => /^[a-z' ]+$/i.test(y))); }, how:'给雅思考生出“动词填空”短文。s 是两到四句英文，里面有 3 到 5 个空，每个空写成 {动词原形|答案|理由}：答案有几种都对时用 / 分开；理由用中文说时间词或主语是什么，30 字以内，不写答案；否定写成 {not allow|did not allow|…}。短文里必须有时间词或者上下文，让每个空的时态能确定。zh 是全文的中文。g 是类别代号。'}
+};
+const genIng = {};
+function genBank(k, extra = ''){
+  if(genIng[k]) return genIng[k]; const G0 = GENS[k], had = bank(k);
+  return genIng[k] = (async () => {
+    if(!hasKey()) throw new Error('要先在右上角填 DeepSeek API Key，才能出新题');
+    const eg = BUILT[k]().slice(0, 2).map(x => { const o = Object.assign({}, x); delete o.id; return o; }), g = await ask(`你是雅思老师。${G0.how}\n只输出 JSON：{"items":[…]}，正好 ${G0.n} 条，每条的格式和示范一样。不要和已经出过的重复，场景也要换。`, `示范：${JSON.stringify(eg)}\n${extra}已经出过：\n${had.slice(-45).map(x => G0.key(x).slice(0, 90)).join('\n')}`, 5000);
+    const old = new Set(had.map(x => norm(G0.key(x)))); let l = (Array.isArray(g.items) ? g.items : []).filter(x => { try{ return G0.ok(x) && !old.has(norm(G0.key(x))); }catch(e){ return false; } }).slice(0, G0.n);
+    /* 填空题让 AI 不看答案再做一遍，对不上的说明答案不唯一，不要 */
+    if(l.length && k === 'lis'){ const c = await ask('把括号里的词改成能填进空里的正确形式。只输出 JSON：{"a":["答案",…]}，顺序和题目一致。', l.map((x, i) => `${i + 1}. ${x.s}（${x.b}）`).join('\n'), 800); l = l.filter((x, i) => [x.a, x.a2].includes(String((c.a || [])[i] || '').trim().toLowerCase())); }
+    if(l.length && k === 'tns'){ const c = await ask('把每段英文里括号中的动词改成正确的形式。只输出 JSON：{"p":[["第一段第一空","第一段第二空"],["第二段第一空"]]}，顺序和题目一致，每空只写动词部分。', l.map((x, i) => `${i + 1}. ${x.s.replace(/\{([^|}]+)\|[^}]+\}/g, '($1)')}`).join('\n'), 1500); l = l.filter((x, i) => tnParse(x).bl.every((z, m) => tnOk(String(((c.p || [])[i] || [])[m] || ''), z))); }
+    if(!l.length) throw new Error('这次出的题不合格，再试一次');
+    const t = Date.now(); S.more = S.more || {}; S.more[k] = (S.more[k] || []).concat(l.map((x, i) => Object.assign({}, x, {id:'A' + t + '-' + i}))); save(); return l.length;
+  })().finally(() => { delete genIng[k]; });
+}
+/* 题做完了：自动出新的；没成功就让她选再试，或者重做旧题 */
+function outOf(box, k, redo, old, extra){
+  const go1 = () => { box.innerHTML = `<div class="g-h">已有的题都做完了</div><p class="muted" style="margin:0;">正在出新题，大约半分钟…</p>`; genBank(k, extra).then(() => redo(), e => { box.innerHTML = `<div class="g-h">已有的题都做完了</div><p class="muted" style="margin:0;">${esc(/Key|不合格/.test(e.message) ? e.message : why(String(e.message || e)))}。</p><div class="row g-act"><button class="btn" data-a>出新题</button><button class="btn secondary" data-b>把做过的再做一遍</button></div>`; box.querySelector('[data-a]').onclick = go1; box.querySelector('[data-b]').onclick = old; }); }; go1();
+}
 function nextIdx(key, len){ const i = (S.sub[key] || 0) % len; return i; }
 const bump = key => { S.sub[key] = (S.sub[key] || 0) + 1; delete S.sk[key]; save(); };
 const keepOf = (key, len) => { const i = nextIdx(key, len), z = S.sk[key]; return z && z.i === i ? z : (S.sk[key] = {i}); };
@@ -3466,7 +3487,8 @@ function viewSpec(body){
   showSub(body);
 }
 function showSub(body, fresh){
-  if(fresh || !specPages[sub]){ const p = specPages[sub] = document.createElement('div'); ({up:specUp, lis:specLis, tense:specTense, t1:specT1, tns:specFill, tell:specTell, cat:specCat})[sub](p, () => { bump(sub); showSub(body, true); }); }
+  if(fresh || !specPages[sub]){ const p = specPages[sub] = document.createElement('div'); const k = sub, again = () => { if(sub === k) showSub(body, true); else delete specPages[k]; }, run = () => ({up:specUp, lis:specLis, tense:specTense, t1:specT1, tns:specFill, tell:specTell, cat:specCat})[k](p, () => { bump(k); again(); });
+    if(['up','t1','tense','tell'].includes(k)){ const n = bank(k).length; if((S.sub[k] || 0) >= n){ S.sub[k] = n; outOf(p, k, again, () => { S.sub[k] = 0; delete S.sk[k]; save(); again(); }); } else { run(); if((S.sub[k] || 0) >= n - 1 && hasKey()) genBank(k).catch(() => {}); } } else run(); }
   body.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === sub));
   const hd = body.querySelector('[data-hold]'); hd.className = sub === 'cat' && S.mix ? '' : 'card'; hd.replaceChildren(specPages[sub]);
   requestAnimationFrame(() => { const on = body.querySelector('.on'); on.parentNode.scrollLeft = Math.max(0, on.offsetLeft - 60); });
@@ -3474,8 +3496,8 @@ function showSub(body, fresh){
 const count = (key, len) => `<span class="g-tag">${nextIdx(key, len) + 1} / ${len}</span>`;
 function specUp(box, next){
   const $ = within(box);
-  const x = GRAM_UP[nextIdx('up', GRAM_UP.length)];
-  drill(box, 'up', GRAM_UP.length, {top:count('up', GRAM_UP.length) + `<div class="g-sent" style="margin-top:8px;">${esc(x.a)}<br>${esc(x.b)}</div><div class="g-box tip" style="margin-top:10px;">用 <b>${esc(x.need)}</b> 合成一句</div>`,
+  const x = bank('up')[nextIdx('up', bank('up').length)];
+  drill(box, 'up', bank('up').length, {top:count('up', bank('up').length) + `<div class="g-sent" style="margin-top:8px;">${esc(x.a)}<br>${esc(x.b)}</div><div class="g-box tip" style="margin-top:10px;">用 <b>${esc(x.need)}</b> 合成一句</div>`,
     say:'请用 ' + x.need + ' 合成一句', ruleName:'用 ' + x.need + ' 合成一句', tip:x.tip, refs:x.ref, prompt:`把两句合成一句，必须用 ${x.need}：${x.a} ${x.b}`, ph:'写出合并后的句子'}, next);
 }
 const STORY_SYS = `你是雅思口语老师。学习者用英语讲了一件过去的事，下面是文字稿。你只看动词：时态、主谓一致、动词形式，以及多了或少了动词。
@@ -3502,7 +3524,7 @@ async function tellStart(btn, ta, done){
   mr.start(1000); tellRec = {stop}; tick();
 }
 function specTell(box, next){
-  const N = GRAM_TELL.length, x = GRAM_TELL[nextIdx('tell', N)], K = keepOf('tell', N); K.r = K.r || 0; K.t = K.t || ['', '', '']; K.g = K.g || [];
+  const N = bank('tell').length, x = bank('tell')[nextIdx('tell', N)], K = keepOf('tell', N); K.r = K.r || 0; K.t = K.t || ['', '', '']; K.g = K.g || [];
   const r = K.r, G = K.g[r], coarse = window.matchMedia('(pointer:coarse)').matches, au = K.i + '-' + r, can = !!(navigator.mediaDevices && window.MediaRecorder), again = () => { tellStop(); specTell(box, next); };
   const sum = K.g.map((g, i) => `<span class="${i === r ? 'on' : ''}">第 ${i + 1} 遍 <b>错 ${g.f.length} 个</b> · ${g.w} 词</span>`).join('');
   box.innerHTML = count('tell', N) + `<div class="g-h" style="margin-top:8px;">${esc(x.zh)}</div><div class="g-sent" style="margin:4px 0;">${esc(x.en)}</div><p class="muted" style="margin:0;">可以讲：${x.c.map(esc).join('、')}</p>${sum ? `<div class="g-rounds">${sum}</div>` : ''}
@@ -3534,16 +3556,24 @@ function specTell(box, next){
 }
 function specT1(box, next){
   const $ = within(box);
-  const x = GRAM_T1[nextIdx('t1', GRAM_T1.length)];
-  drill(box, 't1', GRAM_T1.length, {top:count('t1', GRAM_T1.length) + `<div class="g-zh">${esc(x.zh)}</div><div class="g-scroll"><table class="g-data">${x.d.map(r => '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('')}</table></div>`,
+  const x = bank('t1')[nextIdx('t1', bank('t1').length)];
+  drill(box, 't1', bank('t1').length, {top:count('t1', bank('t1').length) + `<div class="g-zh">${esc(x.zh)}</div><div class="g-scroll"><table class="g-data">${x.d.map(r => '<tr>' + r.map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('')}</table></div>`,
     free:true, ruleName:x.rule, tip:x.tip, refs:x.ref, prompt:`${x.zh} 数据：${x.d.map(r => r.join('，')).join('；')}`, ph:'用英文写一句'}, next);
 }
+/* 每题的对错单独记：没做过的先出，写错的隔天再来一次 */
+const lnInit = () => { if(S.ln) return; S.ln = {}; GRAM_LIS.slice(0, Math.min(22, S.sub.lis || 0)).forEach(x => { S.ln[x.s] = {ok:1, at:0, last:'', due:'9'}; }); };
 function specLis(box, next){
-  const x = GRAM_LIS[nextIdx('lis', GRAM_LIS.length)], K = keepOf('lis', GRAM_LIS.length), ok = () => [x.a, x.a2].includes((K.v || '').trim().toLowerCase()), end = K.n > 0 && (K.n > 1 || ok()), [l, r] = x.s.split('____');
-  box.innerHTML = count('lis', GRAM_LIS.length) + `<div class="g-h" style="margin-top:8px;">把词改成能填进去的形式</div><p class="muted" style="margin:0;">看空前后的词，想清楚要不要加 s、要不要换词性。</p><div class="g-fill">${esc(l)}<span class="g-bl"><input type="text" id="gL" aria-label="填空，给出的词是 ${esc(x.b)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:15ch"><small>${esc(x.b)}</small></span>${esc(r)}</div><div data-o></div><div class="row g-act"><button class="btn" data-k>${end ? '下一题' : K.n ? '再检查一次' : '检查'}</button></div>`;
+  lnInit(); const B = bank('lis'), t = dkey(); let K = S.sk.lis;
+  if(!K || !K.s || !B.some(z => z.s === K.s)){
+    const w = B.filter(z => S.ln[z.s] && !S.ln[z.s].ok && S.ln[z.s].due <= t).sort((a, b) => S.ln[a.s].at - S.ln[b.s].at)[0], z = w || B.find(y => !S.ln[y.s]);
+    if(!z){ outOf(box, 'lis', () => specLis(box, next), () => { S.ln = {}; save(); specLis(box, next); }); return; }
+    K = S.sk.lis = {s:z.s, w:!!w}; save(); if(B.filter(y => !S.ln[y.s]).length < 3 && hasKey()) genBank('lis').catch(() => {});
+  }
+  const x = B.find(z => z.s === K.s), redo = K.w, ok = () => [x.a, x.a2].includes((K.v || '').trim().toLowerCase()), end = K.n > 0 && (K.n > 1 || ok()), [l, r] = x.s.split('____');
+  box.innerHTML = `<span class="g-tag">做过 ${Object.keys(S.ln).length} / ${bank('lis').length}${redo ? ' · 上次写错的' : ''}</span><div class="g-h" style="margin-top:8px;">把词改成能填进去的形式</div><p class="muted" style="margin:0;">看空前后的词，想清楚要不要加 s、要不要换词性。</p><div class="g-fill">${esc(l)}<span class="g-bl"><input type="text" id="gL" aria-label="填空，给出的词是 ${esc(x.b)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:15ch"><small>${esc(x.b)}</small></span>${esc(r)}</div><div data-o></div><div class="row g-act"><button class="btn" data-k>${end ? '下一题' : K.n ? '再检查一次' : '检查'}</button></div>`;
   const e = box.querySelector('#gL'), o = box.querySelector('[data-o]'), b = box.querySelector('[data-k]'); e.value = K.v || ''; e.oninput = () => { K.v = e.value; e.classList.remove('n'); clearTimeout(e._t); e._t = setTimeout(save, 400); }; e.onblur = save; e.onkeydown = z => { if(z.key === 'Enter' && !z.isComposing) b.click(); };
   if(K.n){ e.classList.add(ok() ? 'y' : 'n'); e.readOnly = end; o.innerHTML = end ? `<div class="g-box ${K.n === 1 ? 'ok' : 'bad'}"><h4>${K.n === 1 ? '写对了' : '答案：' + esc(x.a)}</h4>这里要填${esc(x.p)}。${esc(x.w)}</div>` : `<div class="g-box tip"><h4>还不对</h4>这里要填${esc(x.p)}，再写一次。拼写也看一下。</div>`; }
-  b.onclick = () => { if(end){ next(); return; } K.v = e.value.trim(); if(!K.v){ e.focus(); return; } if(!K.n) S.days[dkey()] = (S.days[dkey()] || 0) + 1; K.n = (K.n || 0) + 1; save(); specLis(box, next); };
+  b.onclick = () => { if(end){ S.sk.lis = null; save(); specLis(box, next); return; } K.v = e.value.trim(); if(!K.v){ e.focus(); return; } if(!K.n) S.days[dkey()] = (S.days[dkey()] || 0) + 1; K.n = (K.n || 0) + 1; if(K.n === 1){ const g = ok(); S.ln[x.s] = {ok:g ? 1 : 0, at:Date.now(), last:dkey(), due:g ? '9' : addDays(dkey(), 1)}; } save(); specLis(box, next); };
 }
 const TENSE_SYS = `你是雅思口语老师，只检查三段口语回答里的时态和动词形式。
 ${STRICT}
@@ -3552,13 +3582,13 @@ ${STRICT}
 输出：{"answers":[{"n":1,"ok":true或false,"fixes":[{"wrong":"原文片段","right":"改正","why":"结合这句话说清楚为什么要用这个时态，30 到 60 字"}]}]}，三段都要有。`;
 function specTense(box, next){
   const $ = within(box);
-  const x = GRAM_TENSE[nextIdx('tense', GRAM_TENSE.length)];
-  box.innerHTML = count('tense', GRAM_TENSE.length) + `<div class="g-h" style="margin-top:8px;">话题：${esc(x.zh)}</div><p class="muted" style="margin:0;">同一个话题连答三问，每问两三句，时态跟着问题换。语音输入有时会自动把语法改对，所以以你实际说的为准。</p>` +
+  const x = bank('tense')[nextIdx('tense', bank('tense').length)];
+  box.innerHTML = count('tense', bank('tense').length) + `<div class="g-h" style="margin-top:8px;">话题：${esc(x.zh)}</div><p class="muted" style="margin:0;">同一个话题连答三问，每问两三句，时态跟着问题换。语音输入有时会自动把语法改对，所以以你实际说的为准。</p>` +
     x.q.map((q,i) => `<label class="g-lab" for="gT${i}" style="font-size:15.5px;color:#4a4540;font-weight:600;">${i+1}. ${esc(q)}</label><textarea id="gT${i}" style="min-height:84px;" spellcheck="false" autocorrect="off"></textarea><button class="btn small secondary" data-mic="${i}" style="margin-top:6px;">🎤 语音输入</button><div id="gTo${i}"></div>`).join('') +
     `<div class="row g-act"><button class="btn" id="gGo">检查时态</button><button class="btn secondary" id="gNx">换一个话题</button></div><div id="gOut"></div>`;
   box.querySelectorAll('[data-mic]').forEach(b => speech(b, $('#gT' + b.dataset.mic)));
   $('#gNx').onclick = next;
-  const K = keepOf('tense', GRAM_TENSE.length); K.a = K.a || ['', '', ''];
+  const K = keepOf('tense', bank('tense').length); K.a = K.a || ['', '', ''];
   const showT = (g, a) => { a.forEach((t,i) => { if(!t){ $('#gTo' + i).innerHTML = ''; return; } const r = (g.answers || []).find(z => +z.n === i+1) || (g.answers || [])[i] || {}, f = cleanFix(r.fixes, t);
       $('#gTo' + i).innerHTML = `<div class="g-box ${f.length ? 'bad' : 'ok'}"><h4>${f.length ? '时态要改' : '时态没问题'}</h4>${f.map(z => `<div class="g-fix"><s>${esc(z.wrong)}</s> → <b>${esc(z.right)}</b><br>${esc(z.why)}</div>`).join('') || esc(GRAM_TENSE_TAG[i])}</div>`; });
     const o = $('#gOut'), log = K.qa || (K.qa = []); o.innerHTML = '<p class="muted">有改动的那一问，不看稿子再说一遍。</p>';
@@ -3596,7 +3626,7 @@ const CATS = ['主谓一致和时态','单复数和冠词','一句一个谓语',
 const catRules = t => allRules().filter(r => r.t === t && variants(r)[0]), badOf = r => (prog(r.id).bad || 0) * 2 + (r.n || 1) - 1 + Object.values(S.did[r.id] || {}).filter(x => x === 0).length * 3;
 function startMix(t){
   const last = new Set(S.mix ? S.mix.list.map(x => x.id) : []), l = catRules(t).map(r => ({r, k:badOf(r) - (last.has(r.id) && !Object.values(S.did[r.id] || {}).includes(0) ? 50 : 0) - (prog(r.id).step || 0) * 2 - Object.keys(S.did[r.id] || {}).length + Math.random()})).sort((a, b) => b.k - a.k).slice(0, 5).map(z => z.r);
-  S.mix = {t, i:0, ok:0, cur:null, list:l.map(r => { const vs = variants(r); return {id:r.id, v:vs.find(v => did(r, v) === 0) || vs.find(v => did(r, v) === undefined) || vs[Math.floor(Math.random() * vs.length)]}; })}; save();
+  S.mix = {t, i:0, ok:0, cur:null, list:l.map(r => { const vs = variants(r), u = unseen(r)[0]; return {id:r.id, nv:!u, v:u || vs.find(v => did(r, v) === 0) || vs[Math.floor(Math.random() * vs.length)]}; })}; save();
 }
 function specCat(box){
   const again = () => { delete specPages.cat; if(pages.spec) showSub(pages.spec); };
@@ -3616,12 +3646,14 @@ const tnNear = (v, x) => { const u = tnN(v), one = s => tnN(s).replace(/\b(?:hav
   return ''; };
 const tnAll = p => { const {bl, seg} = tnParse(p); return seg.map((t, i) => esc(t) + (bl[i] ? `<b>${esc(bl[i].a[0])}</b>` : '')).join(''); };
 function tnPick(){
-  const f = S.sk.tnf, t = dkey(), l = TN.filter(p => !f || p.g === f), P = id => S.tn[id];
-  return l.filter(p => P(p.id) && P(p.id).due <= t && P(p.id).last !== t).sort((a, b) => P(a.id).ok - P(b.id).ok || (P(a.id).due < P(b.id).due ? -1 : 1))[0] || l.find(p => !P(p.id)) || l.slice().sort((a, b) => (P(a.id).at || 0) - (P(b.id).at || 0))[0];
+  const f = S.sk.tnf, t = dkey(), l = bank('tns').filter(p => !f || p.g === f), P = id => S.tn[id];
+  return l.filter(p => P(p.id) && !P(p.id).ok && P(p.id).due <= t && P(p.id).last !== t).sort((a, b) => P(a.id).at - P(b.id).at)[0] || l.find(p => !P(p.id));
 }
 function specFill(box){
-  if(!S.sk.tn || !TN.some(p => p.id === S.sk.tn.id)) { S.sk.tn = {id:tnPick().id, v:[], n:0, ok:[], qa:[]}; save(); }
-  const K = S.sk.tn, p = TN.find(z => z.id === K.id), {bl, seg} = tnParse(p), f = S.sk.tnf, right = i => tnOk(K.v[i] || '', bl[i]), end = K.n > 0 && (K.n > 1 || bl.every((x, i) => right(i)));
+  if(!S.sk.tn || !bank('tns').some(p => p.id === S.sk.tn.id)){ const f = S.sk.tnf, z = tnPick(), ex = f ? `这次 g 都用 "${f}"：${TN_SIT[f].n}，${TN_SIT[f].w}，${TN_SIT[f].f}。\n` : `g 从这些里选，每条不同：${Object.entries(TN_SIT).map(([k, y]) => k + '=' + y.n).join('；')}；mix=混合。\n`;
+    if(!z){ outOf(box, 'tns', () => specFill(box), () => { bank('tns').forEach(p => { if(!f || p.g === f) delete S.tn[p.id]; }); save(); specFill(box); }, ex); if(f){ box.insertAdjacentHTML('beforeend', '<div class="g-links left"><button data-mix>换回混合</button></div>'); const m = box.querySelector('[data-mix]'); m.onclick = () => { S.sk.tnf = null; save(); specFill(box); }; } return; }
+    S.sk.tn = {id:z.id, v:[], n:0, ok:[], qa:[]}; save(); if(!f && bank('tns').filter(p => !S.tn[p.id]).length < 3 && hasKey()) genBank('tns', ex).catch(() => {}); }
+  const K = S.sk.tn, p = bank('tns').find(z => z.id === K.id), {bl, seg} = tnParse(p), f = S.sk.tnf, right = i => tnOk(K.v[i] || '', bl[i]), end = K.n > 0 && (K.n > 1 || bl.every((x, i) => right(i)));
   const redo = top => { specFill(box); if(top) window.scrollTo(0, 0); }, pct = g => { const z = S.tng[g]; return z ? `第一次就对 ${z[0]} / ${z[1]}` : '还没练'; };
   box.innerHTML = `<div class="g-top"><div class="g-h" style="margin:0;">把动词填成对的时态</div></div><p class="muted" style="margin:4px 0 0;">先找时间词，再填。有的要加 have、will，有的要用被动。</p>
     ${f ? `<div class="g-links left"><button data-f="">只练「${esc(TN_SIT[f].n)}」中，换回混合</button></div>` : ''}
@@ -3637,7 +3669,7 @@ function specFill(box){
   const chk = box.querySelector('[data-ok]'); if(chk) chk.onclick = () => {
     ins.forEach((e, i) => { K.v[i] = e.value.trim(); }); const miss = ins.find((e, i) => !K.v[i]); if(miss){ miss.focus(); o.innerHTML = '<div class="g-box tip">还有空没填。拿不准也先填一个。</div>'; return; }
     if(!K.n){ K.ok = bl.map((x, i) => right(i)); const g = p.g, z = S.tng[g] || [0, 0], all = K.ok.every(Boolean), was = S.tn[p.id] || {n:0, ok:0}; if(TN_SIT[g]) S.tng[g] = [z[0] + K.ok.filter(Boolean).length, z[1] + bl.length];
-      const ok = all ? was.ok + 1 : 0; S.tn[p.id] = {n:was.n + 1, ok, last:dkey(), at:Date.now(), due:addDays(dkey(), all ? [3, 7, 21][Math.min(ok - 1, 2)] : 1)}; S.days[dkey()] = (S.days[dkey()] || 0) + 1; }
+      const ok = all ? was.ok + 1 : 0; S.tn[p.id] = {n:was.n + 1, ok, last:dkey(), at:Date.now(), due:all ? '9' : addDays(dkey(), 1)}; S.days[dkey()] = (S.days[dkey()] || 0) + 1; }
     K.n++; save(); redo(); };
   if(!end) return;
   const good = K.ok.filter(Boolean).length;
@@ -3662,9 +3694,12 @@ function viewFocus(body, mix){
     box.querySelector('[data-m]').onclick = async e => { const b = e.currentTarget; if(!hasKey()){ alert('要先在右上角填 DeepSeek API Key'); return; } b.disabled = true; b.textContent = '出题中…'; try{ await genMore(r); if(S.focus === F) startFocus(body, r); }catch(err){ b.disabled = false; b.textContent = '没成功，再试一次'; } };
     return;
   }
-  const kept = F.cur && F.cur.i === F.i ? F.cur : null, q = kept ? kept.q : qOf(r, mix ? it.v : it);
+  const kept = F.cur && F.cur.i === F.i ? F.cur : null; withNew(box, r, mix && !kept && !F.typed && it.nv && wantNew(r), () => {
+  if((mix ? S.mix : S.focus) !== F) return; if(mix && it.nv && !kept && !F.typed){ it.v = unseen(r)[0] || it.v; } if(mix) it.nv = false; if(mix && F.list[F.i + 1]) topUp(rule(F.list[F.i + 1].id));
+  const q = kept ? kept.q : qOf(r, mix ? it.v : it);
   practice(box, q, (ok, info) => { if(info.g) F.cur = {i:F.i, ans:info.ans, hint:info.hint, g:info.g, q}; mark(r, q, ok); if(ok) F.ok++; S.days[dkey()] = (S.days[dkey()] || 0) + 1; save(); }, () => { F.i++; F.cur = null; F.typed = ''; save(); viewFocus(body, mix); window.scrollTo(0, 0); }, F.i + 1 >= n ? '完成' : '下一句', kept);
   const an = box.querySelector('#gAns'); if(!kept){ an.value = F.typed || ''; an.addEventListener('input', () => { F.typed = an.value; clearTimeout(an._t); an._t = setTimeout(save, 400); }); an.addEventListener('blur', save); }
+  });
 }
 function viewLib(body){
   if(S.focus && rule(S.focus.id)){ viewFocus(body); return; }
@@ -3703,7 +3738,7 @@ function merge(o){
   Object.entries(o.sub || {}).forEach(([k,n]) => S.sub[k] = Math.max(S.sub[k] || 0, n));
   const cs = new Set(S.checks.map(c => c.ts)); S.checks = S.checks.concat((o.checks || []).filter(c => !cs.has(c.ts))).sort((a,b) => a.ts - b.ts).slice(-40);
   Object.entries(o.did || {}).forEach(([k,v]) => { S.did[k] = Object.assign({}, v, S.did[k]); });
-  Object.entries(o.tn || {}).forEach(([k, v]) => { if(!S.tn[k] || (v.at || 0) > (S.tn[k].at || 0)) S.tn[k] = v; }); { const ts = new Set(S.tell.map(z => z.ts)); S.tell = S.tell.concat((o.tell || []).filter(z => !ts.has(z.ts))).sort((a, b) => a.ts - b.ts).slice(-40); } Object.entries(o.tng || {}).forEach(([k, v]) => { if(!S.tng[k] || v[1] > S.tng[k][1]) S.tng[k] = v; });
+  { Object.keys(o.more || {}).forEach(k => { S.more = S.more || {}; const had = new Set((S.more[k] || []).map(x => x.id)); S.more[k] = (S.more[k] || []).concat(o.more[k].filter(x => !had.has(x.id))); }); lnInit(); Object.entries(o.ln || {}).forEach(([k, v]) => { if(!S.ln[k] || v.at > S.ln[k].at) S.ln[k] = v; }); } Object.entries(o.tn || {}).forEach(([k, v]) => { if(!S.tn[k] || (v.at || 0) > (S.tn[k].at || 0)) S.tn[k] = v; }); { const ts = new Set(S.tell.map(z => z.ts)); S.tell = S.tell.concat((o.tell || []).filter(z => !ts.has(z.ts))).sort((a, b) => a.ts - b.ts).slice(-40); } Object.entries(o.tng || {}).forEach(([k, v]) => { if(!S.tng[k] || v[1] > S.tng[k][1]) S.tng[k] = v; });
   if(!S.draft && o.draft) S.draft = o.draft;
   if(o.today && S.today && o.today.d === S.today.d && o.today.i > S.today.i) S.today = o.today; else if(o.today && !S.today) S.today = o.today;
 }
@@ -3770,20 +3805,25 @@ const resRows = t => { return t.r.map(x => `<div class="t-line"><b>${esc(x[0])}<
 const QUAL = `提纲的标准（最重要）：
 - 每一句都要让人看得见画面：是谁，在什么场合，具体发生了什么。
 - 不能写空话。例如“促进社会发展”“具有重要意义”“提高综合素质”“丰富精神生活”“开阔视野”“需要社会各界共同努力”，都不能出现。写不具体的观点，就换一个。
-- why 是一步接一步的推理，第二句要从第一句推出来，不能三句各说各的，也不能把观点换个说法再说一遍。
+- why 正好三句，每句都是完整的话，把推理讲到底，不能只写几个词：
+  第一句讲“因为”：现在的情况是什么，人为什么会这样做。
+  第二句讲“这样一来”：从第一句推出来，接下来会发生什么。
+  第三句讲“所以”：回到题目，说清楚这对题目问的那件事意味着什么。
+  三句开头不要写“因为”“这样一来”“所以”这几个词。读完三句，一个不懂这个话题的人也应该觉得“有道理”。
+- how 写“怎么想到的”：一句可以用到别的题目上的问话或者办法，比如“先想谁现在去不了，再想他为什么去不了”。不能写成观点的重复。
 - 例子要普通，很多人都见过。不编数据、不编研究、不编机构名字。
 - 必须回答题目问的那件事，照顾到题目里的每个限定词。
 - 7 分：立场清楚，两个观点都具体，推理能接上，例子对得上。用普通人都能想到的理由，不用很特别。
 - 9 分：不是词更难，是想得更准。做到下面两到三点：追问“为什么是这样，不是那样”；说清楚对谁成立、什么情况下不成立；找到判断的标准；反方的话正面回应。仍然用大白话。
-- 中文用短句，每句 30 字以内。英文主题句用简单、准确的句子，15 个词左右。`;
-const SHAPE = `{"pos":"立场，一句话","p":[{"idea":"观点，一句话","why":["","",""],"eg":"例子","ts":"英文主题句","en":["英文短语","英文短语"],"own":"来自他提纲里的哪句话，照抄；不是就写空字符串"},{…第二个}],"con":["反方","回应"]}`;
-const asShape = m => JSON.stringify({pos:m.pos, p:m.p.map(x => ({idea:x[0], why:x[1], eg:x[2], ts:x[3], en:x[4], own:''})), con:m.con || ['','']});
-const about = q => `题目：${q.en}\n中文：${q.zh}\n要点：${q.at}；对象：${q.tg}；限定：${q.sc}${q.t === 'a' ? `\n这是分析类：p 的第一项写原因（why 里讲清两个原因怎么来的），第二项写${LAST(q).k}，要对上原因。con 写两个空字符串。` : q.c ? '\n题目要求两面都谈：p 可以一项写一面；也可以两项支持自己，再写 con。' : ''}`;
+- 中文用大白话。idea 20 字以内，why 每句 20 到 50 字，how 30 字以内。英文主题句用简单、准确的句子，15 个词左右。`;
+const SHAPE = `{"pos":"立场，一句话","p":[{"idea":"观点，一句话","how":"怎么想到的","why":["现在的情况","接下来会怎样","对这道题意味着什么"],"eg":"例子","ts":"英文主题句","en":["英文短语","英文短语"],"own":"来自他提纲里的哪句话，照抄；不是就写空字符串"},{…第二个}],"con":["反方","回应"]}`;
+const asShape = m => JSON.stringify({pos:m.pos, p:m.p.map(x => ({idea:x[0], how:x[5], why:x[1], eg:x[2], ts:x[3], en:x[4], own:''})), con:m.con || ['','']});
+const about = q => `题目：${q.en}\n中文：${q.zh}\n要点：${q.at}；对象：${q.tg}；限定：${q.sc}${q.t === 'a' ? `\n这是分析类：p 的第一项写原因（why 三句讲清这个原因怎么来的），第二项写${LAST(q).k}，要对上原因。con 写两个空字符串。` : q.c ? '\n题目要求两面都谈：p 可以一项写一面；也可以两项支持自己，再写 con。' : ''}`;
 /* 分两次同时问：点评和下一题很快，先显示；两份提纲慢一些，写好再补上 */
 const FIRST_SYS = `你是雅思写作老师，学生的弱点是想不出具体的论点，逻辑也不够清楚。他用中文写了提纲，你要做两件事。
-第一，fb：看他的提纲，最多 4 条，只说最重要的。k 只能是“留下”“改一改”“缺”。q 照抄他的原话，不超过 20 个字，“缺”可以为空。say 用一两句话说清楚为什么，再说怎么改，要具体到这道题，不能只说“不够具体”。先找能留下的。
+第一，fb：看他的提纲，最多 4 条，只说最重要的。k 只能是“留下”“改一改”“缺”。q 照抄他的原话，不超过 20 个字，“缺”可以为空。say 用一两句话说清楚：读到这里，考官会接着问什么，他哪一步没有写。不能只说“不够具体”“缺少论证”。to 直接把这一处改好写出来，中文，一两句完整的话，接着他自己的想法往下写，让他一看就知道差在哪；k 是“留下”时，to 写怎么再往下推一步，已经完整就留空。先找能留下的。
 第二，next：从候选题里选一道最像的，让他把这次的思路搬过去。id 是题目编号；why 一句话说哪里像；use 写一到两个可以搬过去的想法；fix 写他下一题最该注意的一件事，要具体。
-只输出 JSON：{"fb":[{"k":"留下","q":"","say":""}],"next":{"id":"","why":"","use":[""],"fix":""}}`;
+只输出 JSON：{"fb":[{"k":"留下","q":"","say":"","to":""}],"next":{"id":"","why":"","use":[""],"fix":""}}`;
 const OUT_SYS = `你是雅思写作老师，学生的弱点是想不出具体的论点，逻辑也不够清楚。他用中文写了提纲，你要做两件事。
 第一，o7 和 o9：给出 7 分和 9 分的提纲。他能用的想法要尽量留下来，改到够具体；不够的再补。两份提纲可以用同样的观点，9 分想得更深，也可以换掉其中一个。
 第二，diff：两三句话说清楚 9 分比 7 分多想了哪一步，点名是哪个观点。
@@ -3796,15 +3836,27 @@ diff：${TH_MODEL.museum.diff}
 const FB_SYS = `你是雅思写作老师。学生看过 7 分和 9 分的提纲以后，改了自己的提纲。请看他现在写的，最多 4 条。
 - k 只能是“留下”“改一改”“缺”。已经改好的，明确说“留下”。
 - 按他自己的思路判断，和参考提纲不同也可以，只要具体、接得上、回答了题目。
-- q 照抄他的原话，不超过 20 个字。say 一两句话，先说为什么，再说怎么改，要具体到这道题。
+- q 照抄他的原话，不超过 20 个字。say 一两句话，说清楚哪一步没有接上，或者哪里已经改好了，要具体到这道题。to 直接写出改好的样子，中文，一两句；不用改就留空。
 - 写得已经够好，就直接说可以写作文了，不要硬找问题。
-只输出 JSON：{"fb":[{"k":"留下","q":"","say":""}]}`;
+只输出 JSON：{"fb":[{"k":"留下","q":"","say":"","to":""}]}`;
 const str = (v, n = 400) => typeof v === 'string' ? v.trim().slice(0, n) : '';
-const cleanO = o => { if(!o || !Array.isArray(o.p)) return null; const p = o.p.slice(0, 3).map(x => ({idea:str(x && x.idea), why:(Array.isArray(x && x.why) ? x.why : []).map(z => str(z)).filter(Boolean).slice(0, 4), eg:str(x && x.eg), ts:str(x && x.ts), en:(Array.isArray(x && x.en) ? x.en : []).map(z => str(z, 80)).filter(Boolean).slice(0, 3), own:str(x && x.own, 80)})).filter(x => x.idea && x.why.length); return p.length >= 2 && str(o.pos) ? {pos:str(o.pos), p, con:Array.isArray(o.con) && str(o.con[0]) && str(o.con[1]) ? [str(o.con[0]), str(o.con[1])] : null} : null; };
-const cleanFb = (l, mine) => (Array.isArray(l) ? l : []).filter(x => x && str(x.say)).slice(0, 4).map(x => ({k:/留/.test(x.k) ? '留下' : /缺/.test(x.k) ? '缺' : '改一改', q:bare(mine).includes(bare(x.q)) ? str(x.q, 60) : '', say:str(x.say)}));
-const fromModel = (o) => ({pos:o.pos, p:o.p.map(x => ({idea:x[0], why:x[1], eg:x[2], ts:x[3], en:x[4], own:''})), con:o.con});
+const cleanO = o => { if(!o || !Array.isArray(o.p)) return null; const p = o.p.slice(0, 3).map(x => ({idea:str(x && x.idea), how:str(x && x.how), why:(Array.isArray(x && x.why) ? x.why : []).map(z => str(z)).filter(Boolean).slice(0, 4), eg:str(x && x.eg), ts:str(x && x.ts), en:(Array.isArray(x && x.en) ? x.en : []).map(z => str(z, 80)).filter(Boolean).slice(0, 3), own:str(x && x.own, 80)})).filter(x => x.idea && x.why.length); return p.length >= 2 && str(o.pos) ? {pos:str(o.pos), p, con:Array.isArray(o.con) && str(o.con[0]) && str(o.con[1]) ? [str(o.con[0]), str(o.con[1])] : null} : null; };
+const cleanFb = (l, mine) => (Array.isArray(l) ? l : []).filter(x => x && str(x.say)).slice(0, 4).map(x => ({k:/留/.test(x.k) ? '留下' : /缺/.test(x.k) ? '缺' : '改一改', q:bare(mine).includes(bare(x.q)) ? str(x.q, 60) : '', say:str(x.say), to:str(x.to)}));
+const fromModel = (o) => ({pos:o.pos, p:o.p.map(x => ({idea:x[0], how:x[5], why:x[1], eg:x[2], ts:x[3], en:x[4], own:''})), con:o.con});
 /* 相近的题：同主题、同题型优先，没做过的优先 */
 const nearQ = q => thBank().filter(x => x.id !== q.id).map(x => ({x, s:(x.th[0] === q.th[0] ? 4 : x.th.some(t => q.th.includes(t)) ? 2 : 0) + (x.t === q.t ? 2 : fam(x) === fam(q) ? 1 : 0) + (T.done.includes(x.id) ? -5 : 0)})).sort((a, b) => b.s - a.s).slice(0, 8).map(z => z.x);
+/* 第二遍：换成考官的眼光挑毛病，再改 */
+const CRIT_SYS = `你是很严格的雅思写作考官。下面是一位老师写的 7 分和 9 分中文提纲，请逐句挑毛病，直接改好。逐条检查：
+1. why 的三句能不能一句推出下一句？中间跳了一步就补上；两句说的是同一件事就重写。
+2. 第三句有没有回到题目问的那件事？没有就改到回答题目为止。
+3. 哪一句换到别的题目里也说得通？那就是空话，换成这道题里具体的人和事。
+4. 例子能不能让人看到这个观点是真的？只是换个说法重复观点的，换掉。
+5. 两个观点是不是同一件事？是就换掉一个。
+6. 9 分是不是真的比 7 分多想了一步（多问了一个为什么、说清了条件、找到了判断的标准）？只是话说得更满，就重写。
+7. how 能不能用到别的题目上？
+没有毛病的句子原样保留。own、ts、en 的意思跟着改。
+${QUAL}
+只输出改好的完整 JSON，格式和给你的一样：{"o7":${SHAPE},"o9":${SHAPE},"diff":""}`;
 async function thMake(q, w, say, early){
   const cand = nearQ(q), mine = w.mine, base = `${about(q)}\n他的提纲：\n${mine.trim()}`;
   const first = ask(FIRST_SYS, `${w.carry ? `上一题提醒他注意：${w.carry.fix}。fb 的第一条先说这次做到了没有。\n` : ''}${base}\n\n候选题：\n${cand.map(x => x.id + '｜' + x.zh).join('\n')}`, 1800).then(g => {
@@ -3814,14 +3866,17 @@ async function thMake(q, w, say, early){
       g = await ask(OUT_SYS, base + (bad ? `\n\n上次的提纲里有空话：“${bad}”。这次把它换成具体的人和事，别的地方也检查一遍。` : ''), 5000);
       g.o7 = cleanO(g.o7); g.o9 = cleanO(g.o9); if(!g.o7 || !g.o9) throw new Error('AI 返回的内容读不出来');
       const m = JSON.stringify([g.o7, g.o9]).match(TH_EMPTY); if(!m) break; bad = m[0]; if(!i) say('有一句太空了，正在换成具体的…');
-    } return g; })();
+    }
+    say('初稿写好了，正在检查每一步推理接不接得上…');
+    try{ const c = await ask(CRIT_SYS, `${about(q)}\n要检查的提纲：\n${JSON.stringify({o7:g.o7, o9:g.o9, diff:g.diff})}`, 5000), a = cleanO(c.o7), b = cleanO(c.o9); if(a && b && !TH_EMPTY.test(JSON.stringify([a, b]))) g = {o7:a, o9:b, diff:str(c.diff) || g.diff}; }catch(e){}   /* 没检查成就用初稿 */
+    return g; })();
   const [g] = await Promise.all([outs, first]);
-  w.out = {o7:g.o7, o9:g.o9, diff:str(g.diff)}; w.seen = mine;
+  w.out = {v:2, o7:g.o7, o9:g.o9, diff:str(g.diff)}; w.seen = mine;
 }
 
 /* ---------- 画面 ---------- */
-const oHtml = (o, q) => `<div class="t-line"><span class="g-tag">立场</span><b>${esc(o.pos)}</b></div>${o.p.map((x, i) => `<div class="t-ol"><div class="t-idea"><span class="g-tag">${q.t === 'a' ? (i ? LAST(q).k : '原因') : '观点 ' + (i + 1)}</span><b>${esc(x.idea)}</b>${x.own ? '<span class="t-mine">你的想法</span>' : ''}</div><ol>${x.why.map(z => `<li>${esc(z)}</li>`).join('')}</ol><div class="t-eg">例：${esc(x.eg.replace(/^(比如|例如|例)[，,：:]?\s*/, ''))}</div>${x.ts ? `<details class="t-fix"><summary>英文怎么说</summary><div class="t-en">${esc(x.ts)}</div>${x.en.map(z => `<div>· <span class="t-en">${esc(z)}</span></div>`).join('')}</details>` : ''}</div>`).join('')}${o.con ? `<div class="t-ol"><div><span class="g-tag">反方</span>${esc(o.con[0])}</div><div style="margin-top:6px;"><span class="g-tag">回应</span>${esc(o.con[1])}</div></div>` : ''}`;
-const oText = (o, q) => ['立场：' + o.pos].concat(o.p.flatMap((x, i) => ['', (q.t === 'a' ? (i ? LAST(q).k : '原因') : '观点' + (i + 1)) + '：' + x.idea].concat(x.why.map(z => '- ' + z), '例：' + x.eg, x.ts ? [x.ts].concat(x.en.map(z => '· ' + z)) : []))).concat(o.con ? ['', '反方：' + o.con[0], '回应：' + o.con[1]] : []).join('\n');
+const oHtml = (o, q) => `<div class="t-line"><span class="g-tag">立场</span><b>${esc(o.pos)}</b></div>${o.p.map((x, i) => `<div class="t-ol"><div class="t-idea"><span class="g-tag">${q.t === 'a' ? (i ? LAST(q).k : '原因') : '观点 ' + (i + 1)}</span><b>${esc(x.idea)}</b>${x.own ? '<span class="t-mine">你的想法</span>' : ''}</div>${x.how ? `<div class="t-how">怎么想到的：${esc(x.how)}</div>` : ''}${x.how && x.why.length === 3 ? `<dl class="t-why">${x.why.map((z, n) => `<dt>${['因为','这样一来','所以'][n]}</dt><dd>${esc(z)}</dd>`).join('')}</dl>` : `<ol>${x.why.map(z => `<li>${esc(z)}</li>`).join('')}</ol>`}<div class="t-eg">例：${esc(x.eg.replace(/^(比如|例如|例)[，,：:]?\s*/, ''))}</div>${x.ts ? `<details class="t-fix"><summary>英文怎么说</summary><div class="t-en">${esc(x.ts)}</div>${x.en.map(z => `<div>· <span class="t-en">${esc(z)}</span></div>`).join('')}</details>` : ''}</div>`).join('')}${o.con ? `<div class="t-ol"><div><span class="g-tag">反方</span>${esc(o.con[0])}</div><div style="margin-top:6px;"><span class="g-tag">回应</span>${esc(o.con[1])}</div></div>` : ''}`;
+const oText = (o, q) => ['立场：' + o.pos].concat(o.p.flatMap((x, i) => ['', (q.t === 'a' ? (i ? LAST(q).k : '原因') : '观点' + (i + 1)) + '：' + x.idea].concat(x.why.map((z, n) => (x.how && x.why.length === 3 ? ['因为：','这样一来：','所以：'][n] : '- ') + z), '例：' + x.eg, x.ts ? [x.ts].concat(x.en.map(z => '· ' + z)) : []))).concat(o.con ? ['', '反方：' + o.con[0], '回应：' + o.con[1]] : []).join('\n');
 function thOpenQ(id, carry){ const w = W(id); if(carry) w.carry = carry; T.cur = id; T.theme = ''; T.view = ''; T.list = false; thSave(); thDraw(); const m = thHold.querySelector('[data-main]'); window.scrollTo(0, m.getBoundingClientRect().top + window.scrollY - (document.querySelector('header') ? 110 : 60)); }
 function thDraw(top){
   const d = document.createElement('div'); thHold.replaceChildren(d); if(top) window.scrollTo(0, 0);
@@ -3854,8 +3909,8 @@ function thDraw(top){
   $('[data-stuck]').onclick = () => { const k = Object.keys(TH_MODEL).find(z => z !== q.id && thQ(z).th[0] === q.th[0]) || Object.keys(TH_MODEL).find(z => z !== q.id && q.th.includes(thQ(z).th[0])) || (q.id === 'museum' ? 'plastic' : 'museum'), M = TH_MODEL[k], S0 = q.r.map(x => x[2]).concat(q.x ? ['反方会想：' + q.x[0]] : []);
     $('[data-hint]').innerHTML = `<div class="g-box tip"><h4>先别想观点，想这些人</h4>${S0.map(x => '· ' + esc(x)).join('<br>')}<br><span class="g-sm">他们接下来会怎样？把你想到的写进框里，就是观点。</span></div><details class="g-exp ref"><summary>看一道示范：${esc(thQ(k).zh)}</summary><div style="padding-bottom:10px;"><b>7 分提纲</b>${oHtml(fromModel(M.o7), thQ(k))}<div style="margin-top:14px;"><b>9 分提纲</b></div>${oHtml(fromModel(M.o9), thQ(k))}</div></details>`; };
   const paintOut = () => { const o = $('[data-out]'), O = w.out; o.innerHTML = ''; if(!$('[data-go]').disabled) $('[data-go]').textContent = O ? '改好了，再看一次' : '看 7 分和 9 分提纲'; const N = w.nx || (O && O.next), nx = O && N && thQ(N.id);
-    o.innerHTML = `${w.fb && w.fb.length ? `<div class="card"><div class="g-h">你的提纲</div>${w.fb.map(x => `<div class="t-line"><span class="t-k ${x.k === '留下' ? 'ok' : 'bad'}">${x.k}</span>${x.q ? `<b>“${esc(x.q)}”</b><br>` : ''}${esc(x.say)}</div>`).join('')}</div>` : ''}
-      ${!O ? '' : `<div class="card"><div class="g-seg t-sw"><button data-o="o7">7 分提纲</button><button data-o="o9">9 分提纲</button></div><div class="t-two"><div data-c="o7"><div class="t-cap">7 分提纲</div>${oHtml(O.o7, q)}</div><div data-c="o9"><div class="t-cap">9 分提纲</div>${oHtml(O.o9, q)}</div></div>${O.diff ? `<div class="g-box tip"><h4>9 分多在哪</h4>${esc(O.diff)}</div>` : ''}<div class="row g-act"><button class="btn small secondary" data-cp>复制提纲</button><button class="btn small secondary" data-re>重写两份提纲</button></div><div data-ask></div></div>`}
+    o.innerHTML = `${w.fb && w.fb.length ? `<div class="card"><div class="g-h">你的提纲</div>${w.fb.map(x => `<div class="t-line"><span class="t-k ${x.k === '留下' ? 'ok' : 'bad'}">${x.k}</span>${x.q ? `<b>“${esc(x.q)}”</b><br>` : ''}${esc(x.say)}${x.to ? `<div class="t-to"><b>可以写成：</b>${esc(x.to)}</div>` : ''}</div>`).join('')}</div>` : ''}
+      ${!O ? '' : `<div class="card">${O.v ? '' : '<div class="g-box tip" style="margin:0 0 12px;">这份是以前写的，解释比较短。点下面的「重写两份提纲」，换成讲得更完整的。</div>'}<div class="g-seg t-sw"><button data-o="o7">7 分提纲</button><button data-o="o9">9 分提纲</button></div><div class="t-two"><div data-c="o7"><div class="t-cap">7 分提纲</div>${oHtml(O.o7, q)}</div><div data-c="o9"><div class="t-cap">9 分提纲</div>${oHtml(O.o9, q)}</div></div>${O.diff ? `<div class="g-box tip"><h4>9 分多在哪</h4>${esc(O.diff)}</div>` : ''}<div class="row g-act"><button class="btn small secondary" data-cp>复制提纲</button><button class="btn small secondary" data-re>重写两份提纲</button></div><div data-ask></div></div>`}
       ${nx ? `<div class="card"><div class="g-h">换一道差不多的</div><div class="g-zh" style="font-size:17px;margin:2px 0 6px;">${esc(nx.zh)}</div><div class="muted">${esc(N.why)}</div>${N.use.length ? `<div class="t-line"><b>可以搬过去</b><br>${N.use.map(esc).join('<br>')}</div>` : ''}${N.fix ? `<div class="t-line"><b>这次注意</b><br>${esc(N.fix)}</div>` : ''}<div class="row g-act"><button class="btn" data-next>练这一道</button></div></div>` : ''}`; if(!O) return;
     const sw = k => { T.tab = k; o.querySelectorAll('[data-o]').forEach(b => b.classList.toggle('on', b.dataset.o === k)); o.querySelectorAll('[data-c]').forEach(c => c.classList.toggle('off', c.dataset.c !== k)); }; sw(T.tab === 'o9' ? 'o9' : 'o7'); o.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { sw(b.dataset.o); thSave(); });
     o.querySelector('[data-cp]').onclick = e => copy(q.en + '\n\n' + (window.matchMedia('(min-width:900px)').matches ? '7 分提纲\n' + oText(O.o7, q) + '\n\n9 分提纲\n' + oText(O.o9, q) : oText(O[T.tab === 'o9' ? 'o9' : 'o7'], q)), e.currentTarget);
@@ -3867,7 +3922,7 @@ function thDraw(top){
   const run = async (b, again) => { if(b.disabled) return; let early = false; const say = t => { msg.innerHTML = `<div class="g-box ref">${t}</div>`; }; msg.innerHTML = '';
     if(bare(ta.value).length < 6){ msg.innerHTML = '<div class="g-box tip">先写一点，哪怕只有一个观点。想不出来，就点旁边的「想不出来」。</div>'; ta.focus(); return; }
     w.mine = ta.value; thSave();
-    if(!hasKey()){ if(TH_MODEL[q.id]){ const M = TH_MODEL[q.id], nx = nearQ(q)[0]; w.out = {o7:fromModel(M.o7), o9:fromModel(M.o9), diff:M.diff}; w.nx = {id:nx.id, why:'同一个主题', use:[], fix:''}; w.fb = null; done(); thSave(); paintOut(); msg.innerHTML = '<div class="g-box tip">没有填 API Key，这是写好的示范提纲。填了 Key，才能看你写的那份。</div>'; } else msg.innerHTML = '<div class="g-box tip">这道题要用 AI，先在右上角填 API Key。</div>'; return; }
+    if(!hasKey()){ if(TH_MODEL[q.id]){ const M = TH_MODEL[q.id], nx = nearQ(q)[0]; w.out = {v:2, o7:fromModel(M.o7), o9:fromModel(M.o9), diff:M.diff}; w.nx = {id:nx.id, why:'同一个主题', use:[], fix:''}; w.fb = null; done(); thSave(); paintOut(); msg.innerHTML = '<div class="g-box tip">没有填 API Key，这是写好的示范提纲。填了 Key，才能看你写的那份。</div>'; } else msg.innerHTML = '<div class="g-box tip">这道题要用 AI，先在右上角填 API Key。</div>'; return; }
     if(w.out && !again && w.seen === w.mine){ msg.innerHTML = '<div class="g-box tip">提纲还没有改动。改一改再看，或者直接练下一道。</div>'; return; }
     b.disabled = true; b.textContent = '正在写提纲…'; say(w.out && !again ? '正在看你改的地方…' : '正在看你的提纲，点评先出来，两份提纲稍后补上…');
     try{ if(w.out && !again){ const g = await ask(FB_SYS, `${about(q)}\n参考提纲：\n7 分：${oText(w.out.o7, q)}\n9 分：${oText(w.out.o9, q)}\n\n他现在的提纲：\n${w.mine.trim()}`, 1500), l = cleanFb(g.fb, w.mine); if(!l.length) throw new Error('AI 返回的内容读不出来'); w.fb = l; w.seen = w.mine; } else await thMake(q, w, say, () => { thSave(); if(d.isConnected){ paintOut(); if(!b.disabled || w.seen === w.mine && w.out && !again) return; say('点评好了，正在写 7 分和 9 分提纲…'); const m = document.createElement('div'); m.className = 'card muted'; m.textContent = '正在写 7 分和 9 分提纲…'; if(!w.out) $('[data-out]').appendChild(m); if(!again) $('[data-out]').scrollIntoView({block:'start', behavior:'smooth'}); early = true; } });
@@ -3962,6 +4017,7 @@ function syMerge(rem){
   put(S, 'checks', union(S.checks, G.checks, x => x.ts).sort((a, b) => a.ts - b.ts).slice(-40));
   put(S, 'tell', union(S.tell, G.tell, x => x.ts, (a, b) => (b.r || []).length > (a.r || []).length ? b : a).sort((a, b) => a.ts - b.ts).slice(-40));
   Object.keys(G.tn || {}).forEach(k => { if(!S.tn[k] || (G.tn[k].at || 0) > (S.tn[k].at || 0)) put(S.tn, k, G.tn[k]); });
+  lnInit(); Object.keys(G.ln || {}).forEach(k => { if(!S.ln[k] || (G.ln[k].at || 0) > (S.ln[k].at || 0)) put(S.ln, k, G.ln[k]); }); S.more = S.more || {}; Object.keys(G.more || {}).forEach(k => put(S.more, k, union(S.more[k], G.more[k], x => x.id).sort((a, b) => a.id < b.id ? -1 : 1)));
   if(g){
     S.today = tw('today', S.today, G.today, (l, r) => !l ? r : !r ? l : l.d !== r.d ? (r.d > l.d ? r : l) : l.i !== r.i ? (r.i > l.i ? r : l) : longer(l, r));
     S.draft = tw('draft', S.draft, G.draft || '', (l, r) => longer(l || '', r || ''));
@@ -3991,7 +4047,7 @@ function syMerge(rem){
 }
 const syMore = () => { const o = {}; ['fav','hist','done','aiq','review','lastgap','flash'].forEach(k => o[k] = LS.get(KEYS[k], null)); return o; };
 const sel = (o, l) => { const z = {}; l.forEach(k => { if(o[k] !== undefined) z[k] = o[k]; }); return z; };
-const syPack = () => ({'gram.json':sel(S, ['it','custom','del','extra','days','sub','checks','did','tn','tng','tell','today','draft','self','mix','focus','stg','sk']), 'runs.json':{runs:S.runs}, 'think.json':sel(T, ['own','w','done','cur']), 'more.json':syMore()});
+const syPack = () => ({'gram.json':sel(S, ['it','custom','del','extra','days','sub','checks','did','more','ln','tn','tng','tell','today','draft','self','mix','focus','stg','sk']), 'runs.json':{runs:S.runs}, 'think.json':sel(T, ['own','w','done','cur']), 'more.json':syMore()});
 /* 写回去以后，记住这一刻每一项的样子，下次才知道是哪边改的 */
 function syBase(P){
   const h = {}, g = P['gram.json'], t = P['think.json'], m = P['more.json'], e = {fav:[], hist:[], done:{}, aiq:{}, review:[], lastgap:'', flash:{}};
