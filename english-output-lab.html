@@ -278,6 +278,9 @@
   :is(#panel-gram,#panel-think) .g-pair{border-top:1px solid #e8e4de;padding:10px 0;line-height:1.7;} :is(#panel-gram,#panel-think) .g-pair s{color:#756e65;text-decoration:none;} :is(#panel-gram,#panel-think) .g-pair b{font-weight:600;color:#4e6350;} :is(#panel-gram,#panel-think) .g-row s{color:#9c5148;}
   :is(#panel-gram,#panel-think) .g-fill{margin:14px 0 6px;padding-bottom:10px;font-size:17px;line-height:2.9;} :is(#panel-gram,#panel-think) .g-bl{position:relative;display:inline-block;max-width:100%;margin:0 2px;line-height:1.3;vertical-align:baseline;} :is(#panel-gram,#panel-think) .g-bl input{display:inline-block;max-width:100%;min-height:36px;margin:0;padding:3px 6px;font-size:16px;text-align:center;border:0;border-bottom:2px solid #b8b0a5;border-radius:6px 6px 0 0;background:#f6f4f0;} :is(#panel-gram,#panel-think) .g-bl input:focus{outline:2px solid #6f856f;} :is(#panel-gram,#panel-think) .g-bl small{position:absolute;left:0;right:0;top:100%;text-align:center;font-size:12.5px;line-height:1.2;color:#756e65;white-space:nowrap;}
   :is(#panel-gram,#panel-think) .g-bl input.y{background:#ebefe8;border-color:#6f856f;color:#4e6350;} :is(#panel-gram,#panel-think) .g-bl input.n{background:#f2e7e5;border-color:#a35a50;color:#9c5148;} :is(#panel-gram,#panel-think) .g-ans1{margin-left:5px;color:#4e6350;}
+  :is(#panel-gram,#panel-think) .g-rounds{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;} :is(#panel-gram,#panel-think) .g-rounds span{font-size:13.5px;border-radius:8px;padding:6px 10px;background:#f6f4f0;color:#5a544d;} :is(#panel-gram,#panel-think) .g-rounds span.on{background:#dfe9da;color:#3f5341;}
+  :is(#panel-gram,#panel-think) .g-ask3{margin:4px 0 10px;padding-left:1.4em;font-size:15px;line-height:1.8;} :is(#panel-gram,#panel-think) .g-tap{line-height:2.3;} :is(#panel-gram,#panel-think) .g-tap button{display:inline;font:inherit;color:inherit;background:none;border:0;border-radius:4px;padding:3px 1px;margin:0;min-height:0;cursor:pointer;} :is(#panel-gram,#panel-think) .g-tap button:hover,:is(#panel-gram,#panel-think) .g-tap button:focus-visible{background:#ebefe8;outline:none;} :is(#panel-gram,#panel-think) .g-tap s{color:#9c5148;} :is(#panel-gram,#panel-think) .g-tap b{color:#4e6350;} :is(#panel-gram,#panel-think) .g-tap input{display:inline-block;max-width:100%;min-height:36px;margin:0;padding:3px 6px;font-size:16px;}
+  :is(#panel-gram,#panel-think) [data-o]{scroll-margin-top:62px;}
 </style>
 </head>
 <body>
@@ -2083,6 +2086,26 @@ const GRAM_T1 = [
  {id:'G9',d:[['地图','1990','现在'],['村子东边','农田','停车场']],zh:'地图题：写一句，农田被停车场取代了。',ref:['The farmland to the east of the village has been replaced by a car park.','The farmland in the east of the village has been replaced by a car park.','The farmland in the east of the village has been replaced with a car park.'],rule:'从过去变到现在：has been replaced by',tip:'farmland 不可数，用 has；a car park 别漏 a。'},
  {id:'G10',d:[['','整体趋势'],['A、B','上升'],['C','下降']],zh:'写一句 overview：总体来看，A 和 B 上升，C 下降。',ref:['Overall, the figures for A and B rose, while the figure for C fell.','Overall, the figures for A and B increased, while the figure for C decreased.'],rule:'Overall, + 句子；while 连接对比；过去式',tip:'overview 不写具体数字，只写大方向。'}
 ];
+
+/* 讲往事的题目 */
+const GRAM_TELL = [
+ {id:'S1',zh:'去年去过的一个地方',en:'Describe a place you visited last year.',c:['什么时候、和谁去','做了什么','印象最深的一件事']},
+ {id:'S2',zh:'帮助别人的一次经历',en:'Describe a time when you helped someone.',c:['对方遇到了什么问题','你怎么帮的','后来怎么样了']},
+ {id:'S3',zh:'学会一项技能',en:'Describe a skill you learned when you were younger.',c:['为什么开始学','一开始难在哪里','怎么学会的']},
+ {id:'S4',zh:'错过车或者迟到的一次',en:'Describe a time when you were late for something important.',c:['当时要去哪里','路上发生了什么','最后怎么解决的']},
+ {id:'S5',zh:'一个重要的决定',en:'Describe an important decision you made.',c:['当时是什么情况','怎么想的','决定以后有什么变化']},
+ {id:'S6',zh:'收到的一份礼物',en:'Describe a gift you received and really liked.',c:['谁送的、什么场合','是什么东西','当时的感受']},
+ {id:'S7',zh:'小时候的一件事',en:'Describe something you remember from your childhood.',c:['那时几岁、住在哪里','发生了什么','为什么一直记得']},
+ {id:'S8',zh:'认识一个有意思的人',en:'Describe an interesting person you met recently.',c:['在哪里认识的','聊了什么','他哪里有意思']},
+ {id:'S9',zh:'计划被打乱的一次',en:'Describe a time when your plan changed.',c:['原来打算做什么','为什么变了','后来做了什么']},
+ {id:'S10',zh:'难忘的一顿饭',en:'Describe a meal you enjoyed with other people.',c:['在哪里、和谁','吃了什么','聊了什么或发生了什么']},
+ {id:'S11',zh:'弄丢东西的一次',en:'Describe a time when you lost something.',c:['丢了什么、在哪里','怎么找的','最后找到了吗']},
+ {id:'S12',zh:'第一次做某件事',en:'Describe something you did for the first time.',c:['做了什么','事先怎么准备的','做完的感受']},
+ {id:'S13',zh:'上一份工作里的一天',en:'Describe a busy day in your last job.',c:['早上发生了什么','遇到什么问题','怎么处理的']},
+ {id:'S14',zh:'笑得很开心的一次',en:'Describe a time when you laughed a lot.',c:['和谁在一起','发生了什么好笑的事','后来怎么样']},
+ {id:'S15',zh:'让你失望的一件事',en:'Describe something that disappointed you.',c:['你原来期待什么','实际发生了什么','你从中学到了什么']},
+ {id:'S16',zh:'为一件事努力了很久',en:'Describe a goal you worked hard to achieve.',c:['目标是什么','每天做了什么','结果怎么样']}
+];
 /* 时态填空：{动词原形|可接受的写法，用 / 分开|为什么} */
 const TN_SIT = {
  d1:{n:'小作文：过去的数据', w:'in 2000，between 2010 and 2020', f:'过去式', e:'The figure rose to 50% in 2015.'},
@@ -2522,7 +2545,7 @@ const root = $('#panel-gram'), holder = $('#gBody');
 const within = el => q => el.querySelector(q);   /* 每个页面只在自己里面找元素，切走时也不会丢 */
 const dkey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
 const addDays = (k, n) => { const [y,m,d] = k.split('-').map(Number); return dkey(new Date(y, m-1, d+n, 12).getTime()); };
-const blank = () => ({it:{}, custom:[], extra:{}, days:{}, today:null, checks:[], runs:[], draft:'', sub:{}, did:{}, focus:null, mix:null, tn:{}, tng:{}, sk:{}});
+const blank = () => ({it:{}, custom:[], extra:{}, days:{}, today:null, checks:[], runs:[], draft:'', sub:{}, did:{}, focus:null, mix:null, tn:{}, tng:{}, tell:[], self:null, stg:null, sk:{}});
 const load = () => Object.assign(blank(), LS.get(KEYS.gram, {}));
 let S = load();
 const save = () => { if(window.EOL_IMPORTED) return; S.ts = Date.now(); LS.set(KEYS.gram, S); };
@@ -2888,8 +2911,19 @@ async function genMore(r){
 const making = new Set();
 function topUp(r){ if(!hasKey() || variants(r).length > 2 || !variants(r)[0][0] || making.has(r.id)) return; making.add(r.id); genMore(r).catch(() => {}).finally(() => making.delete(r.id)); }
 
+/* 每 100 词错几个动词：写作来自安检，口语来自「讲往事」的第一遍 */
+const VERB_T = ['主谓一致和时态','动词搭配','一句一个谓语'];
+function trendHtml(){
+  const w = S.checks.filter(c => c.ai && c.by && c.words >= 40).slice(-6).map(c => [c.d, VERB_T.reduce((n, t) => n + (c.by[t] || 0), 0), c.words]), o = S.tell.filter(c => c.r && c.r[0] && c.r[0][1] >= 20).slice(-6).map(c => [c.d, c.r[0][0], c.r[0][1]]); if(!w.length && !o.length) return '';
+  const max = Math.max(1, ...w.concat(o).map(z => z[1] / z[2] * 100)), bars = l => `<div class="g-hist">${l.map(z => { const v = z[1] / z[2] * 100; return `<span>${z[0].slice(5).replace('-','/')}</span><span class="tr"><i style="width:${Math.round(v / max * 100)}%"></i></span><span>${v.toFixed(1)} 个</span>`; }).join('')}</div>`;
+  return `<div class="card"><div class="g-h">每 100 词错几个动词</div>${w.length ? `<div class="g-lab">写作（交卷前安检）</div>${bars(w)}` : ''}${o.length ? `<div class="g-lab">口语（讲往事的第一遍）</div>${bars(o)}` : ''}<p class="g-sm" style="margin:8px 0 0;">看大方向就行，题目不同会有起伏。</p></div>`;
+}
 /* ---------- 今日练习 ---------- */
 const GAP = [1, 2, 5, 14, 21];         /* 错→明天；对 1 次→2 天后；2 次→5 天后；过关→14 天后抽查 */
+/* 分阶段：到日子自动换，也可以自己选 */
+const STG = [{n:'时态和主谓一致', to:'2027-01-13', t:['主谓一致和时态']}, {n:'动词搭配、一句一个谓语', to:'2027-01-27', t:['动词搭配','一句一个谓语']}, {n:'单复数、冠词、词性', to:'2027-02-10', t:['单复数和冠词','词性']}, {n:'只练自己最常错的', to:'9999', t:null}];
+const stgAuto = () => STG.findIndex(z => dkey() <= z.to), stgNow = () => STG[S.stg === null || S.stg === undefined || !STG[S.stg] ? stgAuto() : S.stg];
+const stgDay = z => z.to === '9999' ? '' : `，到 ${+z.to.slice(5, 7)} 月 ${+z.to.slice(8)} 日`;
 function buildToday(){
   const t = dkey();
   if(S.today && S.today.d === t) return;
@@ -2900,8 +2934,8 @@ function buildToday(){
     return due.concat(mineNew.slice(0, 2), fresh.filter(r => r.id[0] !== 'M'), mineNew.slice(2)).slice(0, n).map(r => r.id);
   };
   const rules = allRules(), gr = S.custom.concat(GRAM_RULES.filter(r => r.k === 'rule'), listItems());
-  /* 每天先排 3 题时态，再排 3 题别的语法、2 题中式思维 */
-  const a = pick(gr.filter(r => r.t === '主谓一致和时态'), 3), b = pick(gr.filter(r => !a.includes(r.id)), 6 - a.length), ids = a.concat(b, pick(rules.filter(r => r.k === 'zh' && !b.includes(r.id)), 2));
+  /* 4 题这个阶段的重点，2 题别的语法，2 题中式思维 */
+  const z = stgNow(), main = z.t ? gr.filter(r => z.t.includes(r.t)) : gr.slice().sort((a, b) => badOf(b) - badOf(a)).slice(0, 25), a = z.t ? pick(main, 4) : main.filter(r => prog(r.id).last !== t).slice(0, 4).map(r => r.id), b = pick(gr.filter(r => !a.includes(r.id)), 6 - a.length), ids = a.concat(b, pick(rules.filter(r => r.k === 'zh' && !a.concat(b).includes(r.id)), 2));
   S.today = {d:t, ids, i:0, ok:0}; save();
 }
 function weekDots(){
@@ -2940,7 +2974,9 @@ function viewToday(body){
   const $ = within(body);
   buildToday();
   const T = S.today, total = T.ids.length, done = T.i >= total;
-  body.innerHTML = `<div class="card"><div class="g-top"><b>${done ? '今天的练完了' : '第 ' + (T.i + 1) + ' / ' + total + ' 题'}</b>${weekDots()}</div><div class="g-bar"><i style="width:${total ? Math.round(T.i / total * 100) : 100}%"></i></div></div><div class="card" id="gQ"></div>`;
+  body.innerHTML = `<div class="card"><div class="g-top"><b>${done ? '今天的练完了' : '第 ' + (T.i + 1) + ' / ' + total + ' 题'}</b>${weekDots()}</div><div class="g-bar"><i style="width:${total ? Math.round(T.i / total * 100) : 100}%"></i></div><div class="g-top" style="margin-top:8px;flex-wrap:nowrap;"><span class="g-sm">这个阶段：${esc(stgNow().n)}${stgDay(stgNow())}</span><div class="g-links"><button data-stg>换</button></div></div><div data-stgs hidden></div></div><div class="card" id="gQ"></div>${trendHtml()}`;
+  $('[data-stg]').onclick = () => { const o = $('[data-stgs]'); o.hidden = !o.hidden; if(o.hidden) return; o.innerHTML = `<div class="g-opts"><button data-g="">按日期自动换</button>${STG.map((z, i) => `<button data-g="${i}">${esc(z.n)}</button>`).join('')}</div>`;
+    o.querySelectorAll('[data-g]').forEach(b => { b.classList.toggle('on', b.dataset.g === (S.stg === null || S.stg === undefined ? '' : String(S.stg))); b.onclick = () => { S.stg = b.dataset.g === '' ? null : +b.dataset.g; const started = T.i > 0 || (T.cur && T.cur.g) || (T.typed && T.typed.v); if(!started) S.today = null; save(); viewToday(body); if(started) $('[data-stgs]').outerHTML = '<p class="g-sm" style="margin:6px 0 0;">今天的题已经开始了，明天起按新的来。</p>'; }; }); };
   const box = $('#gQ');
   if(done){
     const passed = allRules().filter(r => prog(r.id).step >= 3).length;
@@ -3054,8 +3090,8 @@ function viewCheck(body){
   const last = S.checks.filter(c => c.v === 4).slice(-6), max = Math.max(1, ...last.map(c => c.n / Math.max(c.words,1) * 100));
   body.innerHTML = `<div class="card" id="gInp"><div class="g-h">一次查完，自己改或者让 AI 改</div><p class="muted" style="margin:0 0 10px;">语法、中式表达、用词、句子写法一起查，先定稿再讲解，后面不会再换说法。</p>
     <label class="g-lab" for="gEssay">贴入作文，或者口语文字稿</label><textarea id="gEssay" style="min-height:220px;" spellcheck="false" autocorrect="off"></textarea>
-    <div class="row g-act"><button class="btn" id="gScan">开始安检，自己改</button><button class="btn secondary" id="gAI">让 AI 整篇改好</button><button class="btn secondary" id="gBack" hidden>返回刚才的结果</button><span class="muted" id="gWc"></span></div></div>
-    <div id="gRes"></div><div id="gOld"></div>
+    <div class="row g-act"><button class="btn" id="gScan">开始安检，自己改</button><button class="btn secondary" id="gSelf">先自己查动词</button><button class="btn secondary" id="gAI">让 AI 整篇改好</button><button class="btn secondary" id="gBack" hidden>返回刚才的结果</button><span class="muted" id="gWc"></span></div></div>
+    <div id="gSc"></div><div id="gRes"></div><div id="gOld"></div>
     ${last.length ? `<div class="card"><div class="g-h">每 100 词的错误数</div><p class="muted" style="margin:0 0 10px;">只看它有没有慢慢变少。不同题目会有起伏。</p><div class="g-hist">${last.map(c => { const v = c.n / Math.max(c.words,1) * 100; return `<span>${c.d.slice(5).replace('-','/')}</span><span class="tr"><i style="width:${Math.round(v / max * 100)}%"></i></span><span>${v.toFixed(1)} 处 · 无错句 ${c.tot ? Math.round(c.clean / c.tot * 100) : 0}%${c.ai ? '' : ' · 仅本地'}</span>`; }).join('')}</div></div>` : ''}`;
   const ta = $('#gEssay'), res = $('#gRes'), cnt = () => { $('#gWc').textContent = wc(ta.value) + ' 词'; };
   const current = () => S.runs.find(x => x.ts === S.run);
@@ -3073,10 +3109,24 @@ function viewCheck(body){
   let tm; ta.addEventListener('input', () => { cnt(); clearTimeout(tm); tm = setTimeout(() => { S.draft = ta.value; save(); }, 500); });
   ta.addEventListener('blur', () => { S.draft = ta.value; save(); });
   $('#gBack').onclick = () => input(false);
-  $('#gScan').onclick = () => { S.whole = false; scan(); }; $('#gAI').onclick = () => { S.whole = true; scan(); };
-  const scan = async () => {
-    const text = unwrap(ta.value).trim(); if(wc(text) < 5){ ta.focus(); return; }
-    S.draft = ta.value = text; const b = $('#gScan'); b.disabled = $('#gAI').disabled = true;
+  $('#gScan').onclick = () => { S.whole = false; scan(); };
+  $('#gSelf').onclick = () => { const t = unwrap(ta.value).trim(); if(wc(t) < 5){ ta.focus(); return; } S.draft = ta.value = t; if(!S.self || S.self.text !== t) S.self = {text:t, e:{}}; S.self.on = true; save(); selfView(); window.scrollTo(0, 0); };
+  /* 先自己找：点一个词就能改，改完再和 AI 对 */
+  const selfView = () => {
+    const o = $('#gSc'), Z = S.self, on = !!(Z && Z.on); o.innerHTML = ''; if(!on) return; $('#gInp').hidden = true; res.hidden = true;
+    const n = () => Object.keys(Z.e).length;
+    o.innerHTML = `<div class="card"><div class="g-h">先自己找错的动词</div><ol class="g-ask3"><li>什么时间发生的？时态对不对？</li><li>主语是单数还是复数？</li><li>这句是不是只有一个主要动词？动词后面接的形式对不对？</li></ol><p class="muted" style="margin:0 0 6px;">点一个词就能改。少了词，就在旁边的词里一起补上。</p><div class="g-essay g-tap" data-w></div><div class="row g-act"><button class="btn" data-ok></button><button class="btn secondary" data-bk>返回</button></div></div>`;
+    const w = o.querySelector('[data-w]'), ok = o.querySelector('[data-ok]'), lab = () => { ok.textContent = n() ? `改了 ${n()} 处，对一对` : '没找到错的，对一对'; };
+    const draw = () => { let out = '', p = 0; Z.text.replace(/[A-Za-z][A-Za-z'’-]*/g, (m, at) => { out += esc(Z.text.slice(p, at)); p = at + m.length; const v = Z.e[at]; out += `<button data-at="${at}" data-m="${esc(m)}">${v === undefined ? esc(m) : `<s>${esc(m)}</s> <b>${esc(v || '（去掉）')}</b>`}</button>`; return m; }); w.innerHTML = out + esc(Z.text.slice(p)); lab(); };
+    w.onclick = z => { const b = z.target.closest('[data-at]'); if(!b) return; const at = b.dataset.at, m = b.dataset.m, i = document.createElement('input'); i.type = 'text'; i.value = Z.e[at] === undefined ? m : Z.e[at]; i.setAttribute('aria-label', '改 ' + m); i.autocapitalize = 'off'; i.spellcheck = false; i.setAttribute('autocorrect', 'off'); i.style.width = Math.max(6, i.value.length + 3) + 'ch';
+      const put = () => { const v = i.value.replace(/\s+/g, ' ').trim(); if(v === m) delete Z.e[at]; else Z.e[at] = v; save(); draw(); }; b.replaceWith(i); i.focus(); i.select(); i.oninput = () => { i.style.width = Math.max(6, i.value.length + 3) + 'ch'; }; i.onblur = put; i.onkeydown = k => { if(k.key === 'Enter' && !k.isComposing) i.blur(); }; };
+    ok.onclick = () => { const e = Object.keys(Z.e).map(a => { const m = /^[A-Za-z][A-Za-z'’-]*/.exec(Z.text.slice(+a))[0]; return {a:+a, b:+a + m.length, to:Z.e[a]}; }).sort((x, y) => x.a - y.a); if(!hasKey()){ alert('对答案要用 AI，先在右上角填 DeepSeek API Key'); return; } Z.on = false; S.whole = false; save(); o.innerHTML = ''; scan(e); };
+    o.querySelector('[data-bk]').onclick = () => { Z.on = false; save(); o.innerHTML = ''; input(true); };
+    draw();
+  }; $('#gAI').onclick = () => { S.whole = true; scan(); };
+  const scan = async self => {
+    const text = self ? S.self.text : unwrap(ta.value).trim(); if(wc(text) < 5){ ta.focus(); return; }
+    S.draft = ta.value = text; const b = $('#gScan'); b.disabled = $('#gAI').disabled = $('#gSelf').disabled = true;
     input(false); res.innerHTML = '<div class="card loading-box"><div class="spinner"></div>逐句检查中<div class="muted" data-p></div></div>';
     let iss = [], ai = false, note = ''; const cache = {};
     if(hasKey()){
@@ -3088,12 +3138,13 @@ function viewCheck(body){
     S.checks.push(Object.assign(stat(text, iss), {ai})); S.checks = S.checks.slice(-40);
     S.runs.forEach(x => delete x.cache);
     const run = {ts:Date.now(), text, iss, note, ai, fix:text, left:null, cache};
+    if(self && ai){ run.self = {e:self}; run.units = splitSent(text).map(u => { let c = u.t; self.filter(z => z.a >= u.a && z.b <= u.b).reverse().forEach(z => { c = c.slice(0, z.a - u.a) + z.to + c.slice(z.b - u.a); }); return {a:u.a, b:u.b, cur:tidy(c).trim()}; }); S.self = null; }
     S.runs = [run].concat(S.runs).slice(0, 5); S.run = run.ts; save();
-    b.disabled = $('#gAI').disabled = false;
+    b.disabled = $('#gAI').disabled = $('#gSelf').disabled = false;
     viewer(res, run, acts); drawOld(); ready('check');
     if(ai) addHistory({module:'语法攻克·安检', question:'交卷前安检（' + wc(text) + ' 词）', answer:text, ts:Date.now(), taskType:'', feedback:null, gram:iss.length});
   };
-  if(current()){ input(false); viewer(res, current(), acts); } else input(true);
+  if(S.self && S.self.on) selfView(); else if(current()){ input(false); viewer(res, current(), acts); } else input(true);
   drawOld();
 }
 const sen = x => x.sent || x.sentence_fixed || '';
@@ -3191,15 +3242,22 @@ function viewer(res, run, acts){
     if(run.whole){ frameAI(); return; }
     const G = groups(), S2 = G.map(state), op = L.filter(x => x.opt).length, ok = S2.reduce((n, s) => n + s.its.filter(x => s.st.get(x) === 'ok').length, 0), all = G.length && S2.every(s => s.done), foot = $('[data-foot]');
     $('[data-sum]').textContent = !L.length ? '没有查到明显错误' : all ? '全部句子都改好了' : `${L.length - op} 处错误${op ? `，${op} 处建议` : ''}${ok ? `，已改对 ${ok} 处` : ''}`;
-    const lib = libRows(); foot.innerHTML = (all ? `<div class="g-box ok"><h4>这篇改完了</h4>${lib.length ? '把错句加进错句库，今日练习会再考你。' : '错句都在错句库里了，今日练习会再考你。'}</div>${lib.length ? `<div class="row g-act"><button class="btn small" data-lib>把 ${lib.length} 句加进错句库</button></div>` : ''}` : '') + formatNote(compose()) + (L.length ? `<div class="row g-act">${all ? '' : '<button class="btn g-start" data-start>开始改</button>'}<button class="btn small secondary" data-full>复制全文</button><button class="btn small secondary" data-reveal>${run.all ? '先藏起答案' : '直接显示全部答案'}</button><button class="btn small secondary" data-copy>复制成语法清单的表格行</button></div>` : '');
+    const lib = libRows(); foot.innerHTML = selfBox(all) + (all ? `<div class="g-box ok"><h4>这篇改完了</h4>${lib.length ? '把错句加进错句库，今日练习会再考你。' : '错句都在错句库里了，今日练习会再考你。'}</div>${lib.length ? `<div class="row g-act"><button class="btn small" data-lib>把 ${lib.length} 句加进错句库</button></div>` : ''}` : '') + formatNote(compose()) + (L.length ? `<div class="row g-act">${all ? '' : '<button class="btn g-start" data-start>开始改</button>'}<button class="btn small secondary" data-full>复制全文</button><button class="btn small secondary" data-reveal>${run.all ? '先藏起答案' : '直接显示全部答案'}</button><button class="btn small secondary" data-copy>复制成语法清单的表格行</button></div>` : '');
     const q = s => foot.querySelector(s); if(!L.length) return;
     if(q('[data-start]')) q('[data-start]').onclick = () => show(k, true);
     drawRep(!!all);
     q('[data-full]').onclick = e => copy(neat(compose()), e.currentTarget);
     if(q('[data-lib]')) q('[data-lib]').onclick = () => { libRows().forEach(addCustom); drawFrame(); };
-    if(q('[data-reveal]')) q('[data-reveal]').onclick = () => { run.all = !run.all; openC.clear(); if(run.all) L.forEach(x => openC.add(x)); save(); drawFrame(); shown = null; show(k); };
+    if(q('[data-reveal]')) q('[data-reveal]').onclick = () => { run.all = !run.all; openC.clear(); if(run.all){ peek(L); L.forEach(x => openC.add(x)); } save(); drawFrame(); shown = null; show(k); };
     q('[data-copy]').onclick = e => copy(L.map(x => [GRAM_TYPES.includes(x.type) ? (GRAM_TYPES.indexOf(x.type) + 1) + ' ' + x.type : x.type, '', x.quote, x.fix, x.where, x.why, x.how, okPairs(x.same).map(p => p.join(' → ')).join('；'), x.check].map(s => String(s||'').replace(/[\t\n]/g,' ')).join('\t')).join('\n'), e.currentTarget);
   }
+  /* 自己查的结果：找到几处，漏了几处，漏掉的是没看见还是不会 */
+  const hit = (x, e) => x.at > -1 && x.at < e.b && x.end > e.a;
+  function selfBox(all){
+    if(!run.self) return ''; const E = run.self.e, bad = L.filter(x => !x.opt), found = bad.filter(x => E.some(e => hit(x, e))), miss = bad.filter(x => VERB_T.includes(x.type) && !found.includes(x)), extra = E.filter(e => !L.some(x => hit(x, e))).length, pk = miss.filter(x => x.peek).length;
+    return `<div class="g-box ${miss.length ? 'tip' : 'ok'}"><h4>自己找到 ${found.length} 处，漏了 ${miss.length} 处动词错误</h4>${extra ? `有 ${extra} 处原来没错，你也改了。` : ''}${all && miss.length ? `${miss.length - pk ? `漏掉的里面，${miss.length - pk} 处看提示就改对了，说明你会，只是没检查出来。` : ''}${pk ? `${pk} 处看了答案才会，去「按类练语法」多练这几类：${[...new Set(miss.filter(x => x.peek).map(x => x.type))].join('、')}。` : ''}` : miss.length ? '标黄的是还没改的，先看提示自己改。' : ''}</div>`;
+  }
+  const peek = l => l.forEach(x => { if(!x.peek && state(unitOf(x)).st.get(x) !== 'ok') x.peek = true; });
   const refresh = u => { save(); drawText(); drawFrame(); if(shown === u) redraw(); };
   /* 检查一句：能当场判的当场判，只有写法和定稿不同的几处才问 AI。force=false 时，还有没改的就先不查 */
   async function check(u, force){
@@ -3254,7 +3312,7 @@ function viewer(res, run, acts){
       const ph = d.querySelector('.g-ph'), flip = () => { openC.has(x) ? openC.delete(x) : openC.add(x); k = i; run.k = k; save(); paintCur(); panel.querySelectorAll('[data-card]').forEach(c => c.classList.toggle('on', +c.dataset.card === k)); paintFold(); };
       ph.onclick = flip; ph.onkeydown = z => { if(z.key === 'Enter' || z.key === ' '){ z.preventDefault(); flip(); } };
       const D = q => d.querySelector(q);
-      if(D('[data-a]')) D('[data-a]').onclick = () => { openA.add(x); sig = ''; redraw(); };
+      if(D('[data-a]')) D('[data-a]').onclick = () => { peek([x]); openA.add(x); sig = ''; redraw(); };
 const ctx = {prompt:'雅思作文或口语稿里的一句：' + orig(u), ruleName:x.type, tip:x.rule || x.check || ''}, qlog = x.qa || (x.qa = []);
       if(D('[data-e]')) D('[data-e]').onclick = () => { openE.add(x); redraw(); };
       if(!on && T === 'todo' && openE.has(x)){
@@ -3286,7 +3344,7 @@ const ctx = {prompt:'雅思作文或口语稿里的一句：' + orig(u), ruleNam
     redraw();
     const whole = () => { const F = finalOf(u), z = its.find(x => x.zh); P('[data-see]').textContent = '收起整句答案'; P('[data-whole]').innerHTML = F ? `<div class="g-box ref"><b>整句可以这样写</b><br>${esc(F.text)}${z ? `<br><span class="muted">${esc(z.zh)}</span>` : ''}</div>` : '<div class="g-box tip">这句没有整句答案，点「重新安检」会补上。</div>'; };
     const wholeAsk = () => { const F = finalOf(u), b = F && askBox({prompt:'雅思作文或口语稿里的一句：' + orig(u), ruleName:'整句的写法', tip:'把整句改到语法正确、表达自然'}, u.cur, its.map(x => ({wrong:x.quote, right:x.fix, why:x.why})), F.text, {qid:'gQw', log:u.qw || (u.qw = [])}); if(b) P('[data-whole]').appendChild(b); };
-    P('[data-see]').onclick = () => { if(P('[data-whole]').innerHTML){ P('[data-whole]').innerHTML = ''; P('[data-see]').textContent = '看整句答案'; return; } whole(); wholeAsk(); P('[data-whole]').scrollIntoView({block:'nearest', behavior:'smooth'}); }; if(run.all){ whole(); wholeAsk(); }
+    P('[data-see]').onclick = () => { if(P('[data-whole]').innerHTML){ P('[data-whole]').innerHTML = ''; P('[data-see]').textContent = '看整句答案'; return; } peek(its); whole(); wholeAsk(); P('[data-whole]').scrollIntoView({block:'nearest', behavior:'smooth'}); }; if(run.all){ whole(); wholeAsk(); }
     const leave = () => { put(); check(u, false); }; leaveCur = leave;
     P('[data-chk]').onclick = () => { put(); if(!edited(u)){ P('[data-res]').innerHTML = '<div class="g-box tip">这句还没改动。先改一改，或者看答案。</div>'; sig = ''; } else check(u, true); const r = P('[data-res]'); requestAnimationFrame(() => r.scrollIntoView({block:'nearest', behavior:'smooth'})); };
     P('[data-prev]').onclick = () => show(first(G[gi-1])); P('[data-next]').onclick = () => show(first(G[gi+1]));
@@ -3364,7 +3422,7 @@ const ctx = {prompt:'雅思作文或口语稿里的一句：' + orig(u), ruleNam
     const us = repEl.querySelector('[data-use]'); if(us) us.onclick = () => { run.useUp = !run.useUp; run.pair = false; save(); drawAI(); frameAI(); if(!wide()) txt.scrollIntoView({block:'start', behavior:'smooth'}); };
   }
   function setMode(w){
-    if(leaveCur){ const f = leaveCur; leaveCur = null; f(); } run.whole = S.whole = w; shown = null; redraw = () => {}; refit = () => {}; open = false; $('.g-left').appendChild(repEl); panel.innerHTML = ''; panel.classList.remove('open'); panel.classList.toggle('tip', w); txt.classList.remove('ai');
+    if(leaveCur){ const f = leaveCur; leaveCur = null; f(); } run.whole = S.whole = w; if(w) peek(L); shown = null; redraw = () => {}; refit = () => {}; open = false; $('.g-left').appendChild(repEl); panel.innerHTML = ''; panel.classList.remove('open'); panel.classList.toggle('tip', w); txt.classList.remove('ai');
     const key = $('.g-key'); if(key) key.hidden = w; $('[data-note]').hidden = !w || !L.length;
     res.querySelectorAll('[data-md]').forEach(b => { const on = (b.dataset.md === '1') === !!w; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); drawText(); drawFrame(); show(k); save(); if(w && !run.sugA) suggest();
   }
@@ -3372,6 +3430,7 @@ const ctx = {prompt:'雅思作文或口语稿里的一句：' + orig(u), ruleNam
   /* 手机弹出键盘时，把底部卡片顶到键盘上面 */
   const vv = window.visualViewport; if(vv){ const lift = () => { if(!panel.isConnected) return; const gap = wide() ? 0 : Math.max(0, window.innerHeight - vv.height - vv.offsetTop); panel.style.setProperty('--kb', gap + 'px'); panel.style.setProperty('--vh', vv.height * vv.scale + 'px'); panel.classList.toggle('kb', gap > 80); }; vv.addEventListener('resize', lift); vv.addEventListener('scroll', lift); lift(); }
   run.sugW = false; if(run.whole === undefined) run.whole = !!S.whole; setMode(!!run.whole && !!run.ai);
+  if(run.self && !run.self.done && hasKey()){ run.self.done = true; save(); const q = U.filter(edited); Array.from({length:4}, async () => { let u; while((u = q.shift())) await check(u, true); }); }
 }
 function addCustom(o){ S.custom.unshift(Object.assign({id:'M' + Date.now() + Math.floor(Math.random()*1000), k:'rule', t:'其他', name:'', mine:'', tip:''}, o)); save(); }
 async function copy(text, btn){
@@ -3381,7 +3440,7 @@ async function copy(text, btn){
 }
 
 /* ---------- 专项 ---------- */
-const SUBS = [['tns','时态填空'],['cat','按类练语法'],['tense','口语时态三连'],['up','句子升级'],['t1','小作文句子'],['lis','听力填空词形']];
+const SUBS = [['tns','时态填空'],['tell','讲往事'],['cat','按类练语法'],['tense','口语时态三连'],['up','句子升级'],['t1','小作文句子'],['lis','听力填空词形']];
 let sub = 'tns';
 function nextIdx(key, len){ const i = (S.sub[key] || 0) % len; return i; }
 const bump = key => { S.sub[key] = (S.sub[key] || 0) + 1; delete S.sk[key]; save(); };
@@ -3400,7 +3459,7 @@ function viewSpec(body){
   showSub(body);
 }
 function showSub(body, fresh){
-  if(fresh || !specPages[sub]){ const p = specPages[sub] = document.createElement('div'); ({up:specUp, lis:specLis, tense:specTense, t1:specT1, tns:specFill, cat:specCat})[sub](p, () => { bump(sub); showSub(body, true); }); }
+  if(fresh || !specPages[sub]){ const p = specPages[sub] = document.createElement('div'); ({up:specUp, lis:specLis, tense:specTense, t1:specT1, tns:specFill, tell:specTell, cat:specCat})[sub](p, () => { bump(sub); showSub(body, true); }); }
   body.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === sub));
   const hd = body.querySelector('[data-hold]'); hd.className = sub === 'cat' && S.mix ? '' : 'card'; hd.replaceChildren(specPages[sub]);
   requestAnimationFrame(() => { const on = body.querySelector('.on'); on.parentNode.scrollLeft = Math.max(0, on.offsetLeft - 60); });
@@ -3411,6 +3470,60 @@ function specUp(box, next){
   const x = GRAM_UP[nextIdx('up', GRAM_UP.length)];
   drill(box, 'up', GRAM_UP.length, {top:count('up', GRAM_UP.length) + `<div class="g-sent" style="margin-top:8px;">${esc(x.a)}<br>${esc(x.b)}</div><div class="g-box tip" style="margin-top:10px;">用 <b>${esc(x.need)}</b> 合成一句</div>`,
     say:'请用 ' + x.need + ' 合成一句', ruleName:'用 ' + x.need + ' 合成一句', tip:x.tip, refs:x.ref, prompt:`把两句合成一句，必须用 ${x.need}：${x.a} ${x.b}`, ph:'写出合并后的句子'}, next);
+}
+const STORY_SYS = `你是雅思口语老师。学习者用英语讲了一件过去的事，下面是文字稿。你只看动词：时态、主谓一致、动词形式，以及多了或少了动词。
+${STRICT}
+- 讲过去的事，一串动词都要用过去式；说现在仍然成立的情况（比如 I still like it）用现在时是对的，不要改。
+- 每一处错误单独列一条，同一个动词错两次就列两条，不能漏。
+- 口语里的重复、停顿、不完整句、没有标点，都不算错。单复数、冠词、用词的问题先不管。
+- wrong 逐字照抄文字稿里的最短片段，带上主语或旁边一个词，方便找到；right 是同一片段改好以后的样子。
+- why 用中文大白话，40 字以内，先说依据（哪个时间词，或者主语是谁），再说该用什么。
+- full 是整段文字，只改动词，别的都不动。
+输出：{"fixes":[{"wrong":"","right":"","why":""}],"full":""}。没有错误时 fixes 为空数组。`;
+/* 录音只存在这次打开的页面里，不上传 */
+const tellAu = {}; let tellRec = null;
+const tellStop = () => { if(tellRec) tellRec.stop(); };
+async function tellStart(btn, ta, done){
+  let stream; try{ stream = await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ done(null, '没有打开麦克风。在浏览器里允许使用麦克风，再点一次；也可以直接打字。'); return; }
+  let mr; try{ mr = new MediaRecorder(stream); }catch(e){ stream.getTracks().forEach(t => t.stop()); done(null, '这台设备录不了音，可以用手机录，再把内容打在下面。'); return; }
+  const parts = [], SR = window.SpeechRecognition || window.webkitSpeechRecognition, both = SR && !window.matchMedia('(pointer:coarse)').matches; let on = true, rec = null, sec = 0;
+  /* 电脑上可以边录边转文字；手机和平板的麦克风一次只能给一个用，就只录音 */
+  if(both){ rec = new SR(); rec.lang = 'en-US'; rec.continuous = true; rec.onresult = e => { for(let i = e.resultIndex; i < e.results.length; i++) if(e.results[i].isFinal) ta.value += (ta.value ? ' ' : '') + e.results[i][0].transcript.trim(); ta.dispatchEvent(new Event('input')); }; rec.onerror = e => { if(e.error !== 'no-speech') rec = null; }; rec.onend = () => { if(on && rec) try{ rec.start(); }catch(z){} }; try{ rec.start(); }catch(z){ rec = null; } }
+  const tick = () => { btn.textContent = `⏹ 讲完了 ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; if(sec >= 150) stop(); sec++; }, tm = setInterval(tick, 1000);
+  const stop = () => { if(!on) return; on = false; clearInterval(tm); if(rec) try{ rec.stop(); }catch(z){} if(mr.state !== 'inactive') mr.stop(); };
+  mr.ondataavailable = e => { if(e.data && e.data.size) parts.push(e.data); }; mr.onstop = () => { stream.getTracks().forEach(t => t.stop()); tellRec = null; done(parts.length ? URL.createObjectURL(new Blob(parts, {type:mr.mimeType || 'audio/webm'})) : null, parts.length ? '' : '没有录到声音，再试一次。'); };
+  mr.start(1000); tellRec = {stop}; tick();
+}
+function specTell(box, next){
+  const N = GRAM_TELL.length, x = GRAM_TELL[nextIdx('tell', N)], K = keepOf('tell', N); K.r = K.r || 0; K.t = K.t || ['', '', '']; K.g = K.g || [];
+  const r = K.r, G = K.g[r], coarse = window.matchMedia('(pointer:coarse)').matches, au = K.i + '-' + r, can = !!(navigator.mediaDevices && window.MediaRecorder), again = () => { tellStop(); specTell(box, next); };
+  const sum = K.g.map((g, i) => `<span class="${i === r ? 'on' : ''}">第 ${i + 1} 遍 <b>错 ${g.f.length} 个</b> · ${g.w} 词</span>`).join('');
+  box.innerHTML = count('tell', N) + `<div class="g-h" style="margin-top:8px;">${esc(x.zh)}</div><div class="g-sent" style="margin:4px 0;">${esc(x.en)}</div><p class="muted" style="margin:0;">可以讲：${x.c.map(esc).join('、')}</p>${sum ? `<div class="g-rounds">${sum}</div>` : ''}
+    <div class="g-lab" style="font-size:15.5px;color:#4a4540;font-weight:600;">第 ${r + 1} 遍：${['直接讲，不用写稿，1 分钟左右', '不看稿，把刚才的动词改过来', '再讲一遍，争取一个都不错'][r]}</div>
+    ${can ? `<button class="btn${G ? ' secondary' : ''}" data-rec>${tellAu[au] ? '重新录' : '🎙 开始录音'}</button>` : ''}<div data-au></div>
+    <label class="g-lab" for="gTell">${!can ? '把你讲的写在这里' : coarse ? '听录音，把你讲的打下来，动词照实写' : '边讲边转成文字。转文字有时会把错的改对，听一遍录音，改回你真正说的'}</label><textarea id="gTell" style="min-height:140px;" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>${coarse ? '<button class="btn small secondary" data-mic style="margin-top:6px;">🎤 不录音，直接语音转文字</button>' : ''}
+    <div class="row g-act"><button class="btn${G ? ' secondary' : ''}" data-ck>${G ? '再检查一次' : '检查动词'}</button></div><div data-o></div><div class="g-links left"><button data-nx>换一个题目</button></div>`;
+  const q = z => box.querySelector(z), ta = q('#gTell'), o = q('[data-o]'); ta.value = K.t[r] || '';
+  const keep = () => { K.t[r] = ta.value; save(); }; ta.addEventListener('input', () => { clearTimeout(ta._t); ta._t = setTimeout(keep, 400); }); ta.addEventListener('blur', keep);
+  const showAu = m => { q('[data-au]').innerHTML = m ? `<div class="g-box tip">${esc(m)}</div>` : tellAu[au] ? `<audio controls src="${tellAu[au]}" style="width:100%;margin-top:10px;"></audio><div class="g-sm">回听时只听动词。录音只留在这个页面里，刷新就没了。</div>` : ''; }; showAu();
+  if(q('[data-mic]')) speech(q('[data-mic]'), ta);
+  const rb = q('[data-rec]'); if(rb) rb.onclick = () => { if(tellRec){ tellStop(); return; } rb.disabled = true; if(!coarse) ta.value = ''; tellStart(rb, ta, (u, m) => { if(u) tellAu[au] = u; rb.disabled = false; rb.textContent = u || tellAu[au] ? '重新录' : '🎙 开始录音'; showAu(m); }).then(() => { rb.disabled = false; }); };
+  q('[data-nx]').onclick = () => { tellStop(); next(); window.scrollTo(0, 0); };
+  if(G) paint();
+  q('[data-ck]').onclick = async e => {
+    const b = e.currentTarget, t = ta.value.replace(/\s+/g, ' ').trim(); if(wc(t) < 15){ o.innerHTML = '<div class="g-box tip">太短了，至少讲三四句。</div>'; ta.focus(); return; } if(!hasKey()){ o.innerHTML = '<div class="g-box tip">检查要用 AI，先在右上角填 DeepSeek API Key。</div>'; return; }
+    keep(); tellStop(); b.disabled = true; b.textContent = '检查中…';
+    try{ const g = await ask(STORY_SYS, `题目：${x.en}\n文字稿：\n${t}`, 2500); K.g[r] = {f:cleanFix(g.fixes, t).map(z => ({wrong:String(z.wrong), right:String(z.right), why:String(z.why || '')})), w:wc(t), full:typeof g.full === 'string' ? g.full : '', t}; K.g.length = r + 1;
+      let l = S.tell.find(z => z.ts === K.ts); if(!l){ K.ts = Date.now(); l = {ts:K.ts, d:dkey(), id:x.id, r:[]}; S.tell.push(l); S.tell = S.tell.slice(-40); S.days[dkey()] = (S.days[dkey()] || 0) + 1; } l.r[r] = [K.g[r].f.length, K.g[r].w]; save(); specTell(box, next); box.querySelector('[data-o]').scrollIntoView({block:'start', behavior:'smooth'});
+    }catch(z){ o.innerHTML = `<div class="g-box tip">${esc(why(String(z.message || z)))}，再点一次。</div>`; b.disabled = false; b.textContent = '检查动词'; } };
+  function paint(){
+    const prev = r ? K.g[r-1].f : [], rep = z => prev.some(y => norm(y.right) === norm(z.right)); let m = 0, full = '';
+    if(G.full && wc(G.full) > G.w * .6){ diffWords(G.t, G.full).forEach(d => { if(d.c < 0) return; full += esc(G.full.slice(m, d.c)) + `<b>${esc(G.full.slice(d.c, d.d))}</b>`; m = d.d; }); full += esc(G.full.slice(m)); }
+    o.innerHTML = `<div class="g-box ${G.f.length ? 'bad' : 'ok'}"><h4>${G.f.length ? `错了 ${G.f.length} 个动词` : '动词都对了'}</h4>${G.f.map(z => `<div class="g-fix"><s>${esc(z.wrong)}</s> → <b>${esc(z.right)}</b>${rep(z) ? ' <span class="g-tag" style="margin:0 0 0 6px;">上一遍也错了</span>' : ''}<br>${esc(z.why)}</div>`).join('') || (r ? '这个故事可以过了。' : '再不看稿讲一遍，看能不能一样稳。')}</div>
+      ${G.f.length ? `<p class="muted" style="margin:10px 0 0;">先把改好的每一处连着整句大声说三遍，再讲下一遍。</p>` : ''}<div class="row g-act">${r < 2 ? `<button class="btn" data-more>不看稿，讲第 ${r + 2} 遍</button>` : '<button class="btn" data-end>换一个题目</button>'}</div>${full ? `<details class="g-exp"><summary>看改好动词的整段</summary><div class="t-en" style="line-height:1.8;">${full}</div></details>` : ''}<div data-q></div>`;
+    if(q('[data-more]')) q('[data-more]').onclick = () => { K.r++; save(); again(); window.scrollTo(0, 0); }; if(q('[data-end]')) q('[data-end]').onclick = () => { next(); window.scrollTo(0, 0); };
+    const a = askBox({prompt:'口语讲往事，只练动词：' + x.en, ruleName:'讲过去的事，动词用过去式', tip:'先看时间，再定时态'}, G.t, G.f, G.full || G.t, {qid:'gTq', good:!G.f.length, log:G.qa || (G.qa = [])}); if(a) q('[data-q]').appendChild(a);
+  }
 }
 function specT1(box, next){
   const $ = within(box);
@@ -3583,7 +3696,7 @@ function merge(o){
   Object.entries(o.sub || {}).forEach(([k,n]) => S.sub[k] = Math.max(S.sub[k] || 0, n));
   const cs = new Set(S.checks.map(c => c.ts)); S.checks = S.checks.concat((o.checks || []).filter(c => !cs.has(c.ts))).sort((a,b) => a.ts - b.ts).slice(-40);
   Object.entries(o.did || {}).forEach(([k,v]) => { S.did[k] = Object.assign({}, v, S.did[k]); });
-  Object.entries(o.tn || {}).forEach(([k, v]) => { if(!S.tn[k] || (v.at || 0) > (S.tn[k].at || 0)) S.tn[k] = v; }); Object.entries(o.tng || {}).forEach(([k, v]) => { if(!S.tng[k] || v[1] > S.tng[k][1]) S.tng[k] = v; });
+  Object.entries(o.tn || {}).forEach(([k, v]) => { if(!S.tn[k] || (v.at || 0) > (S.tn[k].at || 0)) S.tn[k] = v; }); { const ts = new Set(S.tell.map(z => z.ts)); S.tell = S.tell.concat((o.tell || []).filter(z => !ts.has(z.ts))).sort((a, b) => a.ts - b.ts).slice(-40); } Object.entries(o.tng || {}).forEach(([k, v]) => { if(!S.tng[k] || v[1] > S.tng[k][1]) S.tng[k] = v; });
   if(!S.draft && o.draft) S.draft = o.draft;
   if(o.today && S.today && o.today.d === S.today.d && o.today.i > S.today.i) S.today = o.today; else if(o.today && !S.today) S.today = o.today;
 }
