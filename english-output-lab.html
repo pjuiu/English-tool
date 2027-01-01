@@ -2889,14 +2889,17 @@ function practice(box, q, onResult, onNext, nextText = '下一题', saved = null
 }
 
 async function genMore(r){
-  const g = await ask(`你给雅思考生出中译英题，用来练一个固定的语法点。只输出 JSON：{"items":[{"zh":"自然的中文句子","plain":"同一个意思的大白话，谁做了什么","en":"正确自然的英文"}]}，正好 3 条。\n- 英文必须用到要练的规则，8 到 16 个词，语法完全正确。\n- 话题从教育、科技、环境、城市、健康、工作、旅行里选，三条话题不同。\n- 不要和已有句子重复，场景、人物和动词都要换。`, `规则：${r.name}（${r.tip}）\n学习者以前的错句：${r.mine}\n已有句子：${variants(r).map(v => v[v.length-1]).join(' / ')}`);
-  const add = (g.items || []).filter(x => x && x.zh && x.en).slice(0,3).map(x => r.k === 'zh' ? [x.zh, x.plain || x.zh, x.en] : [x.zh, x.en]);
+  const g = await ask(`你给雅思考生出中译英题，用来练一个固定的语法点。只输出 JSON：{"items":[{"zh":"自然的中文句子","plain":"同一个意思的大白话，谁做了什么","en":"正确自然的英文"}]}，正好 3 条。\n- 英文必须用到要练的规则，8 到 16 个词，语法完全正确。\n- 话题从教育、科技、环境、城市、健康、工作、旅行里选，三条话题不同。\n- 不要和已有句子重复，场景、人物和动词都要换。`, `规则：${r.name}（${r.tip}）\n学习者以前的错句：${r.mine}\n已有句子：${variants(r).map(v => v[v.length-1]).join(' / ')}${variants(r)[0][0] ? '' : '\n（“规则”这里是改好的整句。先对比错句，看出错在哪个语法点，再练那个语法点。）'}`);
+  const had = new Set(variants(r).map(v => v[0])), add = (g.items || []).filter(x => x && x.zh && x.en && !had.has(x.zh)).slice(0,3).map(x => r.k === 'zh' ? [x.zh, x.plain || x.zh, x.en] : [x.zh, x.en]);
   if(!add.length) throw new Error('没有生成可用的句子');
   S.extra[r.id] = (S.extra[r.id] || []).concat(add).slice(-12); save(); return add.length;
 }
 /* 只有一句的条目，练过一次后在后台补几句新的，下次就能换场景 */
 const making = new Set();
-function topUp(r){ if(!r || !hasKey() || !variants(r)[0][0] || unseen(r).length || making.has(r.id)) return; making.add(r.id); genMore(r).catch(() => {}).finally(() => making.delete(r.id)); }
+function topUp(r){ if(!r || !hasKey() || !allSeen(r) || making.has(r.id)) return Promise.resolve(); making.add(r.id); return genMore(r).catch(() => {}).finally(() => making.delete(r.id)); }
+/* 一打开就把今天后面几题的新句子都备好，一题一题来 */
+let prepping = false;
+async function prep(T){ if(prepping || !hasKey()) return; prepping = true; try{ for(const id of T.ids.slice(T.i + 1)) await topUp(rule(id)); }finally{ prepping = false; } }
 
 /* 每 100 词错几个动词：写作来自安检，口语来自「讲往事」的第一遍 */
 const VERB_T = ['主谓一致和时态','动词搭配','一句一个谓语'];
@@ -2918,12 +2921,13 @@ function buildToday(){
     const due = list.filter(r => prog(r.id).n && prog(r.id).due <= t).sort((a,b) => prog(a.id).step - prog(b.id).step || (prog(a.id).due < prog(b.id).due ? -1 : 1));
     const fresh = list.filter(r => !prog(r.id).n).map(r => [r, (r.n || 1) + Math.random() * 3]).sort((a, b) => b[1] - a[1]).map(z => z[0]), mineNew = fresh.filter(r => r.id[0] === 'M');
     /* 自己加的新错句每天最多先进 2 条，免得把高频错误挤掉 */
-    return due.concat(mineNew.slice(0, 2), fresh.filter(r => r.id[0] !== 'M'), mineNew.slice(2)).slice(0, n).map(r => r.id);
+    /* 没填 Key 就出不了新句子：原句都做过的点排到最后 */
+    const late = r => !hasKey() && allSeen(r), all = due.concat(mineNew.slice(0, 2), fresh.filter(r => r.id[0] !== 'M'), mineNew.slice(2)); return all.filter(r => !late(r)).concat(all.filter(late)).slice(0, n).map(r => r.id);
   };
   const rules = allRules(), gr = S.custom.concat(GRAM_RULES.filter(r => r.k === 'rule'), listItems());
   /* 4 题这个阶段的重点，2 题别的语法，2 题中式思维 */
   const z = stgNow(), main = z.t ? gr.filter(r => z.t.includes(r.t)) : gr.slice().sort((a, b) => badOf(b) - badOf(a)).slice(0, 25), a = z.t ? pick(main, 4) : main.filter(r => prog(r.id).last !== t).slice(0, 4).map(r => r.id), b = pick(gr.filter(r => !a.includes(r.id)), 6 - a.length), ids = a.concat(b, pick(rules.filter(r => r.k === 'zh' && !a.concat(b).includes(r.id)), 2));
-  S.today = {d:t, ids, i:0, ok:0}; save();
+  const o = S.today; S.today = {d:t, ids, i:0, ok:0, prev:o && o.cur ? Object.assign({}, o.cur) : null}; save();
 }
 function weekDots(){
   const now = new Date(), mon = addDays(dkey(), -((now.getDay() + 6) % 7));
@@ -2947,12 +2951,24 @@ const SAY = {R01:'请用 appreciate 或 grateful 来写', R02:'请用 understand
 const sayOf = r => SAY[r.id] || (r.id[0] !== 'M' && prog(r.id).tell && r.k !== 'zh' ? '这题要练：' + r.name : '');
 /* 没见过的句子先出，写错过的点也换新句子考，不再出原句 */
 const unseen = r => variants(r).filter(v => v[0] && did(r, v) === undefined);
-const wantNew = r => !!(r && hasKey() && variants(r)[0] && variants(r)[0][0] && !unseen(r).length);
+/* 这个点没有没见过的题了：句子都做过，或者“改正这句”已经改过一次 */
+const allSeen = r => !unseen(r).length && (!!variants(r)[0][0] || prog(r.id).n > 0);
+/* 12 月 29 日以前做过的句子当时没有记下来：按做过的次数补记，2 表示“以前做过” */
+function oldDid(){
+  if(S.mig) return; allRules().forEach(r => { let k = prog(r.id).n - Object.keys(S.did[r.id] || {}).length; if(k > 0) variants(r).forEach(v => { if(k > 0 && v[0] && did(r, v) === undefined){ (S.did[r.id] = S.did[r.id] || {})[v[0]] = 2; k--; } }); });
+  if(allRules().length > GRAM_RULES.length) S.mig = 1; save();
+}
+/* 新句子没出成：换一个还有新句子的点，这个点留到下次，不拿原句重复 */
+function swapIn(T, r){
+  const l = allRules().filter(x => x.id !== r.id && !T.ids.includes(x.id) && unseen(x).length && !allSeen(x)), rank = x => (x.t === r.t ? 0 : 4) + (x.k === r.k ? 0 : 2) + (prog(x.id).n ? 0 : 1) + Math.random() * .5;
+  const o = l.sort((a, b) => (a._k = a._k || rank(a)) - (b._k = b._k || rank(b)))[0]; l.forEach(x => { delete x._k; }); return o;
+}
+const wantNew = r => !!(r && hasKey() && variants(r)[0] && allSeen(r));
 /* 句子都见过了：先让 AI 出新的，等不到就用旧的 */
 function withNew(box, r, need, then){
   if(!need){ then(); return; }
   box.innerHTML = '<p class="muted" style="margin:0;">这个点的句子都见过了，正在出新的…</p>'; let end = false; const fin = () => { if(end) return; end = true; if(box.isConnected || !box.parentNode) then(); };
-  setTimeout(fin, 25000); genMore(r).then(fin, fin);
+  setTimeout(fin, box.id === 'gQ' ? 15000 : 25000); genMore(r).then(fin, fin);
 }
 const freeOf = r => !sayOf(r) && (r.k === 'zh' || ['一句一个谓语','单复数和冠词','主谓一致和时态'].includes(r.t));
 const itemTop = (r, v) => {
@@ -2970,7 +2986,8 @@ function viewToday(body){
   const $ = within(body);
   buildToday();
   const T = S.today, total = T.ids.length, done = T.i >= total;
-  body.innerHTML = `<div class="card"><div class="g-top"><b>${done ? '今天的练完了' : '第 ' + (T.i + 1) + ' / ' + total + ' 题'}</b>${weekDots()}</div><div class="g-bar"><i style="width:${total ? Math.round(T.i / total * 100) : 100}%"></i></div><div class="g-top" style="margin-top:8px;flex-wrap:nowrap;"><span class="g-sm">这个阶段：${esc(stgNow().n)}${stgDay(stgNow())}</span><div class="g-links"><button data-stg>换</button></div></div><div data-stgs hidden></div></div><div class="card" id="gQ"></div>${trendHtml()}`;
+  body.innerHTML = `<div class="card"><div class="g-top"><b>${done ? '今天的练完了' : '第 ' + (T.i + 1) + ' / ' + total + ' 题'}</b>${weekDots()}</div><div class="g-bar"><i style="width:${total ? Math.round(T.i / total * 100) : 100}%"></i></div><div class="g-top" style="margin-top:8px;flex-wrap:nowrap;"><span class="g-sm">这个阶段：${esc(stgNow().n)}${stgDay(stgNow())}</span><div class="g-links"><button data-stg>换</button></div></div><div data-stgs hidden></div></div><div class="card" id="gQ"></div>${T.prev && T.prev.q ? `<div class="card"><details class="g-exp more" data-prev><summary>上一题的讲解：${esc((T.prev.q.zh || T.prev.q.ruleName || '').slice(0, 24))}</summary><div></div></details></div>` : ''}${trendHtml()}`;
+  const pv = $('[data-prev]'); if(pv) pv.ontoggle = () => { const d = pv.lastElementChild; if(!pv.open || d.firstChild) return; practice(d, T.prev.q, () => {}, () => { pv.open = false; }, '收起', T.prev); };
   $('[data-stg]').onclick = () => { const o = $('[data-stgs]'); o.hidden = !o.hidden; if(o.hidden) return; o.innerHTML = `<div class="g-opts"><button data-g="">按日期自动换</button>${STG.map((z, i) => `<button data-g="${i}">${esc(z.n)}</button>`).join('')}</div>`;
     o.querySelectorAll('[data-g]').forEach(b => { b.classList.toggle('on', b.dataset.g === (S.stg === null || S.stg === undefined ? '' : String(S.stg))); b.onclick = () => { S.stg = b.dataset.g === '' ? null : +b.dataset.g; const started = T.i > 0 || (T.cur && T.cur.g) || (T.typed && T.typed.v); if(!started) S.today = null; save(); viewToday(body); if(started) $('[data-stgs]').outerHTML = '<p class="g-sm" style="margin:6px 0 0;">今天的题已经开始了，明天起按新的来。</p>'; }; }); };
   const box = $('#gQ');
@@ -2986,7 +3003,7 @@ function viewToday(body){
     return;
   }
   const r = rule(T.ids[T.i]);
-  const step = () => { T.i++; T.cur = null; save(); viewToday(body); root.scrollIntoView({block:'start'}); };
+  const step = () => { T.i++; T.cur = null; T.prev = null; save(); viewToday(body); root.scrollIntoView({block:'start'}); };
   if(!r && T.ids[T.i][0] === 'L' && !listItems().length){     /* 清单没加载出来：别把题跳过，让她重试 */
     box.innerHTML = '<div class="g-h">这道题还没加载出来</div><p class="muted">可能是网络慢，再试一次。</p><div class="row"><button class="btn" data-re>重新加载</button></div>';
     box.querySelector('[data-re]').onclick = e => { e.target.disabled = true; e.target.textContent = '加载中…'; tryList(() => viewToday(body)); }; return;
@@ -2995,11 +3012,12 @@ function viewToday(body){
   const kept = T.cur && T.cur.i === T.i ? T.cur : null;   /* 批改过还没点下一题：恢复当时的题目和讲解 */
   withNew(box, r, !kept && !(T.typed && T.typed.i === T.i && T.typed.v) && T.tried !== T.i && wantNew(r), () => {
   T.tried = T.i; if(S.today !== T) return;
+  if(!kept && !(T.typed && T.typed.i === T.i && T.typed.v) && allSeen(r)){ const o = swapIn(T, r); if(o){ T.ids[T.i] = o.id; T.tried = null; save(); viewToday(body); return; } box.insertAdjacentHTML('beforebegin', `<p class="g-sm">所有句子都做过一遍了，这题是旧的。${hasKey() ? 'AI 这次没出成新句子，过一会儿再开。' : '填好 DeepSeek Key 就会出新句子。'}</p>`); }
   const q = kept ? kept.q : qOf(r);
-  practice(box, q, (ok, info) => { if(info.g) T.cur = {i:T.i, ans:info.ans, hint:info.hint, g:info.g, q}; record(r.id, ok, info); mark(r, q, ok); if(ok) T.ok++; S.days[dkey()] = (S.days[dkey()] || 0) + 1; save(); topUp(r); }, step, T.i + 1 >= total ? '完成' : '下一题', kept);
+  practice(box, q, (ok, info) => { if(info.g) T.cur = {at:Date.now(), i:T.i, ans:info.ans, hint:info.hint, g:info.g, q}; record(r.id, ok, info); mark(r, q, ok); if(ok) T.ok++; S.days[dkey()] = (S.days[dkey()] || 0) + 1; save(); topUp(r); }, step, T.i + 1 >= total ? '完成' : '下一题', kept);
   const an = $('#gAns');       /* 还没提交的内容也留着 */
   if(!kept){ if(T.typed && T.typed.i === T.i) an.value = T.typed.v; an.addEventListener('input', () => { T.typed = {i:T.i, v:an.value}; clearTimeout(an._t); an._t = setTimeout(save, 400); }); an.addEventListener('blur', save); }
-  topUp(rule(T.ids[T.i + 1]));   /* 下一题的新句子先备好 */
+  prep(T);
   });
 }
 
@@ -3616,7 +3634,7 @@ const stText = p => !p.n ? '没开始' : p.step >= 3 ? '已过关' : '写对 ' +
 function sentList(r, fresh){
   const ex = new Set((S.extra[r.id] || []).map(v => v[0])), vs = variants(r).filter(v => v[0]).sort((a,b) => (did(r,a) === undefined ? 0 : 1) - (did(r,b) === undefined ? 0 : 1) || ex.has(b[0]) - ex.has(a[0]));
   if(!vs.length) return '<div data-sents></div>';
-  return `<div data-sents class="g-sents">${fresh ? '<div class="g-box ok" style="margin:0 0 8px;"><h4>出好了，在下面</h4>点「现在练这个点」马上练，或者等它在今日练习里出现。</div>' : ''}<div class="g-sm">这个点的句子（${vs.length}）</div>${vs.map(v => { const d = did(r, v); return `<div class="g-si"><span>${esc(v[0])}</span><small class="${d === 1 ? 'y' : d === 0 ? 'n' : ''}">${ex.has(v[0]) ? 'AI 出的 · ' : ''}${d === 1 ? '写对过' : d === 0 ? '写错过' : '还没练'}</small></div>`; }).join('')}</div>`;
+  return `<div data-sents class="g-sents">${fresh ? '<div class="g-box ok" style="margin:0 0 8px;"><h4>出好了，在下面</h4>点「现在练这个点」马上练，或者等它在今日练习里出现。</div>' : ''}<div class="g-sm">这个点的句子（${vs.length}）</div>${vs.map(v => { const d = did(r, v); return `<div class="g-si"><span>${esc(v[0])}</span><small class="${d === 1 ? 'y' : d === 0 ? 'n' : ''}">${ex.has(v[0]) ? 'AI 出的 · ' : ''}${d === 1 ? '写对过' : d === 0 ? '写错过' : d === 2 ? '以前做过' : '还没练'}</small></div>`; }).join('')}</div>`;
 }
 /* 单独练一个点：先练还没写对过的，最多 5 句 */
 function startFocus(body, r){
@@ -3765,6 +3783,7 @@ function go(v){
 root.querySelectorAll('[data-v]').forEach(b => b.onclick = () => go(b.dataset.v));
 let opened = false;
 /* 等语法清单加载好再出题，最多等 4 秒 */
+let booted = false;      /* 重新打开网页：超过 10 分钟再回来，批改过的那题不再摆在最前面，直接到下一题，讲解收在下面 */
 let listDone = false, openGram = () => {};
 const tryList = then => { const d = new Date(), el = document.createElement('script'); let end = false; const fin = () => { if(end) return; end = true; then(); }; el.src = 'grammar-list.js?t=' + dkey() + '-' + d.getHours(); el.onload = () => { fin(); if(at === 'lib') viewLib(pages.lib); }; el.onerror = fin; setTimeout(fin, 4000); document.head.appendChild(el); };
 let bootWait = Promise.resolve();   /* 开了同步时，先等最新进度 */
@@ -3775,12 +3794,12 @@ document.querySelector('#tabsBar').addEventListener('click', e => { if(e.target.
 openGram = () => {
   if(!listDone) return;
   const fresh = load();
-  if(!opened || (fresh.ts || 0) > (S.ts || 0)){ S = fresh; opened = true; Object.keys(pages).forEach(k => delete pages[k]); const v = VIEWS[S.view] && S.today && S.today.d === dkey() ? S.view : 'today'; at = ''; go(v); }
+  if(!opened || (fresh.ts || 0) > (S.ts || 0)){ S = fresh; oldDid(); if(!booted){ booted = true; const T = S.today; if(T && T.cur && T.d === dkey() && Date.now() - (T.cur.at || 0) > 6e5){ T.prev = T.cur; T.i = T.cur.i + 1; T.cur = null; T.typed = null; save(); } } opened = true; Object.keys(pages).forEach(k => delete pages[k]); const v = VIEWS[S.view] && S.today && S.today.d === dkey() ? S.view : 'today'; at = ''; go(v); }
   else { navBtn(at).classList.remove('dot'); window.scrollTo(0, leftAt); }
 };
 document.querySelector('.tab-btn[data-tab="gram"]').addEventListener('click', () => openGram());
 holder.innerHTML = '<div class="card loading-box"><div class="spinner"></div>正在打开</div>';   /* 打开或刷新都先到语法攻克 */
-document.addEventListener('visibilitychange', () => { if(!document.hidden && opened && at === 'today' && S.today && S.today.d !== dkey() && !S.today.cur) viewToday(pages.today); });
+document.addEventListener('visibilitychange', () => { if(!document.hidden && opened && at === 'today' && S.today && S.today.d !== dkey() && !(S.today.typed && S.today.typed.i === S.today.i && S.today.typed.v && !S.today.cur)) viewToday(pages.today); });
 window.addEventListener('pagehide', () => { if(opened) document.activeElement && document.activeElement.blur && document.activeElement.blur(); });
 
 /* ================= 思路训练：看主题 → 一个框写提纲 → 7 分 / 9 分提纲 → 换一道相近的 ================= */
