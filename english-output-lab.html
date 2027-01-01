@@ -3886,6 +3886,13 @@ const SLH = {because:'现在的情况是什么，人为什么会这样', then:'�
 const GAP_T = {1:{n:'没说原因', q:'为什么会这样？', s:'because'}, 2:{n:'中间跳了一步', q:'然后呢？', s:'then'}, 3:{n:'没有回到题目', q:'那又怎样？和题目有什么关系？', s:'so'}, 4:{n:'太笼统', q:'具体是谁？在什么时候？', s:''}, 5:{n:'例子没写，或者对不上', q:'谁真的遇到过这种事？', s:'eg'}, 6:{n:'换个说法又说了一遍', q:'这句说出新的东西了吗？', s:''}, 7:{n:'偏题了', q:'把这个观点接在题目后面念，是在回答它吗？', s:'idea'}, 8:{n:'两个观点其实是一件事', q:'去掉其中一个，会少一个理由吗？', s:'idea'}};
 /* 偏题有四种 */
 const OFF_T = {1:'谈的是另一件事', 2:'漏了题目里的限定', 3:'说的对象换了', 4:'只说了现象，没有回答题目'};
+const TOPIC_R = `- i 是第几个观点，从 1 开始。off 只能是数字：0 没偏；1 谈的是另一件事；2 漏了题目里的限定词，答成了更大的问题；3 说的对象换了；4 只说了一个现象，看不出对题目问的事是什么看法。
+- off 不是 0 时，say 用一两句话说清楚偏在哪，要同时引用他的话和题目里对应的词。ask 问他一个能把自己带回题目的问题，30 字以内，不能把答案藏在问题里。off 是 0 时两项都留空。
+- 角度少见、只谈其中一种人、句子短、话没说满，都不算偏。看完他后面的原因和结果，能回到题目问的事，也不算偏。拿不准就写 0。
+- miss：题目明确要求答几样（比如两种看法都要谈、原因和办法都要写），而他整篇还有哪一样没写，用一句话说。都写了，或者题目没有这种要求，就留空。`;
+const TOPIC_SYS = `你是雅思写作老师，只做一件事：看学生的每个观点有没有偏题。先认清题目要答什么：做的是什么事，对象是谁，限定词是什么，问的是好坏、对错、哪个更好，还是原因和办法。然后每个观点都写一条：
+${TOPIC_R}
+只输出 JSON：{"ideas":[{"i":1,"off":0,"say":"","ask":""}],"miss":""}`;
 const DIAG_SYS = `你是雅思写作老师。学生心里有想法，但是推理讲不完整。你的任务不是给答案，是找出他的推理断在哪一步，每一处问他一个问题，让他自己接上。
 一条完整的推理有五步：
 idea 观点；because 现在的情况是什么，人为什么会这样；then 接下来会发生什么；so 这对题目问的那件事意味着什么；eg 例子。
@@ -3897,10 +3904,7 @@ idea 观点；because 现在的情况是什么，人为什么会这样；then �
 - ask：问他一个问题，30 字以内。他想一想自己的生活就能答，答出来正好是缺的这一步。要带上这道题里具体的人和事。不能把答案藏在问题里，不能问“你能不能再具体一点”。
 - 意思已经到了、只是话短，不算断。换一种顺序写也不算断。写得完整，gaps 就给空数组，不要硬找。
 第三，topic：每个观点有没有偏题，这一项最重要，单独看。先认清题目要答什么：做的是什么事，对象是谁，限定词是什么，问的是好坏、对错、哪个更好，还是原因和办法。然后每个观点都写一条：
-- i 是第几个观点，从 1 开始。off 只能是数字：0 没偏；1 谈的是另一件事；2 漏了题目里的限定词，答成了更大的问题；3 说的对象换了；4 只说了一个现象，看不出对题目问的事是什么看法。
-- off 不是 0 时，say 用一两句话说清楚偏在哪，要同时引用他的话和题目里对应的词。ask 问他一个能把自己带回题目的问题，30 字以内，不能把答案藏在问题里。off 是 0 时两项都留空。
-- 角度少见、只谈其中一种人、句子短、话没说满，都不算偏。看完他后面的原因和结果，能回到题目问的事，也不算偏。拿不准就写 0。
-- miss：题目明确要求答几样（比如两种看法都要谈、原因和办法都要写），而他整篇还有哪一样没写，用一句话说。都写了，或者题目没有这种要求，就留空。
+${TOPIC_R}
 第四，good：他接得最好的一处，先照抄几个字，再说好在哪，一句话。没有就留空。
 第五，next：从候选题里选一道最像的。id 是编号；why 一句话说哪里像；use 写一到两个他这次能搬过去的想法。
 只输出 JSON：{"ideas":[{"idea":"","because":"","then":"","so":"","eg":""}],"gaps":[{"i":1,"slot":"then","type":2,"say":"","ask":""}],"topic":{"ideas":[{"i":1,"off":0,"say":"","ask":""}],"miss":""},"good":"","next":{"id":"","why":"","use":[""]}}`;
@@ -3936,7 +3940,7 @@ const noLead = (k, v) => v.replace({because:/^因为(?=.{3})/, then:/^这样一�
 async function thDiag(q, w){
   const cand = nearQ(q), mine = w.mine.trim(), prev = w.dg, map = [], ideas = []; let g, M, raw, got, note = '';
   for(let n = 0; n < 2; n++){
-    g = await ask(DIAG_SYS, `${about(q)}\n他的提纲：\n${mine}${(w.okS || []).length ? `\n\n这些句子已经通过，不要再挑：\n${w.okS.join('\n')}` : ''}${note}\n\n候选题：\n${cand.map(x => x.id + '｜' + x.zh).join('\n')}`, 3000);
+    g = await ask(DIAG_SYS, `${about(q)}\n他的提纲：\n${mine}${(w.okS || []).length ? `\n\n这些句子已经通过，gaps 里不要再挑：\n${w.okS.join('\n')}` : ''}${(w.okT || []).length ? `\n\n这些观点已经确认没偏题：\n${w.okT.join('\n')}` : ''}${note}\n\n候选题：\n${cand.map(x => x.id + '｜' + x.zh).join('\n')}`, 3000);
     M = herMap(mine); raw = (Array.isArray(g.ideas) ? g.ideas : []).slice(0, 3); got = {}; const all = raw.flatMap((x, i) => ['idea'].concat(SLK).map(k => [i + k, x && x[k]])).filter(z => str(z[1]));
     all.forEach(([k, v]) => { got[k] = hersExact(v, M); }); all.forEach(([k, v]) => { if(!got[k]) got[k] = hersNear(v, M); });
     if(all.length && all.filter(z => got[z[0]]).length >= all.length / 2) break; note = '\n\n上次你把他的话换了说法。这次 ideas 里每一格都从上面的提纲里逐字复制，不要改写。';
@@ -3952,7 +3956,11 @@ async function thDiag(q, w){
   ideas.forEach((x, i) => { if(!x.idea || !['because','then','so'].every(k => !x[k])) return; [['because', 1, '后面没有说为什么。', '现在是什么情况，才会让你这样想？'], ['then', 2, '还没说接下来会怎样。', '然后呢？接下来会发生什么？'], ['so', 3, '还没回到题目。', '这和题目问的有什么关系？']].forEach(([k, ty, a, b]) => { if(!gaps.some(z => z.i === i && z.slot === k)) gaps.push({i, slot:k, type:ty, say:a, ask:b, v:'', tries:[]}); }); });
   gaps = gaps.slice(0, 9).sort((a, b) => a.i - b.i || ['idea'].concat(SLK).indexOf(a.slot) - ['idea'].concat(SLK).indexOf(b.slot));
   /* 先看偏题：有偏题就先只处理偏题，推理的断点放在 rest 里，观点改回来以后再看 */
-  const tpc = g.topic && typeof g.topic === 'object' ? g.topic : null, offs = (tpc && Array.isArray(tpc.ideas) ? tpc.ideas : []).filter(x => x && map[x.i] !== undefined && OFF_T[x.off] && str(x.say) && str(x.ask)).map(x => ({i:map[x.i], slot:'idea', type:7, off:+x.off, say:str(x.say), ask:str(x.ask, 120), v:'', tries:[]})).concat(gaps.filter(z => z.type === 7)).filter((z, n, l) => ideas[z.i].idea && !seen.has(bare(ideas[z.i].idea)) && l.findIndex(y => y.i === z.i) === n).sort((a, b) => a.i - b.i);
+  const good = x => x && Array.isArray(x.ideas) ? x : null, chkOf = x => x ? ideas.map((z, i) => i).filter(i => !ideas[i].idea || x.ideas.some(y => y && map[y.i] === i && /^[0-4]$/.test(String(y.off)))) : [];
+  let tpc = good(g.topic);
+  /* 偏题这一项没给全：单独再问一次，不能当成没偏 */
+  if(chkOf(tpc).length < ideas.length){ try{ const r = good(await ask(TOPIC_SYS, `${about(q)}\n\n他的观点：\n${ideas.map((x, i) => `${i + 1}. ${x.idea || '（没写）'}${SLK.filter(k => x[k]).map(k => `；${SLOT[k]}：${x[k]}`).join('')}`).join('\n')}${(w.okT || []).length ? `\n\n这些观点已经确认没偏题：\n${w.okT.join('\n')}` : ''}`, 1500)); if(r){ ideas.forEach((x, i) => { map[i + 1] = i; }); tpc = r; } }catch(e){} }
+  const chk = chkOf(tpc), okT = new Set((w.okT || []).concat(prev && prev.tp ? prev.ideas.filter((x, i) => (prev.chk || []).includes(i) && !prev.gaps.some(z => z.i === i && z.type === 7)).map(x => x.idea) : []).map(bare)), offs = (tpc && Array.isArray(tpc.ideas) ? tpc.ideas : []).filter(x => x && map[x.i] !== undefined && OFF_T[x.off] && str(x.say) && str(x.ask)).map(x => ({i:map[x.i], slot:'idea', type:7, off:+x.off, say:str(x.say), ask:str(x.ask, 120), v:'', tries:[]})).concat(gaps.filter(z => z.type === 7)).filter((z, n, l) => ideas[z.i].idea && !okT.has(bare(ideas[z.i].idea)) && l.findIndex(y => y.i === z.i) === n).sort((a, b) => a.i - b.i);
   gaps = gaps.filter(z => z.type !== 7); const all7 = offs.map(() => 7).concat(gaps.map(z => z.type)), rest = offs.length ? gaps : [], step2 = gaps; if(offs.length) gaps = offs;
   const mid = prev && prev.tp === 'mid' ? prev : null;
   /* 没放进任何一步的话，单独留着，不能丢 */
@@ -3960,7 +3968,7 @@ async function thDiag(q, w){
   /* 理由都写在“立场”后面时，立场只留第一小句 */
   const pl = M.cl.filter(x => x.st && /^\s*立场/.test(mine.split('\n')[x.n])), pos = !pl.length ? '' : (pl.some(x => M.cov[x.a]) ? pl.slice(0, 1) : pl).map(x => mine.slice(x.a, x.b)).join('').trim().replace(/[，,；;]$/, '');
   const n = g.next || {}, nx = cand.find(x => x.id === n.id) || cand[0]; w.nx = {id:nx.id, why:nx.id === n.id ? str(n.why) : '同一个主题', use:(Array.isArray(n.use) ? n.use : []).map(z => str(z)).filter(Boolean).slice(0, 2), fix:''};
-  w.dg = {tp:!tpc && !offs.length ? '' : offs.length ? 'off' : 'ok', rest, miss:tpc ? str(tpc.miss) : '', was:mid ? (mid.was || []).concat(mid.gaps.filter(z => !z.skip && z.old).map(z => ({old:z.old, now:mid.ideas[z.i].idea}))) : [], left, pos, src:w.mine, orig:mid ? mid.orig : mine, ideas, gaps, good:str(g.good), fin:!gaps.length, add:{}}; w.fb = null;
+  w.dg = {tp:offs.length ? 'off' : chk.length ? 'ok' : '', chk, rest, miss:tpc ? str(tpc.miss) : '', was:mid ? (mid.was || []).concat(mid.gaps.filter(z => !z.skip && z.old).map(z => ({old:z.old, now:mid.ideas[z.i].idea}))) : [], left, pos, src:w.mine, orig:mid ? mid.orig : mine, ideas, gaps, good:str(g.good), fin:!gaps.length, add:{}}; w.fb = null;
   if(!T.gl.some(z => z.id === q.id && z.d === dkey())){ T.gl.push({ts:Date.now(), id:q.id, d:dkey(), tot:ideas.length * 4, have:ideas.reduce((a, x, i) => a + SLK.filter(k => x[k] && !step2.some(z => z.i === i && z.slot === k)).length, 0), ty:all7}); T.gl = T.gl.slice(-60); }
 }
 /* 最近 8 道题，最常断在哪一种 */
@@ -3972,7 +3980,7 @@ const likeStep = (q, slot, n) => { const l = MPTS.filter(x => x.id !== q.id && t
 
 /* ---------- 画面 ---------- */
 /* 第一步：把题目和每个观点放在一起，看有没有偏题 */
-const topicHtml = (q, D, lab) => !D.tp ? '' : `<div class="t-topic"><div class="g-h">第一步：有没有偏题</div><div class="t-line"><b>题目问</b>　${esc(q.zh)}${[q.at, q.sc].filter(Boolean).length ? `<br><span class="g-sm">不能丢的词：${esc([q.at, q.sc].filter(Boolean).join('；'))}</span>` : ''}</div>${D.ideas.map((x, i) => { const z = D.gaps.find(y => y.type === 7 && y.i === i && !y.done); return x.idea ? `<div class="t-line"><span class="t-k ${z ? 'bad">偏了' : 'ok">没偏'}</span><b>${lab(i)}</b>　${esc(x.idea)}${z ? `<br><span class="g-sm">${OFF_T[z.off] || '没有回答题目'}</span>` : ''}</div>` : ''; }).join('')}${D.miss ? `<div class="t-line"><span class="t-k bad">还没答</span>${esc(D.miss)}<br><span class="g-sm">先练一个观点没关系，考试时这一样也要写。</span></div>` : ''}<div class="g-sm" style="margin-top:6px;">自己查：把观点接在题目后面念一遍，是在回答它，就没偏。</div></div>`;
+const topicHtml = (q, D, lab) => !D.tp ? `<div class="t-topic"><div class="g-h">第一步：有没有偏题</div><div class="g-box tip" style="margin-top:6px;">${D.chk ? '这次没查成。' : '这是以前的结果，那时还不会查偏题。'}<div class="row g-act"><button class="btn" data-tpc>现在查有没有偏题</button></div></div></div>` : `<div class="t-topic"><div class="g-h">第一步：有没有偏题</div><div class="t-line"><b>题目问</b>　${esc(q.zh)}${[q.at, q.sc].filter(Boolean).length ? `<br><span class="g-sm">不能丢的词：${esc([q.at, q.sc].filter(Boolean).join('；'))}</span>` : ''}</div>${D.ideas.map((x, i) => { const z = D.gaps.find(y => y.type === 7 && y.i === i && !y.done); return x.idea ? `<div class="t-line"><span class="t-k ${z ? 'bad">偏了' : D.chk && !D.chk.includes(i) ? 'bad">没查成' : 'ok">没偏'}</span><b>${lab(i)}</b>　${esc(x.idea)}${z ? `<br><span class="g-sm">${OFF_T[z.off] || '没有回答题目'}</span>` : ''}</div>` : ''; }).join('')}${D.miss ? `<div class="t-line"><span class="t-k bad">还没答</span>${esc(D.miss)}<br><span class="g-sm">先练一个观点没关系，考试时这一样也要写。</span></div>` : ''}<div class="g-sm" style="margin-top:6px;">自己查：把观点接在题目后面念一遍，是在回答它，就没偏。</div></div>`;
 const oHtml = (o, q) => `<div class="t-line"><span class="g-tag">立场</span><b>${esc(o.pos)}</b></div>${o.p.map((x, i) => `<div class="t-ol"><div class="t-idea"><span class="g-tag">${q.t === 'a' ? (i ? LAST(q).k : '原因') : '观点 ' + (i + 1)}</span><b>${esc(x.idea)}</b>${x.own ? '<span class="t-mine">你的想法</span>' : ''}</div>${x.how ? `<div class="t-how">怎么想到的：${esc(x.how)}</div>` : ''}${x.how && x.why.length === 3 ? `<dl class="t-why">${x.why.map((z, n) => `<dt>${['因为','这样一来','所以'][n]}</dt><dd>${esc(z)}</dd>`).join('')}</dl>` : `<ol>${x.why.map(z => `<li>${esc(z)}</li>`).join('')}</ol>`}<div class="t-eg">例：${esc(x.eg.replace(/^(比如|例如|例)[，,：:]?\s*/, ''))}</div>${x.ts ? `<details class="t-fix"><summary>英文怎么说</summary><div class="t-en">${esc(x.ts)}</div>${x.en.map(z => `<div>· <span class="t-en">${esc(z)}</span></div>`).join('')}</details>` : ''}</div>`).join('')}${o.con ? `<div class="t-ol"><div><span class="g-tag">反方</span>${esc(o.con[0])}</div><div style="margin-top:6px;"><span class="g-tag">回应</span>${esc(o.con[1])}</div></div>` : ''}`;
 const oText = (o, q) => ['立场：' + o.pos].concat(o.p.flatMap((x, i) => ['', (q.t === 'a' ? (i ? LAST(q).k : '原因') : '观点' + (i + 1)) + '：' + x.idea].concat(x.why.map((z, n) => (x.how && x.why.length === 3 ? ['因为：','这样一来：','所以：'][n] : '- ') + z), '例：' + x.eg, x.ts ? [x.ts].concat(x.en.map(z => '· ' + z)) : []))).concat(o.con ? ['', '反方：' + o.con[0], '回应：' + o.con[1]] : []).join('\n');
 function thOpenQ(id, carry){ const w = W(id); if(carry) w.carry = carry; T.cur = id; T.theme = ''; T.view = ''; T.list = false; thSave(); thDraw(); const m = thHold.querySelector('[data-main]'); window.scrollTo(0, m.getBoundingClientRect().top + window.scrollY - (document.querySelector('header') ? 110 : 60)); }
@@ -3986,7 +3994,7 @@ function thDraw(top){
       <div class="g-sent">${esc(q.en)}</div><div class="muted">${esc(q.zh)}</div>
       ${w.carry ? `<div class="g-box ref"><b>接着上一题</b>${w.carry.use.length ? `<br>可以搬过来：${w.carry.use.map(esc).join('；')}` : ''}${w.carry.fix ? `<br>这次注意：${esc(w.carry.fix)}` : ''}</div>` : ''}
       <label class="g-lab" for="tMine">用中文写你的思路：观点、为什么、例子。先按自己想的写，只写一个观点也行</label><textarea id="tMine" class="t-big"></textarea>
-      <div class="row g-act"><button class="btn" data-go>检查我的思路</button><button class="btn secondary" data-stuck>想不出来</button></div><div data-hint></div><div data-msg></div></div><div data-out></div>`;
+      <p class="g-sm" style="margin:8px 0 0;">点「检查我的思路」，先查每个观点有没有偏题，再看推理断在哪。</p><div class="row g-act"><button class="btn" data-go>检查我的思路</button><button class="btn secondary" data-stuck>想不出来</button></div><div data-hint></div><div data-msg></div></div><div data-out></div>`;
   const $ = within(d), ta = $('#tMine'), msg = $('[data-msg]');
   const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.max(230, ta.scrollHeight + 4) + 'px'; };
   ta.value = w.mine || FORM(q); requestAnimationFrame(fit); ta.addEventListener('input', () => { w.mine = ta.value; fit(); thLater(); }); ta.addEventListener('blur', () => { if(thTm) thSave(); });
@@ -4021,6 +4029,7 @@ function thDraw(top){
       c.innerHTML = `${topicHtml(q, D, lab)}<div class="g-h">${D.tp === 'mid' ? '观点改好了，接着看推理' : D.tp === 'off' ? `先把偏题的改回来${D.gaps.length > 1 ? `，正在改第 ${now + 1} 个，共 ${D.gaps.length} 个` : ''}` : now > -1 ? `你的思路还差 ${D.gaps.length} 步${D.gaps.length > 1 ? `，正在接第 ${now + 1} 步${D.ideas.length > 1 ? `（${lab(D.gaps[now].i)}）` : ''}` : ''}` : D.gaps.some(z => z.skip) ? `还有 ${D.gaps.filter(z => z.skip).length} 步没接上` : D.gaps.length ? '差的步骤都接上了' : '你的思路是完整的'}</div>${now > -1 ? '<p class="muted" style="margin:0;">下面是你写的原话，按推理的顺序排好了。</p>' : ''}
         ${D.ideas.map((x, i) => `<div class="t-chain"><div class="t-idea"><span class="g-tag">${lab(i)}</span><b>${esc(x.idea)}</b>${D.add[i + 'idea'] ? '<span class="t-mine">你改过的</span>' : ''}</div><dl>${D.gaps.some(z => z.i === i && z.slot === 'idea' && !z.done) ? slot({idea:''}, i, 'idea') : ''}${SLK.map(k => slot(x, i, k)).join('')}</dl></div>`).join('')}
         ${(D.left || []).length ? `<div class="t-line"><b>这几句还没用上</b><br>${D.left.map(esc).join('<br>')}<br><span class="g-sm">可以用来补断开的地方，用不上也没关系。</span></div>` : ''}${D.good ? `<div class="t-line"><span class="t-k ok">接得好</span>${esc(D.good)}</div>` : ''}<div data-fin></div><div data-ask></div>`;
+      const tc = c.querySelector('[data-tpc]'); if(tc) tc.onclick = () => { D.src = ''; tc.disabled = true; tc.textContent = '正在查…'; $('[data-go]').click(); };
       o.appendChild(c); if(now > -1) gapUi(c, D.gaps[now]); else if(D.tp === 'mid'){ c.querySelector('[data-fin]').innerHTML = '<div class="row g-act"><button class="btn" data-go2>接着看推理断在哪</button></div>'; c.querySelector('[data-go2]').onclick = () => $('[data-go]').click(); } else fin(c.querySelector('[data-fin]')); const a = thAsk(q, w); if(a) c.querySelector('[data-ask]').appendChild(a);
     }
     if(O){
@@ -4034,7 +4043,8 @@ function thDraw(top){
   const see = s => { const e = $(s); if(e) e.scrollIntoView({block:'start', behavior:'smooth'}); };
   const lab0 = i => q.t === 'a' ? (i ? LAST(q).k : '原因') : '观点' + (i + 1);
   /* 一次只接一处 */
-  const close = (z, v) => { const D = w.dg; z.done = true; if(v){ z.old = D.ideas[z.i][z.slot] || ''; v = noLead(z.slot, v); D.ideas[z.i][z.slot] = v; D.add[z.i + z.slot] = 1; w.okS = (w.okS || []).concat(v).slice(-20); } else if(z.type === 7) w.okS = (w.okS || []).concat(D.ideas[z.i].idea).slice(-20);
+  const close = (z, v) => { const D = w.dg; z.done = true; if(v){ z.old = D.ideas[z.i][z.slot] || ''; v = noLead(z.slot, v); D.ideas[z.i][z.slot] = v; D.add[z.i + z.slot] = 1; w.okS = (w.okS || []).concat(v).slice(-20); }
+    if(z.type === 7) w.okT = (w.okT || []).concat(D.ideas[z.i].idea).slice(-12);
     /* 都没改，是他觉得没偏：直接看推理 */
     if(D.tp === 'off' && D.gaps.every(y => y.done) && !Object.keys(D.add).length){ D.tp = 'ok'; D.gaps = D.rest; }
     if(D.gaps.every(y => y.done)){ D.fin = true; if(Object.keys(D.add).length){
@@ -4070,9 +4080,9 @@ function thDraw(top){
     if(bare(ta.value).length < 6){ msg.innerHTML = '<div class="g-box tip">先写一点，哪怕只有一个观点。想不出来，就点旁边的「想不出来」。</div>'; ta.focus(); return; }
     w.mine = ta.value; thSave();
     if(!hasKey()){ msg.innerHTML = `<div class="g-box tip">看你写的思路要用 AI，先在右上角填 API Key。没有 Key，也可以先点上面的「专练一步」${TH_MODEL[q.id] ? '，或者看这道题的参考。<div class="row g-act"><button class="btn small secondary" data-rf>看 7 分、9 分参考</button></div><div data-rm></div>' : '。'}</div>`; const r = msg.querySelector('[data-rf]'); if(r) r.onclick = () => ref(r, msg.querySelector('[data-rm]')); return; }
-    if(w.dg && w.dg.src === w.mine){ msg.innerHTML = `<div class="g-box tip">${w.dg.fin ? '思路还没有改动。改一改再看，或者直接练下一道。' : '先接上下面断开的地方。'}</div>`; if(!w.dg.fin) see('.t-st.on'); return; }
+    if(w.dg && w.dg.tp && w.dg.src === w.mine){ msg.innerHTML = `<div class="g-box tip">${w.dg.fin ? '思路还没有改动。改一改再看，或者直接练下一道。' : '先接上下面断开的地方。'}</div>`; if(!w.dg.fin) see('.t-st.on'); return; }
     b.disabled = true; b.textContent = '先看偏没偏题，再看推理…';
-    try{ await thDiag(q, w); if(!T.done.includes(q.id)) T.done.push(q.id); thSave(); if(d.isConnected){ paintOut(); see('[data-chain]'); } }catch(x){ msg.innerHTML = `<div class="g-box tip">${esc(why(String(x.message || x)))}，再点一次。你写的还在。</div>`; }
+    try{ await thDiag(q, w); if(!T.done.includes(q.id)) T.done.push(q.id); thSave(); if(d.isConnected){ paintOut(); see('[data-chain]'); } }catch(x){ msg.innerHTML = `<div class="g-box tip">${esc(why(String(x.message || x)))}，再点一次。你写的还在。</div>`; const tc = $('[data-tpc]'); if(tc){ tc.disabled = false; tc.textContent = '再查一次'; tc.insertAdjacentHTML('afterend', `<span class="g-sm">${esc(why(String(x.message || x)))}</span>`); } }
     b.disabled = false; b.textContent = '检查我的思路'; };
 }
 /* 专练一步：给出前后两步，只补中间缺的那一步。题目来自手写的示范，不联网也能练 */
@@ -4286,6 +4296,18 @@ bootWait = Y.tok && Y.gist ? Promise.race([sySync(true), new Promise(r => setTim
 document.addEventListener('visibilitychange', () => { if(!Y.tok || !Y.gist) return; if(document.hidden){ if(syTm) sySync(); } else if(Date.now() - (Y.at || 0) > 5000) sySync(); });
 window.addEventListener('online', () => sySoon(500));
 setInterval(() => { if(!document.hidden && Y.tok && Y.gist && Date.now() - syType > 60000 && Date.now() - (Y.at || 0) > 120000) sySync(); }, 60000);
+
+/* ---------- 有新版本时提醒 ---------- */
+(() => {
+  const v = '2027-01-01 01:32', bar = document.createElement('div'); let last = 0;
+  const foot = document.createElement('p'); foot.className = 'muted'; foot.style.cssText = 'text-align:center;font-size:12.5px;padding:6px 0 18px;margin:0;'; foot.textContent = '版本 ' + v; document.querySelector('main').appendChild(foot);
+  if(!/^http/.test(location.protocol)) return;
+  bar.hidden = true; bar.id = 'verBar'; bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:#4a4540;color:#fff;border-radius:12px;padding:8px 8px 8px 16px;align-items:center;justify-content:space-between;gap:12px;font-size:15px;max-width:520px;margin:0 auto;';
+  bar.innerHTML = '<span>工具更新了，这一页还是旧的</span><button class="btn small" style="flex:none;min-height:44px;">更新</button>'; document.body.appendChild(bar);
+  bar.querySelector('button').onclick = async e => { const b = e.currentTarget; b.disabled = true; b.textContent = '更新中…'; if(document.activeElement) document.activeElement.blur(); try{ await fetch(location.pathname, {cache:'reload'}); }catch(x){} setTimeout(() => location.reload(), 600); };
+  const look = async () => { if(document.hidden || Date.now() - last < 3e5) return; last = Date.now(); try{ const r = await fetch('version.txt?t=' + last, {cache:'no-store'}); if(!r.ok) return; const n = (await r.text()).trim(); if(n && n.length < 40 && n > v){ bar.hidden = false; bar.style.display = 'flex'; } }catch(e){} };
+  look(); document.addEventListener('visibilitychange', look);
+})();
 })();
 </script>
 </body>
